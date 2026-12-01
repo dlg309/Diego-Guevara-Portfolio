@@ -141,23 +141,82 @@
       },
       {
         "title": "Evidence and checks",
-        "text": "The maps made the geographic pattern easier to see and present to department leadership. The packaged Windows app and its application instructions were not available for a fresh verification during this review."
+      "text": "The maps made the geographic pattern easier to see and present to department leadership. The screenshots below show the MATLAB app using sample or public data, as confirmed by Diego; they do not verify the packaged Windows app, which was unavailable to rerun during this review."
       },
       {
         "title": "Status, limitations, and privacy",
-        "text": "The app was packaged for Windows, but it was not available to rerun during this review. I have no measured time-savings figure or documented leadership decision to report. The portfolio describes the workflow without publishing donor records, input spreadsheets, or maps based on donor data."
+      "text": "The app was packaged for Windows, but it was not available to rerun during this review. I have no measured time-savings figure or documented leadership decision to report. The published screenshots use sample or public data; real donor records, input spreadsheets, and maps based on private donor data remain unpublished."
       }
     ],
     "links": [],
     "cardContribution": "I built ZIP-code heat maps that made donor concentration easier to see and present.",
     "image": {
-      "src": "./assets/visuals/zipheatmap.svg",
-      "alt": "Illustrated ZipHeatMap workflow from ZIP-code data to checks and a frequency map.",
-      "caption": "Illustrative workflow, not an application screenshot.",
-      "width": 720,
-      "height": 440
+      "src": "./assets/visuals/zipheatmap-map.png",
+      "alt": "ZipHeatMap MATLAB app showing a United States ZIP-frequency map, color scale, and export controls.",
+      "caption": "ZipHeatMap map view using sample or public data.",
+      "fullSize": true,
+      "linkLabel": "View full-size ZipHeatMap map screenshot",
+      "width": 768,
+      "height": 617
     },
-    "cardCaption": "ZIP-code workflow · illustrative diagram"
+    "gallery": [
+      {
+        "src": "./assets/visuals/zipheatmap-setup.png",
+        "alt": "ZipHeatMap setup tab with a load-data button, sample ZIP spreadsheet path, and a ZIP-code table.",
+        "caption": "Setup tab with the data-loading controls and sample ZIP spreadsheet.",
+        "fullSize": true,
+        "width": 971,
+        "height": 700
+      },
+      {
+        "src": "./assets/visuals/zipheatmap-checks.png",
+        "alt": "ZipHeatMap data-checks tab listing invalid and unmatched ZIP-code entries.",
+        "caption": "Data checks separate invalid sample ZIP entries from unmatched ones.",
+        "fullSize": true,
+        "width": 965,
+        "height": 685
+      },
+      {
+        "src": "./assets/visuals/zipheatmap-statistics.png",
+        "alt": "ZipHeatMap statistics tab with a state-by-state table of ZIP counts, frequencies, and coordinates.",
+        "caption": "Statistics tab summarizing ZIP-code frequencies from sample or public data by state.",
+        "fullSize": true,
+        "width": 1456,
+        "height": 792
+      },
+      {
+        "src": "./assets/visuals/zipheatmap-filter.png",
+        "alt": "ZipHeatMap filter tab with a ZIP-frequency table, state-selection controls, and a Plot Data button.",
+        "caption": "Filter tab for choosing locations from sample or public data before plotting.",
+        "fullSize": true,
+        "width": 1482,
+        "height": 810
+      },
+      {
+        "src": "./assets/visuals/zipheatmap-about.png",
+        "alt": "ZipHeatMap About tab listing the app author and its data-validation, mapping, and export features.",
+        "caption": "About tab describing the app and its features.",
+        "fullSize": true,
+        "width": 667,
+        "height": 461
+      },
+      {
+        "src": "./assets/visuals/zipheatmap-splash.png",
+        "alt": "ZipHeatMap launch image with an NJIT wordmark over a colorful heat-map background.",
+        "caption": "ZipHeatMap launch image.",
+        "fullSize": true,
+        "width": 490,
+        "height": 483
+      },
+      {
+        "src": "./assets/visuals/zipheatmap.svg",
+        "alt": "Illustrated ZipHeatMap workflow from ZIP-code data to checks and a frequency map.",
+        "caption": "Illustrative workflow diagram, not an application screenshot.",
+        "width": 720,
+        "height": 440
+      }
+    ],
+    "cardCaption": "ZIP-frequency map · sample/public data in the actual app"
   },
   {
     "id": "tempo",

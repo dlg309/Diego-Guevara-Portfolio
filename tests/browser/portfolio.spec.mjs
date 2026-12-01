@@ -220,3 +220,24 @@ test('layout options reorder the same content and keep required links', async ({
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   }
 });
+
+test('ZipHeatMap app screenshots appear in selected work and project notes', async ({ page, request }) => {
+  await page.goto('./work/');
+  const cardImage = page.locator('.project-card').filter({ hasText: 'ZipHeatMap' }).getByRole('img');
+  await expect(cardImage).toHaveAttribute('src', /zipheatmap-map\.png$/);
+  await cardImage.scrollIntoViewIfNeeded();
+  await expect.poll(() => cardImage.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+  await page.goto('./case-studies/#zipheatmap');
+  await expect(page.locator('#zipheatmap .case-trigger')).toHaveAttribute('aria-expanded', 'true');
+  const caseStudy = page.locator('#zipheatmap');
+  await expect(caseStudy.locator('.case-media img').first()).toHaveAttribute('src', /zipheatmap-map\.png$/);
+  await caseStudy.getByText('More screenshots').click();
+  const screenshots = caseStudy.locator('.case-media img');
+  await expect(screenshots).toHaveCount(8);
+  for (const image of await screenshots.all()) {
+    const source = await image.getAttribute('src');
+    const response = await request.get(new URL(source, page.url()).href);
+    expect(response.ok(), source).toBe(true);
+    expect(await image.getAttribute('alt')).toBeTruthy();
+  }
+});
