@@ -83,6 +83,23 @@ function ProjectCard({ project, eager = false }) {
   );
 }
 
+function FeaturedCard({ project }) {
+  return (
+    <article className="featured-card">
+      <a className="featured-card__image" href={siteHref(`case-studies/#${project.id}`)} aria-label={`Read ${project.title} case study`}>
+        <img src={assetHref(project.image.src)} alt={project.image.alt} loading="lazy" width={project.image.width} height={project.image.height} />
+      </a>
+      <div className="featured-card__body">
+        <p className="featured-card__kind">{project.kind}</p>
+        <h3>{project.title}</h3>
+        <p>{project.summary}</p>
+        <ul className="tags" aria-label={`Technologies and topics for ${project.title}`}>{project.tags.slice(0, 3).map(tag => <li key={tag}>{tag}</li>)}</ul>
+        <a className="featured-card__link" href={siteHref(`case-studies/#${project.id}`)}>View case study<span className="sr-only"> for {project.title}</span></a>
+      </div>
+    </article>
+  );
+}
+
 function MeasuredCaseBody({ project }) {
   const content = useRef(null);
   // Keep the chosen component type stable when the sticky header rerenders.
@@ -257,8 +274,9 @@ export default function App({ page = 'home' }) {
       <main id="main" tabIndex={-1}>
         {page === 'home' && <section className="hero wrap" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">{site.eyebrow}</p>
-            <h1 id="hero-title">{site.headline}<span>{site.headlineEmphasis}</span></h1>
+            <p className="eyebrow">NJIT · Business & Information Systems · Open to internships</p>
+            <h1 id="hero-title">{site.name}</h1>
+            <p className="hero-tagline">{site.headline} {site.headlineEmphasis}</p>
             <p className="hero-intro">{site.intro} {site.professionalFocus}</p>
             <div className="hero-actions">
               <a className="button button--primary" href={siteHref('work/')}>Explore my work<Arrow /></a>
@@ -268,6 +286,17 @@ export default function App({ page = 'home' }) {
             <div className="hero-links"><TextLink href={`mailto:${site.email}`}>Contact me</TextLink><TextLink href={site.linkedin}>LinkedIn</TextLink><TextLink href={site.github}>GitHub</TextLink></div>
           </div>
           {showLandscape && <Suspense fallback={null}><ProjectLandscape projects={orderedProjects} /></Suspense>}
+        </section>}
+        {page === 'home' && <section className="home-featured wrap" aria-labelledby="featured-title">
+          <div className="home-featured__heading">
+            <div><p className="eyebrow">Selected work</p><h2 id="featured-title">Projects in practice.</h2><p>A few ways I’ve connected software, data, and people’s work.</p></div>
+            <a href={siteHref('work/')} className="featured-all">See all projects</a>
+          </div>
+          <div className="featured-grid">{['zipheatmap', 'alpfa', 'tempo'].map(id => orderedProjects.find(project => project.id === id)).filter(Boolean).map(project => <FeaturedCard key={project.id} project={project} />)}</div>
+        </section>}
+        {page === 'home' && <section className="home-next wrap" aria-label="More about Diego">
+          <div><p className="eyebrow">The work behind the work</p><h2>Curious about the person behind the projects?</h2></div>
+          <div><p>I support University Advancement operations at NJIT and build tools that help make information easier to use.</p><a className="featured-all" href={siteHref('background/')}>About me</a><a className="featured-all" href={siteHref('experience/')}>Experience</a></div>
         </section>}
         {page === 'home' && <section className="layout-preview wrap" aria-labelledby="layout-preview-title"><div><p className="eyebrow">IS218 · Review 2</p><h2 id="layout-preview-title">Compare two portfolio layouts</h2><p>Explore the same work through a project-first or experience-first view.</p></div><div className="layout-preview-links"><a className="button button--secondary" href={siteHref('layout-options/?view=cards')}>Option A · Project-first<Arrow /></a><a className="button button--secondary" href={siteHref('layout-options/?view=index')}>Option B · Experience-first<Arrow /></a></div></section>}
         {page === 'work' && <section className="section section--work wrap" id="work" aria-labelledby="work-title">
@@ -288,3 +317,4 @@ export default function App({ page = 'home' }) {
     </>
   );
 }
+
