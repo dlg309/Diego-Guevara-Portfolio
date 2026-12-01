@@ -82,7 +82,7 @@ Leave these blank until a real classmate completes the task and retest.
 
 ## Review 2 — completed local slice (December 1, 2026)
 
-The public comparison added in [PR #16](https://github.com/dlg309/Diego-Guevara-Portfolio/pull/16) originally changed only the project list between cards and an index. This follow-up makes the two options distinct in information order and section navigation, using the existing content JSON for every project, experience entry, credential, skill group, résumé link, and profile link. The homepage now links directly to both options. The supplied `docs/download.svg` and `docs/download (1).svg` were inspected as project-first and experience-first mockups; the existing visual system remains in use.
+The public comparison added in [PR #16](https://github.com/dlg309/Diego-Guevara-Portfolio/pull/16) originally changed only the project list between cards and an index. [Commit 2735eec](https://github.com/dlg309/Diego-Guevara-Portfolio/commit/2735eec3ae7ae390c31e0eac3cc54ac505c5c63d) makes the two options distinct in information order and section navigation, using the existing content JSON for every project, experience entry, credential, skill group, résumé link, and profile link. The homepage now links directly to both options. The supplied `docs/download.svg` and `docs/download (1).svg` were inspected as project-first and experience-first mockups; the existing visual system remains in use.
 
 | Requirement | Status and evidence |
 | --- | --- |
