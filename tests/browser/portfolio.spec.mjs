@@ -9,7 +9,9 @@ test('pages, assets, project navigation, and accessibility', async ({ page, requ
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('./');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Practical software.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Diego Guevara');
+  await expect(page.locator('.featured-card')).toHaveCount(3);
+  await expect(page.locator('.featured-card').first()).toContainText('ZipHeatMap');
   await expect(page.locator('.project-card')).toHaveCount(0);
   await expect(page.locator('.nav-link[aria-current="page"]')).toHaveText('Home');
   expect((await new AxeBuilder({ page }).analyze()).violations, 'home').toEqual([]);
@@ -241,3 +243,4 @@ test('ZipHeatMap app screenshots appear in selected work and project notes', asy
     expect(await image.getAttribute('alt')).toBeTruthy();
   }
 });
+
