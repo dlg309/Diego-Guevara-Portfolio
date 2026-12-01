@@ -181,20 +181,42 @@ test('header transition stays stable around the scroll threshold', async ({ page
 });
 
 
-test('layout options keep the same project and profile links', async ({ page, request }) => {
+test('layout options reorder the same content and keep required links', async ({ page, request }) => {
+  await page.goto('./');
+  await expect(page.getByRole('link', { name: 'Option A · Project-first' })).toHaveAttribute('href', './layout-options/?view=cards');
+  await expect(page.getByRole('link', { name: 'Option B · Experience-first' })).toHaveAttribute('href', './layout-options/?view=index');
   await page.goto('./layout-options/?view=cards');
   const headings = await page.locator('#projects h3').allTextContents();
   expect(headings).toHaveLength(site.projectOrder.length);
+  await expect(page.locator('#layout-sections > :first-child')).toHaveAttribute('id', 'projects-section');
   await expect(page.getByRole('link', { name: 'GitHub profile' })).toHaveAttribute('href', site.github);
   await expect(page.getByRole('link', { name: 'LinkedIn profile' })).toHaveAttribute('href', site.linkedin);
-  const resume = page.getByRole('link', { name: 'Résumé draft (PDF)' });
+  await expect(page.getByRole('link', { name: 'Portfolio repository' })).toHaveAttribute('href', site.portfolioRepo);
+  const resume = page.getByRole('link', { name: 'Open résumé (PDF)' });
   const response = await request.get(new URL(await resume.getAttribute('href'), page.url()).href);
   expect(response.ok()).toBe(true);
-  await page.getByRole('button', { name: 'B · Project index' }).click();
+  const projectLinks = await page.locator('#projects .project-links a').evaluateAll(links => links.map(link => [link.textContent, link.href]));
+  const facts = await page.locator('#experience-list, #credentials-list, #skills-list').allTextContents();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.getByRole('button', { name: 'Option B · Experience-first' }).focus();
+  await page.keyboard.press('Enter');
   await expect(page.locator('#projects')).toHaveClass(/index/);
-  await expect(page.getByRole('button', { name: 'B · Project index' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Option B · Experience-first' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#layout-sections > :first-child')).toHaveAttribute('id', 'experience-section');
+  await expect(page).toHaveURL(/view=index/);
+  await page.reload();
+  await expect(page.locator('#layout-sections > :first-child')).toHaveAttribute('id', 'experience-section');
   expect(await page.locator('#projects h3').allTextContents()).toEqual(headings);
+  expect(await page.locator('#projects .project-links a').evaluateAll(links => links.map(link => [link.textContent, link.href]))).toEqual(projectLinks);
+  expect(await page.locator('#experience-list, #credentials-list, #skills-list').allTextContents()).toEqual(facts);
   await expect(page.locator('#projects .project-links a').first()).toHaveAttribute('href', '../case-studies/#alpfa');
+  await expect(page.locator('#group-section')).toContainText('pending project evidence');
+  await page.getByRole('link', { name: 'Projects', exact: true }).click();
+  await expect(page).toHaveURL(/#projects-section$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  if (page.viewportSize().width > 760) {
+    await page.setViewportSize({ width: 768, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  }
 });

@@ -269,6 +269,7 @@ export default function App({ page = 'home' }) {
           </div>
           {showLandscape && <Suspense fallback={null}><ProjectLandscape projects={orderedProjects} /></Suspense>}
         </section>}
+        {page === 'home' && <section className="layout-preview wrap" aria-labelledby="layout-preview-title"><div><p className="eyebrow">IS218 · Review 2</p><h2 id="layout-preview-title">Compare two portfolio layouts</h2><p>Explore the same work through a project-first or experience-first view.</p></div><div className="layout-preview-links"><a className="button button--secondary" href={siteHref('layout-options/?view=cards')}>Option A · Project-first<Arrow /></a><a className="button button--secondary" href={siteHref('layout-options/?view=index')}>Option B · Experience-first<Arrow /></a></div></section>}
         {page === 'work' && <section className="section section--work wrap" id="work" aria-labelledby="work-title">
           <SectionHeading number="01" label="SELECTED WORK" title="Projects with a purpose." id="work-title" description="Software, data, and operations projects—with my role and the evidence close at hand." />
           <div className="project-grid">

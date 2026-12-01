@@ -54,6 +54,8 @@ Set `fullSize` to `true` to provide a link to the original image, or omit it for
 
 The latest two-direction comparison, baseline and revised screenshots, browser-check output, and an unfilled peer-review record are kept in ignored `private/design-review/`. They are local review artifacts, not user-study findings or deployment assets. The selected direction uses a compact sans hierarchy, restrained surfaces, direct evidence links, and expandable case studies. The serif comparison is an alternative, not a tested user preference.
 
+The public [Review 2 layout comparison](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/) uses the same `site.json` and `projects.json` content in two orders: [Option A, project-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=cards) and [Option B, experience-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=index). The homepage links to both. The first puts project contributions at the top; the second puts experience, credentials, and skills before the same project list. See [the project record](docs/PORTFOLIO_RECORD.md) for the decision and status, and [the classmate script](docs/USER_RESEARCH.md) for the pending usability review. The required IS218 group customer case remains a clearly labeled gap until its facts and evidence are provided.
+
 ## Course record and privacy
 
 Update the public record with actual evidence, changed/checked/next notes, and a real peer review and retest when they happen. The example rubric in the brief is a quality guide; consult Canvas for official requirements and deadlines. RPS-001 is a separate assignment.

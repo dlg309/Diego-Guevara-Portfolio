@@ -65,7 +65,8 @@ This file contains only material intended for public sharing. Role comparisons, 
 - **Résumé and profiles:** the site links the [one-page résumé draft](https://dlg309.github.io/Diego-Guevara-Portfolio/Diego_Guevara_Resume_One_Page.pdf), [GitHub](https://github.com/dlg309), and [LinkedIn](https://www.linkedin.com/in/diegoguevara2093).
 - **Changed:** added a public comparison page whose two layouts share the same source content and links.
 - **Checked:** source paths and case-study destinations were reviewed. On November 26, PR #16 passed Verify portfolio (content, unit tests, audit, build, and size), Dead code and bundle budget, Browser and accessibility checks (including the new two-view link and overflow check), and CodeQL. The published comparison page opened with five project entries, résumé, GitHub, LinkedIn, and repository links; switching to the index retained the same entries. No classmate review or retest is claimed.
-- **Change/check link:** [Review 2 pull request and checks](https://github.com/dlg309/Diego-Guevara-Portfolio/pull/16). The aggregate CSS budget is 8 kB for the additional comparison route; its measured CSS was 6.81 kB gzip before the final browser test commit.\n- **Next:** confirm and add the IS218 group case; have a classmate find projects, résumé, GitHub, and LinkedIn; record the actual issue, change, and retest below. Keep the full career reflection in private Canvas.
+- **Change/check link:** [Review 2 pull request and checks](https://github.com/dlg309/Diego-Guevara-Portfolio/pull/16). The aggregate CSS budget is 8 kB for the additional comparison route; its measured CSS was 6.81 kB gzip before the final browser test commit.
+- **Next:** confirm and add the IS218 group case; have a classmate find projects, résumé, GitHub, and LinkedIn; record the actual issue, change, and retest below. Keep the full career reflection in private Canvas.
 
 ### Classmate task and outcome
 
@@ -78,3 +79,22 @@ Ask: “Starting at the homepage, find a creative project and the group customer
 - Retest / date / what they found:
 
 Leave these blank until a real classmate completes the task and retest.
+
+## Review 2 — completed local slice (December 1, 2026)
+
+The public comparison added in [PR #16](https://github.com/dlg309/Diego-Guevara-Portfolio/pull/16) originally changed only the project list between cards and an index. This follow-up makes the two options distinct in information order and section navigation, using the existing content JSON for every project, experience entry, credential, skill group, résumé link, and profile link. The homepage now links directly to both options. The supplied `docs/download.svg` and `docs/download (1).svg` were inspected as project-first and experience-first mockups; the existing visual system remains in use.
+
+| Requirement | Status and evidence |
+| --- | --- |
+| Two layouts with shared content and different organization | Implemented locally: [Option A, project-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=cards) puts project cards and case links first; [Option B, experience-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=index) puts experience, credentials, and skills first, then a compact project index. Both have the same facts, résumé PDFs, GitHub, LinkedIn, and project links. |
+| Creative project | Echo Mountain appears in both options, with its [case study](https://dlg309.github.io/Diego-Guevara-Portfolio/case-studies/#echo-mountain), live demo, and repository. |
+| Required IS218 group customer project | **Deferred by Diego until the project is further along.** The comparison labels the gap. The ALPFA collaborative case is separate and does not satisfy this requirement. |
+| Classmate review and feedback | **Awaiting a real classmate.** The [seven-task procedure and feedback fields](USER_RESEARCH.md) are ready. No observations, preferences, or issues are attributed to a reviewer. |
+| Feedback fix and retest | **Awaiting genuine feedback.** Create an issue, change and regression test, redeploy, then record the original reviewer's actual retest before closing it. |
+| Personal career reflection | Kept outside the published website and repository. |
+
+**Design decision:** Recommend Option A provisionally for a reviewer seeking evidence of work: visible project summaries, individual contributions, and direct case links make the portfolio's main proof easy to scan. Its tradeoff is that experience and qualifications require scrolling. Option B gives professional experience and certifications immediate priority and offers a shorter project index; its tradeoff is that project contributions and case studies come later and compact rows carry less visual context. The recommendation is a design judgment, not a measured usability result; the classmate's preference can change it.
+
+**Local verification, December 1:** `npm run check` passed for five projects; `npm test` passed 9/9; `npm run build` passed; `npm run size` passed at 97.5 kB aggregate JavaScript and 6.97 kB CSS gzip; `npm run deadcode`, `npm run assets:check`, and `npm audit --audit-level=high` passed with zero reported vulnerabilities. `npm run test:browser` passed 16/16 desktop and mobile Chromium tests. The layout test checks both orders, identical project and background content, résumé response, profile and repository URLs, section navigation, no horizontal overflow at desktop/tablet/mobile widths, and an Axe scan with zero reported violations. These results verify the local build; the new homepage links and changed layouts must still be checked after deployment. Automated checks do not establish human usability, a manual screen-reader result, or the missing group project.
+
+**Known limitations and next steps:** when the group project is ready, confirm its name, customer, repository, team roles, Diego's contribution, and checks, then add its evidence-backed case study. After that, run the complete classmate script and record actual feedback and retest. Verify the published build after this change. The project copies in `docs/` and personal reflection remain excluded from deployment.

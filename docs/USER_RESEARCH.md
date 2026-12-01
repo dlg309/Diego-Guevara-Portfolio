@@ -6,7 +6,40 @@
 
 Learn whether an internship reviewer can quickly understand Diego’s interests, identify his contribution, inspect evidence, and find a way to contact him. A second perspective is a potential collaborator looking for a practical explanation of a project. These are hypotheses to test, not conclusions.
 
-Run the neutral peer-review script with three separate consenting peers, mentors, or reviewers. Aim for a mix of mobile and desktop use where possible. Show the current local or otherwise authorized site. Ask each participant to think aloud; observe without steering them or explaining the layout. Ask permission before taking notes, and ask separately before any audio, video, or screen recording. A participant may skip a question or stop at any time. No tracking or recording has been installed. The fillable three-session sheet is in the ignored `private/design-review/PEER_REVIEW.md` file.
+Run the Review 2 task with one classmate; two additional reviewers can provide broader feedback later. Aim for a mix of mobile and desktop use if more people participate. Show the published site. Ask each participant to think aloud; observe without steering them or explaining the layout. Ask permission before taking notes, and ask separately before any audio, video, or screen recording. A participant may skip a question or stop at any time. No tracking or recording has been installed. The fillable three-session sheet is in the ignored `private/design-review/PEER_REVIEW.md` file.
+
+## Review 2 classmate script (ready to send)
+
+Send this link and the seven tasks below to a classmate: [portfolio homepage](https://dlg309.github.io/Diego-Guevara-Portfolio/). The two comparison URLs are [Option A — Project-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=cards) and [Option B — Experience-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=index). Use these URLs only after the updated build has been deployed and checked. The complete seven-task review should wait until the IS218 group case is ready; the other tasks may be piloted sooner. Start from the homepage, use your own path, and say when each task is done. Do not get hints unless you are stuck; note any help received.
+
+1. Find Echo Mountain, the creative browser game. Open its case study or live demo.
+2. Find the IS218 group customer project. This task is **not yet testable** because the project is still in progress. When its case is published, ask the reviewer to find it; until then, record the task as deferred rather than failed. ALPFA NJIT is a separate collaborative project.
+3. Find and open Diego's résumé PDF.
+4. Find Diego's GitHub and LinkedIn profiles.
+5. Identify Diego's individual contribution to one project and show where the evidence lives.
+6. Open both layout alternatives and navigate to projects and experience in each.
+7. Say which layout is easier to use and explain what made it easier or harder.
+
+For each task attempted, record the path you took, whether you completed it, any hesitation, and any help. After the session, send the filled feedback fields below to Diego. Do not enter personal information into a public GitHub issue without the reviewer's consent; a GitHub username or participant code is enough.
+
+### Feedback and issue fields
+
+Copy one block per task or problem into the eventual GitHub issue (or send it privately first). Leave retest blank until a real follow-up attempt.
+
+```text
+Reviewer name, GitHub username, or participant code:
+Review date:
+Device and browser:
+Task attempted:
+Expected result:
+Actual result and path taken:
+Difficulty encountered / help received:
+Suggested improvement:
+Preferred layout and reasoning:
+Retest date / task / actual result (pending):
+```
+
+When genuine feedback arrives, create or update a GitHub issue for each actionable problem, identify the cause, make the change, add a focused regression test, and reference the issue in the commit or pull request. Redeploy through the existing GitHub Pages workflow. Send the original reviewer the affected task and the updated link, then record what they actually found. Close the issue only after that retest verifies the improvement.
 
 ## First impression: five seconds
 
@@ -36,7 +69,7 @@ After each task, ask “What, if anything, was confusing?” Avoid leading quest
 
 ## Required peer review task
 
-For three real reviewers, use the short neutral sequence in `private/design-review/PEER_REVIEW.md`: a five-second homepage recall, finding Diego’s ALPFA contribution, then finding the résumé and email. Record each person’s actual observation, hesitation, task completion, and any assistance. If a change follows, retest the affected task with a real person and record the actual result in `PORTFOLIO_RECORD.md`. Keep results blank until sessions happen; do not infer feedback from automated checks.
+For the required Review 2 classmate, use the seven-task script above. The shorter sequence in `private/design-review/PEER_REVIEW.md` remains an optional follow-up for additional reviewers. Record each person’s actual observation, hesitation, task completion, and any assistance. If a change follows, retest the affected task with a real person and record the actual result in `PORTFOLIO_RECORD.md`. Keep results blank until sessions happen; do not infer feedback from automated checks.
 
 ## Navigation check: tree test
 

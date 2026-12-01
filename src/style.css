@@ -112,6 +112,9 @@ body.navigation-open { overflow: hidden; }
 @keyframes nav-panel-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(.625rem); } }
 @keyframes nav-indicator-in { from { transform: scaleX(.35); opacity: .4; } to { transform: scaleX(1); opacity: 1; } }
 .hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-12); padding-block: var(--space-16); }
+.layout-preview { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-6); padding-block: var(--space-8); border-top: 1px solid var(--line-soft); }
+.layout-preview h2 { margin-block: var(--space-2); font-size: clamp(1.4rem, 2.5vw, 2rem); }
+.layout-preview-links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .hero::before { position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: linear-gradient(115deg, #101b2d33, #17263d55 55%, #101b2d22); content: ''; pointer-events: none; }
 .hero-copy { max-width: 68ch; }
 .hero > *, .case-content > *, .contact > * { min-width: 0; }
