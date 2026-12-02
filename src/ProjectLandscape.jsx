@@ -83,8 +83,8 @@ export default function ProjectLandscape({ projects }) {
             <rect className="landscape-hit" x="-108" y={project.id === 'rps' ? -15 : -95} width="216" height={project.id === 'rps' ? 115 : 195} rx="10" />
             <g className="landscape-landmark" aria-hidden="true">
               <g transform="scale(.85)">
-              <path d="M-74 26L0-15L74 26V36L0 78L-74 36Z" fill="#101b2d" stroke="#344966" />
-              <path className="landscape-platform" d="M-74 26L0-15L74 26L0 68Z" fill="#17263d" stroke="#59718f" />
+              <path d="M-74 26L0-15L74 26V36L0 78L-74 36Z" fill="var(--surface)" stroke="var(--line)" />
+              <path className="landscape-platform" d="M-74 26L0-15L74 26L0 68Z" fill="var(--surface-raised)" stroke="var(--line)" />
               <LandmarkArt id={project.id} />
               </g>
             </g>

@@ -28,7 +28,7 @@ test('homepage metadata uses the verified Pages URL and existing preview assets'
   assert.equal(metaContent('property', 'og:image:width'), '1200');
   assert.equal(metaContent('property', 'og:image:height'), '630');
   assert.ok(existsSync('public/visuals/portfolio-social.png'));
-  assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\.\/visuals\/favicon\.svg\?v=navy"\s*\/>/);
+  assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\.\/visuals\/favicon\.svg\?v=blue"\s*\/>/);
   assert.ok(existsSync('public/visuals/favicon.svg'));
 });
 
