@@ -10,7 +10,7 @@ export default defineConfig({
   workers: 2,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: external || 'http://127.0.0.1:4173/',
+    baseURL: external || 'http://127.0.0.1:4173/Diego-Guevara-Portfolio/',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     launchOptions: {
@@ -24,8 +24,8 @@ export default defineConfig({
   ],
   ...(!external && {
     webServer: {
-      command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
-      url: 'http://127.0.0.1:4173/',
+      command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort --base=/Diego-Guevara-Portfolio/',
+      url: 'http://127.0.0.1:4173/Diego-Guevara-Portfolio/',
       reuseExistingServer: false,
     },
   }),

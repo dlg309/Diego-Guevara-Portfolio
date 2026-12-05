@@ -8,18 +8,18 @@ import './style.css';
 const page = document.documentElement.dataset.page || 'home';
 const legacySections = {
   work: 'work/',
-  'case-studies': 'case-studies/',
+  'case-studies': 'work/',
   about: 'background/',
   approach: 'background/#approach',
   experience: 'experience/',
   contact: 'contact/',
 };
 
-let destination;
+let destination = page === 'case-studies' ? `work/${window.location.hash}` : undefined;
 if (page === 'home' && window.location.hash) {
   let id = '';
   try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { /* Ignore malformed old fragments. */ }
-  destination = legacySections[id] || (projects.some(project => project.id === id) && `case-studies/#${id}`);
+  destination = legacySections[id] || (projects.some(project => project.id === id) && `work/#${id}`);
 }
 
 if (destination) window.location.replace(siteHref(destination));

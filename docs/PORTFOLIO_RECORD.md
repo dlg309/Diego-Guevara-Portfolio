@@ -1,5 +1,13 @@
 # Portfolio project record
 
+## Current local update — December 5, 2026
+
+The site now uses sapphire surfaces with electric cyan and ice-blue highlights, a single Work destination with project evidence accordions, and reduced-motion-aware scroll reveals. The homepage comparison links are labeled Projects first / Experience first; JSON controls project order and the featured prefix. Legacy case-study URLs retain their hashes through a redirect to Work.
+
+Echo Mountain V1 retains browser evidence; V3 is a separate Unity source-based case pinned to `94b91e6`, with historical 41/41 PlayMode/build reports distinguished from unresolved manual-player, persistence, hardware, audio, and performance checks. Nanina's In the Park experience and supported ALPFA committee detail were added from résumé sources. Further involvement claims remain pending evidence. ALPFA ownership and contribution attribution remain explicit.
+
+Local verification passed: 22 desktop/mobile Chromium tests, build, content/assets, dead-code, audit and unchanged bundle budgets. The Node suite had 5 passes and 4 jq-dependent skips. No deployment or issue closure occurred. See [the complete source, file-change, check, and limitation report](UPDATE_VERIFICATION_2026-12-05.md) for current evidence; older dated records below describe historical work.
+
 ## Audience and promise
 
 Primary reader: an internship recruiter scanning for what Diego has done and can explain. Hypothesis: clear contributions and checked results help them decide whether to investigate further. Secondary reader: a potential collaborator looking for a practical problem-solving approach and a way to connect. Hypothesis: plain language and project context make a technical project approachable. These are hypotheses, not user research findings.

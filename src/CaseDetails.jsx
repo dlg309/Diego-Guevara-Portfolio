@@ -6,6 +6,7 @@ const sectionStages = {
   zipheatmap: [0, 1, 2, 3, 4],
   tempo: [0, 1, 2, 3, 4],
   'echo-mountain': [0, 1, 2, 3, 4],
+  'echo-mountain-v3': [0, 1, 2, 3, 4],
   rps: [0, 1, 2, 3, 4],
 };
 
@@ -26,7 +27,7 @@ export default function CaseDetails({ project }) {
           })}</div>
         </div>
         {remainingLinks.length > 0 && <div className="case-links">{remainingLinks.map(link => <TextLink key={link.url} href={link.url}>{link.label}</TextLink>)}</div>}
-        <a className="back-link" href={siteHref('work/')}>↑ Back to selected work</a>
+        <a className="back-link" href={siteHref('work/#work')}>Back to project list</a>
     </div>
   );
 }

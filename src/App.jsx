@@ -5,6 +5,7 @@ import { Arrow, TextLink, ProjectMedia, assetHref, siteHref } from './ProjectMed
 import ContactActions from './ContactActions';
 import site from './content/site.json';
 import projects from './content/projects.json';
+import { setupScrollReveals } from './scrollReveals';
 
 let loadedCaseDetails;
 let caseDetailsRequest;
@@ -18,7 +19,6 @@ const ProjectLandscape = lazy(() => import('./ProjectLandscape'));
 const navigationItems = [
   { label: 'Home', path: '', page: 'home' },
   { label: 'Work', path: 'work/', page: 'work' },
-  { label: 'Case studies', path: 'case-studies/', page: 'case-studies' },
   { label: 'Background', path: 'background/', page: 'background' },
   { label: 'Experience', path: 'experience/', page: 'experience' },
   { label: 'Contact', path: 'contact/', page: 'contact' },
@@ -66,8 +66,10 @@ function MobileNavigation({ currentPage }) {
 }
 
 function ProjectCard({ project, eager = false }) {
+  const panel = useRef(null);
   return (
-    <article className="project-card" aria-labelledby={`card-${project.id}`}>
+    <Accordion.Item asChild value={project.id}>
+    <article id={project.id} className="project-card case-study" aria-labelledby={`card-${project.id}`}>
       <div className="project-card__intro">
         <div className="project-meta"><span>{project.number} / {project.kind}</span><span className="status">{project.status}</span></div>
         <h2 id={`card-${project.id}`}>{project.title}</h2>
@@ -76,17 +78,22 @@ function ProjectCard({ project, eager = false }) {
       </div>
       <ProjectMedia project={project} eager={eager} />
       <div className="project-card__footer">
-        <div className="project-actions"><a className="text-link" href={siteHref(`case-studies/#${project.id}`)}>Read case study<span className="sr-only"> for {project.title}</span><Arrow /></a>{project.demoUrl && <TextLink href={project.demoUrl}>Play {project.title}</TextLink>}</div>
+        <Accordion.Header asChild><h3 className="case-heading"><Accordion.Trigger className="case-trigger" onClick={() => {
+          if (panel.current?.dataset.state === 'open') panel.current.style.setProperty('--case-closing-height', `${panel.current.getBoundingClientRect().height}px`);
+        }}><span>Contribution & evidence<span className="sr-only"> for {project.title}</span></span><span className="case-toggle" aria-hidden="true" /></Accordion.Trigger></h3></Accordion.Header>
+        {project.demoUrl && <TextLink href={project.demoUrl}>Play {project.title}</TextLink>}
         <ul className="tags" aria-label={`Technologies and topics for ${project.title}`}>{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
       </div>
+      <Accordion.Content className="case-panel" ref={panel}><MeasuredCaseBody project={project} /></Accordion.Content>
     </article>
+    </Accordion.Item>
   );
 }
 
 function FeaturedCard({ project }) {
   return (
     <article className="featured-card">
-      <a className="featured-card__image" href={siteHref(`case-studies/#${project.id}`)} aria-label={`Read ${project.title} case study`}>
+      <a className="featured-card__image" href={siteHref(`work/#${project.id}`)} aria-label={`Read ${project.title} case study`}>
         <img src={assetHref(project.image.src)} alt={project.image.alt} loading="lazy" width={project.image.width} height={project.image.height} />
       </a>
       <div className="featured-card__body">
@@ -94,7 +101,7 @@ function FeaturedCard({ project }) {
         <h3>{project.title}</h3>
         <p>{project.summary}</p>
         <ul className="tags" aria-label={`Technologies and topics for ${project.title}`}>{project.tags.slice(0, 3).map(tag => <li key={tag}>{tag}</li>)}</ul>
-        <a className="featured-card__link" href={siteHref(`case-studies/#${project.id}`)}>View case study<span className="sr-only"> for {project.title}</span></a>
+        <a className="featured-card__link" href={siteHref(`work/#${project.id}`)}>Explore project<span className="sr-only">: {project.title}</span></a>
       </div>
     </article>
   );
@@ -117,11 +124,11 @@ function MeasuredCaseBody({ project }) {
       panel.style.setProperty('--case-content-height', `${height}px`);
       // Suspense and expanded galleries can change the natural height after
       // Radix has measured it. Retarget from the currently visible height.
-      if (previousHeight !== undefined && panel.dataset.state === 'open') {
+      if (previousHeight !== undefined && panel.dataset.state === 'open' && !motion.matches) {
         resizeAnimation?.cancel();
         resizeAnimation = panel.animate(
           [{ height: `${fromHeight}px` }, { height: `${height}px` }],
-          { duration: motion.matches ? 300 : 480, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+          { duration: 480, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
         );
       }
       previousHeight = height;
@@ -147,31 +154,6 @@ function MeasuredCaseBody({ project }) {
   return <div className="case-measure" ref={content}><Suspense fallback={<p role="status">Loading case study…</p>}><Details project={project} /></Suspense></div>;
 }
 
-function CaseStudy({ project }) {
-  const panel = useRef(null);
-  return (
-    <Accordion.Item asChild className="case-study" value={project.id}>
-      <article id={project.id}>
-        <Accordion.Header asChild><h2 className="case-heading">
-          <Accordion.Trigger className="case-trigger" onClick={() => {
-            if (panel.current?.dataset.state === 'open') {
-              panel.current.style.setProperty('--case-closing-height', `${panel.current.getBoundingClientRect().height}px`);
-            }
-          }}>
-            <span className="case-number" aria-hidden="true">{project.number}</span>
-            <span className="case-summary-title"><span className="case-kind">{project.kind}</span><span className="case-title">{project.title}</span></span>
-            <span className="status">{project.status}</span>
-            <span className="case-toggle" aria-hidden="true" />
-          </Accordion.Trigger>
-        </h2></Accordion.Header>
-        <Accordion.Content className="case-panel" ref={panel}>
-          <MeasuredCaseBody project={project} />
-        </Accordion.Content>
-      </article>
-    </Accordion.Item>
-  );
-}
-
 function SectionHeading({ number, label, title, description, id }) {
   return <div className="section-heading"><div><p className="eyebrow">{number && `${number} / `}{label}</p><h1 id={id}>{title}</h1></div>{description && <p>{description}</p>}</div>;
 }
@@ -186,10 +168,10 @@ function CredentialsAndInvolvement({ items }) {
 
 function useCaseStudyAnchors(currentPage) {
   useEffect(() => {
-    if (currentPage !== 'case-studies') return;
+    if (currentPage !== 'work') return;
     // Load the small details chunk before the visitor reaches the dropdowns,
     // keeping the first disclosure from animating a loading placeholder.
-    const notes = document.getElementById('case-studies');
+    const notes = document.getElementById('work');
     const preload = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) {
         loadCaseDetails().catch(() => {});
@@ -218,13 +200,14 @@ function useCaseStudyAnchors(currentPage) {
   }, [currentPage]);
 }
 
-const projectOrder = site.projectOrder || projects.map(project => project.id);
-const orderedProjects = [...projects]
-    .sort((left, right) => projectOrder.indexOf(left.id) - projectOrder.indexOf(right.id))
+// One intentional order for Work, the home feature, and the comparison layouts.
+const orderedProjects = site.projectOrder.map(id => projects.find(project => project.id === id))
+    .filter(Boolean)
     .map((project, index) => ({ ...project, number: String(index + 1).padStart(2, '0') }));
 
 export default function App({ page = 'home' }) {
   useCaseStudyAnchors(page);
+  useEffect(() => setupScrollReveals(), [page]);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showLandscape, setShowLandscape] = useState(() => page === 'home' && window.matchMedia('(min-width: 1200px)').matches);
   useEffect(() => {
@@ -292,22 +275,18 @@ export default function App({ page = 'home' }) {
             <div><p className="eyebrow">Selected work</p><h2 id="featured-title">Projects in practice.</h2><p>A few ways I’ve connected software, data, and people’s work.</p></div>
             <a href={siteHref('work/')} className="featured-all">See all projects</a>
           </div>
-          <div className="featured-grid">{['zipheatmap', 'alpfa', 'tempo'].map(id => orderedProjects.find(project => project.id === id)).filter(Boolean).map(project => <FeaturedCard key={project.id} project={project} />)}</div>
+          <div className="featured-grid">{orderedProjects.slice(0, site.featuredProjectCount).map(project => <FeaturedCard key={project.id} project={project} />)}</div>
         </section>}
         {page === 'home' && <section className="home-next wrap" aria-label="More about Diego">
           <div><p className="eyebrow">The work behind the work</p><h2>Curious about the person behind the projects?</h2></div>
           <div><p>I support University Advancement operations at NJIT and build tools that help make information easier to use.</p><a className="featured-all" href={siteHref('background/')}>About me</a><a className="featured-all" href={siteHref('experience/')}>Experience</a></div>
         </section>}
-        {page === 'home' && <section className="layout-preview wrap" aria-labelledby="layout-preview-title"><div><p className="eyebrow">IS218 · Review 2</p><h2 id="layout-preview-title">Compare two portfolio layouts</h2><p>Explore the same work through a project-first or experience-first view.</p></div><div className="layout-preview-links"><a className="button button--secondary" href={siteHref('layout-options/?view=cards')}>Option A · Project-first<Arrow /></a><a className="button button--secondary" href={siteHref('layout-options/?view=index')}>Option B · Experience-first<Arrow /></a></div></section>}
+        {page === 'home' && <section className="layout-preview wrap" aria-labelledby="layout-preview-title"><div><p className="eyebrow">Layout experiments</p><h2 id="layout-preview-title">Two ways to explore.</h2><p>The same work and experience, with a different starting point.</p></div><div className="layout-preview-links"><a className="button button--secondary" href={siteHref('layout-options/?view=cards')}>Projects first<Arrow /></a><a className="button button--secondary" href={siteHref('layout-options/?view=index')}>Experience first<Arrow /></a></div></section>}
         {page === 'work' && <section className="section section--work wrap" id="work" aria-labelledby="work-title">
           <SectionHeading number="01" label="SELECTED WORK" title="Projects with a purpose." id="work-title" description="Software, data, and operations projects—with my role and the evidence close at hand." />
-          <div className="project-grid">
+          <Accordion.Root className="project-grid" type="multiple">
             {orderedProjects.map((project, index) => <ProjectCard key={project.id} project={project} eager={index === 0} />)}
-          </div>
-        </section>}
-        {page === 'case-studies' && <section className="section wrap" id="case-studies" aria-labelledby="notes-title">
-          <SectionHeading number="02" label="PROJECT NOTES" title="The work, in context." id="notes-title" description="Open a case study for the problem, contribution, decisions, checks, and limitations." />
-          <Accordion.Root className="case-list" type="multiple">{orderedProjects.map(project => <CaseStudy key={project.id} project={project} />)}</Accordion.Root>
+          </Accordion.Root>
         </section>}
         {page === 'background' && <section className="section wrap" id="about" aria-labelledby="about-title"><SectionHeading number="03" label="BACKGROUND & APPROACH" title="A business lens. A builder’s curiosity." id="about-title" description="Understand the need, make the work tangible, and check the result." /><div className="background-grid"><div className="about-copy"><p className="lead">{site.about}</p><p>{site.aboutDetail}</p><h2 className="small-heading">What I’m exploring</h2><ul className="interest-list">{site.interests.map(interest => <li key={interest}>{interest}</li>)}</ul></div><div className="approach-content" id="approach"><h2>How I approach the work</h2><div className="principles"><div><span aria-hidden="true">01</span><h3>Understand the need</h3><p>Ask how the work gets done and where people encounter friction.</p></div><div><span aria-hidden="true">02</span><h3>Make it tangible</h3><p>Build something specific enough to try, discuss, and improve.</p></div><div><span aria-hidden="true">03</span><h3>Check the work</h3><p>Use tests, evidence, and honest limitations to guide the next step.</p></div></div></div></div><div className="skills-area"><h2>Skills used in projects and coursework</h2><SkillGroups groups={site.skillGroups} /></div></section>}
         {page === 'experience' && <section className="section wrap" id="experience" aria-labelledby="experience-title"><SectionHeading number="04" label="EXPERIENCE & INVOLVEMENT" title="Where I’ve put the work to use." id="experience-title" /><div className="experience">{site.experience.map(item => <article className="experience-entry" key={`${item.organization}-${item.title}`}><span className="experience-dates">{item.dates}</span><h2>{item.title}</h2><p className="experience-meta">{item.organization}</p><p>{item.summary}</p></article>)}</div><CredentialsAndInvolvement items={site.credentialsAndInvolvement} /></section>}

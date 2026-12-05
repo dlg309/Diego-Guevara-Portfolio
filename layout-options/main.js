@@ -2,6 +2,7 @@ import site from '../src/content/site.json';
 import projects from '../src/content/projects.json';
 import '../src/style.css';
 import './style.css';
+import { setupScrollReveals } from '../src/scrollReveals';
 
 const ordered = site.projectOrder
   .map(id => projects.find(project => project.id === id))
@@ -39,7 +40,7 @@ ordered.forEach(project => {
   const contribution = element('p', 'contribution');
   contribution.append(element('strong', '', 'My contribution: '), document.createTextNode(project.cardContribution));
   const actions = element('div', 'project-links');
-  actions.append(link('Case study', '../case-studies/#' + encodeURIComponent(project.id)));
+  actions.append(link('Contribution & evidence', '../work/#' + encodeURIComponent(project.id)));
   project.links?.filter(item => /github\.com/.test(item.url)).forEach(item => {
     actions.append(link(item.label, item.url));
   });
@@ -96,3 +97,4 @@ function setView(view) {
 }
 Object.entries(buttons).forEach(([view, button]) => button.addEventListener('click', () => setView(view)));
 setView(new URLSearchParams(location.search).get('view'));
+setupScrollReveals();

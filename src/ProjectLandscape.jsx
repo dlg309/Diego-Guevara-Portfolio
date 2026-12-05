@@ -4,7 +4,7 @@ const landmarks = [
   { id: 'alpfa', x: 155, y: 160, label: 'ALPFA NJIT App' },
   { id: 'zipheatmap', x: 445, y: 165, label: 'ZipHeatMap' },
   { id: 'tempo', x: 125, y: 365, label: 'Tempo' },
-  { id: 'echo-mountain', x: 455, y: 365, label: 'Echo Mountain' },
+  { id: 'echo-mountain-v3', x: 455, y: 365, label: 'Echo Mountain V3' },
   { id: 'rps', x: 295, y: 490, label: 'Rock, Paper, Scissors' },
 ];
 
@@ -46,7 +46,7 @@ function LandmarkArt({ id }) {
     <rect x="-14" y="-47" width="30" height="23" rx="4" fill="#a9caff" />
     <path d="M-6-36L-1-31L7-40" fill="none" stroke="#142238" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
   </g>;
-  if (id === 'echo-mountain') return <g>
+  if (id.startsWith('echo-mountain')) return <g>
     <path d="M-75 16L-20-87L45 16Z" fill="#405c7d" />
     <path d="M-20-87L-8-14L45 16Z" fill="#263d58" />
     <path d="M-20-87L-40-49L-25-54L-10-39L0-53Z" fill="#b8cce2" />
@@ -78,7 +78,7 @@ export default function ProjectLandscape({ projects }) {
       {landmarks.map(landmark => {
         const project = projects.find(item => item.id === landmark.id);
         if (!project) return null;
-        return <a className="landscape-project" href={siteHref(`case-studies/#${project.id}`)} key={project.id} aria-label={project.id === 'rps' ? undefined : `Read case study for ${project.title}`}>
+        return <a className="landscape-project" href={siteHref(`work/#${project.id}`)} key={project.id} aria-label={project.id === 'rps' ? undefined : `Read case study for ${project.title}`}>
           <g transform={`translate(${landmark.x} ${landmark.y})`}>
             <rect className="landscape-hit" x="-108" y={project.id === 'rps' ? -15 : -95} width="216" height={project.id === 'rps' ? 115 : 195} rx="10" />
             <g className="landscape-landmark" aria-hidden="true">

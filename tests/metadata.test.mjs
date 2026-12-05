@@ -37,7 +37,8 @@ test('each portfolio page has its own metadata and a build entry', () => {
     const pageHtml = readFileSync(`${page}/index.html`, 'utf8');
     assert.match(pageHtml, new RegExp(`<html lang="en" data-page="${page}" data-root="\\.\\.">`));
     assert.match(pageHtml, new RegExp(`<title>[^<]+ \\| Diego Guevara<\\/title>`));
-    assert.match(pageHtml, new RegExp(`<link rel="canonical" href="${pageUrl}${page}/"\\s*/>`));
+    const canonicalPage = page === 'case-studies' ? 'work' : page;
+    assert.match(pageHtml, new RegExp(`<link rel="canonical" href="${pageUrl}${canonicalPage}/"\\s*/>`));
     assert.match(pageHtml, /<meta name="description" content="[^"]+"\s*\/>/);
     assert.match(pageHtml, /src="\.\.\/src\/main\.jsx"/);
   }

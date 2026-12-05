@@ -1,118 +1,6 @@
 [
   {
-    "id": "alpfa",
-    "number": "01",
-    "kind": "Collaborative · Mobile app",
-    "status": "In development",
-    "title": "ALPFA NJIT App",
-    "summary": "A chapter mobile app for finding events, meeting the E-Board, and sharing photos.",
-    "role": "E-Board content updates and app support",
-    "scope": "Collaborative chapter app",
-    "verifiedContribution": "Added two E-Board profiles, updated member information and headshots, and committed loading-screen layout and dependency fixes.",
-    "tags": [
-      "React Native",
-      "Expo",
-      "TypeScript"
-    ],
-    "overview": "A collaborative mobile app for the ALPFA NJIT chapter, bringing chapter events, E-Board profiles, and photo sharing into one place.",
-    "sections": [
-      {
-        "title": "The problem",
-        "text": "Give chapter members a convenient place to find events, learn about the E-Board, and engage with the chapter."
-      },
-      {
-        "title": "My contribution",
-        "text": "I added two E-Board profiles, updated member information and headshots, and committed loading-screen layout and dependency fixes. My project partner, AnabhayanA, owns the repository.",
-        "links": [
-          {
-            "label": "See my E-Board update",
-            "url": "https://github.com/AnabhayanA/alpfa-njit-app/commit/768aa0d"
-          },
-          {
-            "label": "See my headshot updates",
-            "url": "https://github.com/AnabhayanA/alpfa-njit-app/commit/aff7214c2863175ff8c1b98a97cb141e998dc68e"
-          },
-          {
-            "label": "See my loading-screen and dependency fixes",
-            "url": "https://github.com/AnabhayanA/alpfa-njit-app/commit/44e5a033497fc267570cbe378f5610a4e87201f5"
-          }
-        ]
-      },
-      {
-        "title": "What the team built",
-        "text": "The app code includes chapter calendar events and reminders, an E-Board directory, and a capture flow for selecting or taking photos and sharing them through a backend. The camera flow includes filters and optional location labels."
-      },
-      {
-        "title": "Status & limitations",
-        "text": "The project documentation says core features are implemented, with final visual polish, cross-device QA, and production builds still ahead. The repository includes a legacy upload backend, but not the source for the production Cloudflare Worker. I did not retest the production integration for this portfolio."
-      }
-    ],
-    "links": [
-      {
-        "label": "View partner’s repository",
-        "url": "https://github.com/AnabhayanA/alpfa-njit-app"
-      },
-      {
-        "label": "See my E-Board update",
-        "url": "https://github.com/AnabhayanA/alpfa-njit-app/commit/768aa0d"
-      }
-    ],
-    "cardContribution": "I added E-Board profiles and headshots and committed loading-screen and dependency fixes.",
-    "image": {
-      "src": "./assets/visuals/alpfa-dashboard.jpg",
-      "alt": "ALPFA NJIT app dashboard with a chapter event and links to events, the E-Board, and other app sections.",
-      "caption": "ALPFA NJIT app dashboard. Event details reflect the time of capture.",
-      "fullSize": true,
-      "linkLabel": "View full-size dashboard screenshot",
-      "width": 1179,
-      "height": 2421
-    },
-    "gallery": [
-      {
-        "src": "./assets/visuals/alpfa-events.jpg",
-        "alt": "ALPFA NJIT app events screen displaying chapter events and notification controls.",
-        "caption": "Events screen. The listed events reflect the time of capture.",
-        "fullSize": true,
-        "linkLabel": "View full-size events screenshot",
-        "width": 1179,
-        "height": 2427
-      },
-      {
-        "src": "./assets/visuals/alpfa-about.jpg",
-        "alt": "ALPFA NJIT app About screen describing the chapter, its mission, and ways to get involved.",
-        "caption": "About screen.",
-        "fullSize": true,
-        "linkLabel": "View full-size About screenshot",
-        "width": 1179,
-        "height": 2378
-      },
-      {
-        "src": "./assets/visuals/alpfa-loading.jpg",
-        "alt": "ALPFA NJIT app loading screen displaying the ALPFA and NJIT marks.",
-        "caption": "Loading screen.",
-        "fullSize": true,
-        "linkLabel": "View full-size loading screenshot",
-        "width": 1095,
-        "height": 2373
-      },
-      {
-        "src": "./assets/visuals/alpfa-credit.jpg",
-        "alt": "ALPFA NJIT app credits section listing Diego Guevara as IT Committee app development support.",
-        "caption": "App credits showing Diego’s development support.",
-        "fullSize": true,
-        "linkLabel": "View full-size app credits screenshot",
-        "width": 1179,
-        "height": 1077
-      }
-    ],
-    "galleryPreviewCaption": "ALPFA NJIT app dashboard and events screens. Event details reflect the time of capture.",
-    "galleryLayout": "phone",
-    "cardCaption": "Dashboard and events · actual app screens",
-    "featureCaption": "Actual app screens. Events reflect the time of capture."
-  },
-  {
     "id": "zipheatmap",
-    "number": "02",
     "kind": "Individual · Operations",
     "status": "Packaged application",
     "title": "ZipHeatMap",
@@ -141,11 +29,11 @@
       },
       {
         "title": "Evidence and checks",
-      "text": "The maps made the geographic pattern easier to see and present to department leadership. The screenshots below show the MATLAB app using sample or public data, as confirmed by Diego; they do not verify the packaged Windows app, which was unavailable to rerun during this review."
+        "text": "The maps made the geographic pattern easier to see and present to department leadership. The screenshots below show the MATLAB app using sample or public data, as confirmed by Diego; they do not verify the packaged Windows app, which was unavailable to rerun during this review."
       },
       {
         "title": "Status, limitations, and privacy",
-      "text": "The app was packaged for Windows, but it was not available to rerun during this review. I have no measured time-savings figure or documented leadership decision to report. The published screenshots use sample or public data; real donor records, input spreadsheets, and maps based on private donor data remain unpublished."
+        "text": "The app was packaged for Windows, but it was not available to rerun during this review. I have no measured time-savings figure or documented leadership decision to report. The published screenshots use sample or public data; real donor records, input spreadsheets, and maps based on private donor data remain unpublished."
       }
     ],
     "links": [],
@@ -219,8 +107,121 @@
     "cardCaption": "ZIP-frequency map · sample/public data in the actual app"
   },
   {
+    "id": "alpfa",
+    "kind": "Collaborative · Mobile app",
+    "status": "In development",
+    "title": "ALPFA NJIT App",
+    "summary": "A chapter mobile app for finding events, meeting the E-Board, and sharing photos.",
+    "role": "E-Board content updates and app support",
+    "scope": "Collaborative chapter app",
+    "verifiedContribution": "Added two E-Board profiles, updated member information and headshots, and committed loading-screen layout and dependency fixes.",
+    "tags": [
+      "React Native",
+      "Expo",
+      "TypeScript"
+    ],
+    "overview": "A collaborative mobile app for the ALPFA NJIT chapter, bringing chapter events, E-Board profiles, and photo sharing into one place.",
+    "sections": [
+      {
+        "title": "The problem",
+        "text": "Give chapter members a convenient place to find events, learn about the E-Board, and engage with the chapter."
+      },
+      {
+        "title": "My contribution",
+        "text": "I added two E-Board profiles, updated member information and headshots, and committed loading-screen layout and dependency fixes. My project partner, AnabhayanA, owns the repository.",
+        "links": [
+          {
+            "label": "See my E-Board update",
+            "url": "https://github.com/AnabhayanA/alpfa-njit-app/commit/768aa0d"
+          },
+          {
+            "label": "See my headshot updates",
+            "url": "https://github.com/AnabhayanA/alpfa-njit-app/commit/aff7214c2863175ff8c1b98a97cb141e998dc68e"
+          },
+          {
+            "label": "See my loading-screen and dependency fixes",
+            "url": "https://github.com/AnabhayanA/alpfa-njit-app/commit/44e5a033497fc267570cbe378f5610a4e87201f5"
+          }
+        ]
+      },
+      {
+        "title": "What the team built",
+        "text": "The app code includes chapter calendar events and reminders, an E-Board directory, and a capture flow for selecting or taking photos and sharing them through a backend. The camera flow includes filters and optional location labels. Partner-authored commit f7a9533 separates the app (frontend/) and legacy server (backend/).",
+        "links": [
+          {
+            "label": "Inspect partner-authored frontend/backend reorganization",
+            "url": "https://github.com/AnabhayanA/alpfa-njit-app/commit/f7a9533b3c8c91eb1090fe8ca066c6256c29f2d6"
+          }
+        ]
+      },
+      {
+        "title": "Status & limitations",
+        "text": "The project documentation says core features are implemented, with final visual polish, cross-device QA, and production builds still ahead. The repository includes a legacy upload backend, but not the source for the production Cloudflare Worker. I did not retest the production integration for this portfolio. Expo Go cannot run its custom Swift modules."
+      }
+    ],
+    "links": [
+      {
+        "label": "View partner’s repository",
+        "url": "https://github.com/AnabhayanA/alpfa-njit-app"
+      },
+      {
+        "label": "See my E-Board update",
+        "url": "https://github.com/AnabhayanA/alpfa-njit-app/commit/768aa0d"
+      }
+    ],
+    "cardContribution": "I added E-Board profiles and headshots and committed loading-screen and dependency fixes.",
+    "image": {
+      "src": "./assets/visuals/alpfa-dashboard.jpg",
+      "alt": "ALPFA NJIT app dashboard with a chapter event and links to events, the E-Board, and other app sections.",
+      "caption": "ALPFA NJIT app dashboard. Event details reflect the time of capture.",
+      "fullSize": true,
+      "linkLabel": "View full-size dashboard screenshot",
+      "width": 1179,
+      "height": 2421
+    },
+    "gallery": [
+      {
+        "src": "./assets/visuals/alpfa-events.jpg",
+        "alt": "ALPFA NJIT app events screen displaying chapter events and notification controls.",
+        "caption": "Events screen. The listed events reflect the time of capture.",
+        "fullSize": true,
+        "linkLabel": "View full-size events screenshot",
+        "width": 1179,
+        "height": 2427
+      },
+      {
+        "src": "./assets/visuals/alpfa-about.jpg",
+        "alt": "ALPFA NJIT app About screen describing the chapter, its mission, and ways to get involved.",
+        "caption": "About screen.",
+        "fullSize": true,
+        "linkLabel": "View full-size About screenshot",
+        "width": 1179,
+        "height": 2378
+      },
+      {
+        "src": "./assets/visuals/alpfa-loading.jpg",
+        "alt": "ALPFA NJIT app loading screen displaying the ALPFA and NJIT marks.",
+        "caption": "Loading screen.",
+        "fullSize": true,
+        "linkLabel": "View full-size loading screenshot",
+        "width": 1095,
+        "height": 2373
+      },
+      {
+        "src": "./assets/visuals/alpfa-credit.jpg",
+        "alt": "ALPFA NJIT app credits section listing Diego Guevara as IT Committee app development support.",
+        "caption": "App credits showing Diego’s development support.",
+        "fullSize": true,
+        "linkLabel": "View full-size app credits screenshot",
+        "width": 1179,
+        "height": 1077
+      }
+    ],
+    "galleryLayout": "phone",
+    "cardCaption": "Dashboard and events · actual app screens"
+  },
+  {
     "id": "tempo",
-    "number": "03",
     "kind": "Collaborative project",
     "status": "Rebuild in progress",
     "title": "Tempo",
@@ -318,10 +319,9 @@
   },
   {
     "id": "echo-mountain",
-    "number": "04",
     "kind": "Individual · Browser game",
     "status": "Prototype in development",
-    "title": "Echo Mountain",
+    "title": "Echo Mountain V1",
     "summary": "A browser snowboarding game with downhill runs, aerial tricks, and keyboard or touch controls.",
     "role": "Primary repository contributor",
     "scope": "Browser game prototype",
@@ -331,7 +331,7 @@
       "Vite",
       "Game systems"
     ],
-    "overview": "Echo Mountain connects an interest in snowboarding with game development through a browser game with multiple riding modes, aerial tricks, and local records.",
+    "overview": "Echo Mountain V1 is the browser snowboarding prototype, with multiple riding modes, aerial tricks, and local records. Its browser screenshots and historical checks are separate from the Unity V3 project.",
     "cardContribution": "I added the prototype and iterated on game modes, controls, and tests.",
     "sections": [
       {
@@ -372,7 +372,7 @@
       },
       {
         "title": "Limitations & next steps",
-        "text": "The game remains a prototype. Automated checks and a short live demo run do not establish performance across all devices or a complete manual gameplay review."
+        "text": "The game remains a prototype. Automated checks and a short live demo run do not establish performance across all devices or a complete manual gameplay review. This is V1 browser evidence; it does not verify the separate Echo Mountain V3 Unity source or Windows builds."
       }
     ],
     "links": [
@@ -389,7 +389,7 @@
     "image": {
       "src": "./assets/visuals/echo-browser-downhill.png",
       "alt": "Echo Mountain browser game with the side settings panel, a downhill course, a snowboarder, obstacles, and live statistics.",
-      "caption": "Browser game: downhill gameplay and side settings panel.",
+      "caption": "Echo Mountain V1 · browser downhill gameplay and side settings panel.",
       "fullSize": true,
       "width": 1440,
       "height": 1000
@@ -420,13 +420,82 @@
         "height": 1257
       }
     ],
-    "cardContributionLabel": "Project scope",
-    "cardCaption": "Browser game · actual downhill gameplay capture",
+    "cardCaption": "V1 browser game · actual downhill gameplay capture",
     "proofLabel": "Verified evidence"
   },
   {
+    "id": "echo-mountain-v3",
+    "kind": "Individual project · Unity / Windows",
+    "status": "In development · Manual QA pending",
+    "title": "Echo Mountain V3",
+    "summary": "A Unity snowboarding prototype with two routes, trick scoring, local records, and replay.",
+    "role": "Project direction (coding-agent-assisted development)",
+    "scope": "Unity 6000.3.28f1 · Windows prototype",
+    "verifiedContribution": "My account owns the repository and authors its feature and test commits.",
+    "cardContribution": "I direct the project and review iteration with coding-agent assistance.",
+    "tags": [
+      "Unity",
+      "C#",
+      "PlayMode tests"
+    ],
+    "overview": "V3 is the separate Unity / C# Windows prototype. Glacier Pass is an 860 m course with Pine and Summit routes. V1 remains the playable browser version.",
+    "sections": [
+      {
+        "title": "The idea",
+        "text": "Explore snowboarding in a connected 3D course, with riding, tricks, and completed-run review."
+      },
+      {
+        "title": "Contribution and assistance",
+        "text": "I direct iteration on riding, records, replay, and tests. The project records document coding-agent assistance and user feedback; commit attribution does not establish unaided authorship.",
+        "links": [
+          {
+            "label": "Inspect V3 riding and pause changes",
+            "url": "https://github.com/dlg309/EchoMountainGame/commit/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810"
+          }
+        ]
+      },
+      {
+        "title": "Implemented in source",
+        "text": "Source implements Pine/Summit routes, jump practice, spins and grabs with landing-based scores, pause/restart/menu, versioned local records, and a three-minute in-memory replay. Saved ghosts and replay files are pending.",
+        "links": [
+          {
+            "label": "Read V3 controls and source scope",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810/README.md"
+          }
+        ]
+      },
+      {
+        "title": "Recorded checks",
+        "text": "At snapshot 94b91e6, the November 18 QA record reports 41/41 PlayMode tests and a successful GlacierPass-Polished-r2 Windows build. An earlier marginal camera-obstruction failure passed on rerun. These historical checks were not rerun for this portfolio.",
+        "links": [
+          {
+            "label": "Read V3 QA results and manual checklist",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810/docs/QA.md"
+          }
+        ]
+      },
+      {
+        "title": "Open limits",
+        "text": "The final polished r2 player was not manually launched in that pass. Standalone record persistence after reopening remains unresolved. Physical gamepad, audio, performance, and visual acceptance remain open. No GitHub release was present. The README names an older build; the newer QA record governs the polished build’s limits.",
+        "links": [
+          {
+            "label": "Read V3 current status and unresolved limits",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810/docs/STATUS.md"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "View V3 Unity repository",
+        "url": "https://github.com/dlg309/EchoMountainGame"
+      }
+    ],
+    "mediaLabel": "V3 · Source evidence",
+    "mediaNote": "V3 has no gameplay screenshot here; V1 media stays in its browser entry. Final art remains pending."
+  },
+  {
     "id": "rps",
-    "number": "05",
     "kind": "Individual · IS218 coursework",
     "status": "Completed coursework",
     "title": "Rock, Paper, Scissors",

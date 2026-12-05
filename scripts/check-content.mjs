@@ -54,6 +54,8 @@ for (const item of site.credentialsAndInvolvement || []) if (item.url) checkExte
 check(Array.isArray(projects) && projects.length > 0, 'projects must be a nonempty array');
 const projectIds = projects.map((project) => project.id);
 check(Array.isArray(site.projectOrder) && site.projectOrder.length === projectIds.length && new Set(site.projectOrder).size === projectIds.length && projectIds.every((id) => site.projectOrder.includes(id)), 'site.projectOrder must list every project exactly once');
+check(Number.isInteger(site.featuredProjectCount) && site.featuredProjectCount > 0 && site.featuredProjectCount <= projectIds.length, 'site.featuredProjectCount must select a populated prefix of projectOrder');
+check(site.projectOrder.slice(0, site.featuredProjectCount).every(id => projects.find(project => project.id === id)?.image), 'Featured projects require an image');
 const ids = new Set();
 for (const project of projects) {
   const name = project.title || 'Untitled project';

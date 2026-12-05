@@ -26,6 +26,12 @@
       "summary": "I maintain and check database records, investigate discrepancies, and support document, event, and office workflows. I developed ZipHeatMap to show donor concentration by ZIP code and make the geographic pattern easier to see and present to department leadership."
     },
     {
+      "title": "Waiter",
+      "organization": "Nanina’s In the Park – Catering and Wedding venue",
+      "dates": "April 2025 – Present",
+      "summary": "I provide table service for weddings and large events, coordinate with kitchen and event staff on plated meals, buffets, and cocktail hour service, and handle guest needs and special requests."
+    },
+    {
       "title": "Poll Worker / Election Administrator",
       "organization": "Essex County Board of Elections",
       "dates": "Nov 2023 - May 2024",
@@ -33,26 +39,89 @@
     }
   ],
   "skillGroups": [
-    { "label": "Frontend", "items": ["HTML & CSS", "JavaScript", "React", "Next.js"] },
-    { "label": "Backend and data", "items": ["Python", "Flask", "FastAPI", "PostgreSQL", "MATLAB"] },
-    { "label": "Mobile", "items": ["React Native", "Expo", "TypeScript"] },
-    { "label": "Testing and accessibility", "items": ["Automated tests", "API checks", "Keyboard review", "Contrast checks"] },
-    { "label": "Deployment and tooling", "items": ["Git & GitHub", "Vite", "Linux", "GitHub Pages"] }
+    {
+      "label": "Frontend",
+      "items": [
+        "HTML & CSS",
+        "JavaScript",
+        "React",
+        "Next.js"
+      ]
+    },
+    {
+      "label": "Backend and data",
+      "items": [
+        "Python",
+        "Flask",
+        "FastAPI",
+        "PostgreSQL",
+        "MATLAB"
+      ]
+    },
+    {
+      "label": "Mobile",
+      "items": [
+        "React Native",
+        "Expo",
+        "TypeScript"
+      ]
+    },
+    {
+      "label": "Testing and accessibility",
+      "items": [
+        "Automated tests",
+        "API checks",
+        "Keyboard review",
+        "Contrast checks"
+      ]
+    },
+    {
+      "label": "Deployment and tooling",
+      "items": [
+        "Git & GitHub",
+        "Vite",
+        "Linux",
+        "GitHub Pages"
+      ]
+    }
   ],
   "credentialsAndInvolvement": [
-    { "title": "AWS Certified Cloud Practitioner", "organization": "Amazon Web Services", "status": "Certified", "description": "Foundational cloud credential." },
-    { "title": "Microsoft Azure Fundamentals", "organization": "Microsoft", "status": "Certified", "description": "Foundational Azure credential." },
-    { "title": "ALPFA NJIT", "organization": "NJIT chapter", "status": "Jan 2026 – Present", "description": "IT Committee member and intramural team captain; contributor to chapter app work.", "url": "https://github.com/AnabhayanA/alpfa-njit-app", "linkLabel": "Partner’s app repository" },
-    { "title": "NJIT Legacy Leaders", "organization": "New Jersey Institute of Technology", "status": "Member", "description": "Volunteered at Student-Alumni Service Day in support of the Newark community." }
+    {
+      "title": "AWS Certified Cloud Practitioner",
+      "organization": "Amazon Web Services",
+      "status": "Certified",
+      "description": "Foundational cloud credential."
+    },
+    {
+      "title": "Microsoft Azure Fundamentals",
+      "organization": "Microsoft",
+      "status": "Certified",
+      "description": "Foundational Azure credential."
+    },
+    {
+      "title": "ALPFA NJIT",
+      "organization": "NJIT chapter",
+      "status": "Jan 2026 – Present",
+      "description": "IT Committee member and intramural team captain. I work with committee members to define requirements for the chapter app and member points system, coordinate implementation tasks, test features, and troubleshoot issues.",
+      "url": "https://github.com/AnabhayanA/alpfa-njit-app",
+      "linkLabel": "Partner’s app repository"
+    },
+    {
+      "title": "NJIT Legacy Leaders",
+      "organization": "New Jersey Institute of Technology",
+      "status": "Member",
+      "description": "Volunteered at Student-Alumni Service Day in support of the Newark community."
+    }
   ],
   "projectOrder": [
-    "alpfa",
     "zipheatmap",
+    "alpfa",
     "tempo",
     "echo-mountain",
+    "echo-mountain-v3",
     "rps"
   ],
   "headlineEmphasis": "Practical software.",
   "professionalFocus": "I’m exploring forward-deployed AI, UI/UX, and technical product roles.",
-  "featuredProject": "alpfa"
+  "featuredProjectCount": 3
 }
