@@ -27,13 +27,14 @@ Implemented locally in the existing VS Code Git checkout of `dlg309/Diego-Guevar
 | `layout-options/index.html`, `layout-options/main.js` | Projects first / Experience first labels, current Work destinations, shared reveal behavior. |
 | `playwright.config.js`, `tests/browser/portfolio.spec.mjs` | Tests run beneath `/Diego-Guevara-Portfolio/`; updated unified navigation and six-project checks; added V1/V3, alias, motion/focus/contrast and expanded-case checks. |
 | `scripts/check-content.mjs`, `tests/metadata.test.mjs` | Validate featured-prefix configuration and Work canonical for the legacy alias. |
+| `tests/maintenance.test.mjs` | Follow-up: portable Windows PATH delimiter and log path; confirm the mock CLI ran before accepting a safeguard refusal. |
 | `README.md`, `docs/PORTFOLIO_RECORD.md`, this file | Current routing/order/motion behavior, evidence, and actual verification results. |
 
 ## Repository checks
 
 - Dependency installation: `npm ci --ignore-scripts` passed using the unchanged lockfile. Node v24.22.3; temporary npm 11.6.2 outside the repository because npm was absent from PATH. No global installation or dependency version changes.
 - `npm run check`: passed for six projects and public assets.
-- `npm test`: **5 passed, 4 skipped, 0 failed**. The four pre-existing maintenance safeguards require jq, which was unavailable; they were not represented as passing.
+- Initial Node suite: **5 passed, 4 skipped, 0 failed** because jq was unavailable. At Diego's request, all four maintenance safeguards were subsequently run: **4/4 passed, none skipped**. The full `node --test tests/*.test.mjs` rerun passed **9/9, none skipped**. jq was still absent from this app's PATH after refreshing user/machine paths, so a temporary official jq 1.8.1 Windows binary was downloaded outside the repository and verified against the release SHA-256 manifest. The first attempted run exposed a Windows test-harness PATH delimiter/log-path problem; that harness was fixed without changing the production maintenance script. Each invocation now confirms the mock GitHub CLI actually ran, preventing missing tools from masquerading as safety refusals. These tests use a mock CLI and made no real GitHub changes.
 - `npm run build`: passed. Rolldown emits Radix `use client` directive warnings; no build failure resulted.
 - `npm run deadcode`, `npm run assets:check`: passed.
 - `npm audit --audit-level=high`: passed, zero reported vulnerabilities at the time of the check.

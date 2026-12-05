@@ -6,7 +6,7 @@ The site now uses sapphire surfaces with electric cyan and ice-blue highlights, 
 
 Echo Mountain V1 retains browser evidence; V3 is a separate Unity source-based case pinned to `94b91e6`, with historical 41/41 PlayMode/build reports distinguished from unresolved manual-player, persistence, hardware, audio, and performance checks. Nanina's In the Park experience and supported ALPFA committee detail were added from résumé sources. Further involvement claims remain pending evidence. ALPFA ownership and contribution attribution remain explicit.
 
-Local verification passed: 22 desktop/mobile Chromium tests, build, content/assets, dead-code, audit and unchanged bundle budgets. The Node suite had 5 passes and 4 jq-dependent skips. No deployment or issue closure occurred. See [the complete source, file-change, check, and limitation report](UPDATE_VERIFICATION_2026-12-05.md) for current evidence; older dated records below describe historical work.
+Local verification passed: 22 desktop/mobile Chromium tests, build, content/assets, dead-code, audit and unchanged bundle budgets. The Node suite initially had 5 passes and 4 jq-dependent skips; the requested jq follow-up passed all four safeguards and the full 9/9 Node suite with no skips after fixing Windows test-harness paths. The mock CLI made no real GitHub changes. No deployment or issue closure occurred. See [the complete source, file-change, check, and limitation report](UPDATE_VERIFICATION_2026-12-05.md) for current evidence; older dated records below describe historical work.
 
 ## Audience and promise
 

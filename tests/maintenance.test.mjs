@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { delimiter, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const hasJq = spawnSync('jq', ['--version']).status === 0;
@@ -24,9 +24,13 @@ esac
 `, { mode: 0o755 });
   try {
     const result = spawnSync('bash', ['scripts/github-maintenance.sh', '--repo', 'test/repo', ...args], {
-      encoding: 'utf8', env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, CALL_LOG: log },
+      encoding: 'utf8', env: { ...process.env, PATH: `${dir}${delimiter}${process.env.PATH}`, CALL_LOG: log.replaceAll('\\', '/') },
     });
-    return { ...result, calls: existsSync(log) ? readFileSync(log, 'utf8') : '' };
+    const calls = existsSync(log) ? readFileSync(log, 'utf8') : '';
+    assert.ifError(result.error);
+    // A missing shell/tool must not masquerade as a successful safety refusal.
+    assert.match(calls, /api repos\/test\/repo --jq \.default_branch/, result.stderr);
+    return { ...result, calls };
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 maintenanceTest('release deletion is preview-only by default', () => {
