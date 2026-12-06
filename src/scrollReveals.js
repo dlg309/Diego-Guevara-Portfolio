@@ -1,7 +1,7 @@
 // Content stays visible unless an observer can progressively reveal it.
 export function setupScrollReveals(root = document) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const targets = [...root.querySelectorAll('.featured-card, .home-next, .layout-preview, .project-card, .experience-entry, .credential, .skill-group, .principles > div, .about-copy, .fact-card, .project')];
+  const targets = [...root.querySelectorAll('.featured-card, .home-next, .layout-preview, .project-card, .experience-entry, .role-rail, .role-detail, .hobbies-block, .credential, .skill-group, .principles > div, .about-copy, .fact-card, .project')];
   let observer;
   const show = node => {
     node.classList.remove('reveal-pending');
