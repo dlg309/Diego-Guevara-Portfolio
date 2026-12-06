@@ -34,6 +34,17 @@ test('legacy links, V1/V3 evidence, and every disclosure remain accessible', asy
   await expect(v3.locator('.project-media img')).toHaveCount(1);
   await expect(v3.locator('.case-media img')).toHaveCount(7);
   await expect(v3.locator('.more-screens')).toHaveCount(1);
+  expect(await v3.locator('.case-media img').evaluateAll(images => images.map(image => image.getAttribute('src').split('/').pop()))).toEqual([
+    'echo-v3-high-traverse.jpg',
+    'echo-v3-menu.jpg',
+    'echo-v3-switchyard.jpg',
+    'echo-v3-west-ridge.jpg',
+    'echo-v3-rider-gallery.jpg',
+    'echo-v3-board-customizer.jpg',
+    'echo-v3-settings.jpg',
+  ]);
+  const thumbnailGap = await v3.locator('.media-viewport').evaluate(frame => Math.abs(frame.getBoundingClientRect().height - frame.querySelector('img').getBoundingClientRect().height));
+  expect(thumbnailGap).toBeLessThan(2);
   await expect(v3.getByRole('link', { name: 'Play Echo Mountain V3' })).toHaveCount(0);
   await expect(v3.locator('.case-body')).toContainText('not manually launched');
   await expect(page.locator('#echo-mountain').getByRole('link', { name: 'Play Echo Mountain V1' })).toHaveAttribute('href', 'https://dlg309.github.io/Echo-Mountain/');
