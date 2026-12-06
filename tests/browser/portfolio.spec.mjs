@@ -318,3 +318,39 @@ test('ZipHeatMap app screenshots appear in selected work and project notes', asy
   }
 });
 
+
+test('experience timeline and background stay usable at mobile and desktop sizes', async ({ page }) => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./experience/');
+    await expect(page.locator('.nav-link')).toHaveText(['Home', 'Work', 'Experience', 'Background', 'Contact']);
+    const roles = page.locator('.role-choice');
+    await expect(roles).toHaveCount(site.experience.length);
+    await expect(roles.first()).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.role-metrics')).toContainText('330');
+    await roles.nth(1).focus();
+    await page.keyboard.press('Enter');
+    await expect(roles.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.role-detail h2')).toHaveText('Waiter');
+    await expect(page.locator('.role-metrics')).toHaveCount(0);
+    await roles.nth(2).focus();
+    await page.keyboard.press('Space');
+    await expect(page.locator('.role-detail h2')).toHaveText('Poll Worker / Election Administrator');
+    await expect(page.locator('.experience-extras .credentials')).toHaveCount(2);
+    await expect(page.getByRole('heading', { name: 'Credentials', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Involvement', exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+    await page.goto('./background/');
+    await expect(page.locator('.hobby-list li')).toHaveCount(site.hobbies.length);
+    await expect(page.locator('.skill-group')).toHaveCount(site.skillGroups.length);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+    await page.goto('./layout-options/');
+    await expect(page.locator('.masthead nav a')).toHaveText(['Home', 'Work', 'Experience', 'Background', 'Contact']);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
