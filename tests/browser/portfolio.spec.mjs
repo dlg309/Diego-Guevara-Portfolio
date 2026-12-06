@@ -337,6 +337,8 @@ test('experience timeline and background stay usable at mobile and desktop sizes
     await roles.nth(2).focus();
     await page.keyboard.press('Space');
     await expect(page.locator('.role-detail h2')).toHaveText('Poll Worker / Election Administrator');
+    await expect(page.locator('.skills-area .skill-group')).toHaveCount(site.skillGroups.length);
+    expect(await page.locator('.experience-layout, .skills-area, .experience-extras').evaluateAll(nodes => nodes[0].compareDocumentPosition(nodes[1]) & Node.DOCUMENT_POSITION_FOLLOWING && nodes[1].compareDocumentPosition(nodes[2]) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
     await expect(page.locator('.experience-extras .credentials')).toHaveCount(2);
     await expect(page.getByRole('heading', { name: 'Credentials', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Involvement', exact: true })).toBeVisible();
@@ -345,7 +347,7 @@ test('experience timeline and background stay usable at mobile and desktop sizes
 
     await page.goto('./background/');
     await expect(page.locator('.hobby-list li')).toHaveCount(site.hobbies.length);
-    await expect(page.locator('.skill-group')).toHaveCount(site.skillGroups.length);
+    await expect(page.locator('.skill-group')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
