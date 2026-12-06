@@ -550,7 +550,8 @@
       }
     ],
     "cardCaption": "High Traverse · user-supplied V3 Unity screenshot",
-    "previewFit": "natural"
+    "previewFit": "natural",
+    "thumbnailOnly": true
   },
   {
     "id": "rps",
