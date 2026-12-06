@@ -252,7 +252,7 @@ test('header transition stays stable around the scroll threshold', async ({ page
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.getByRole('dialog').getByRole('link', { name: 'Background' }).click();
   await expect(page).toHaveURL(/\/background\/$/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('A business lens.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('The person behind the projects.');
 });
 
 
