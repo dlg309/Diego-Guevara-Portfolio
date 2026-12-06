@@ -31,7 +31,9 @@ test('legacy links, V1/V3 evidence, and every disclosure remain accessible', asy
   const v3 = page.locator('#echo-mountain-v3');
   await v3.locator('.case-trigger').click();
   await expect(v3).toContainText('Standalone record persistence after reopening remains unresolved');
-  await expect(v3.locator('img')).toHaveCount(0);
+  await expect(v3.locator('.project-media img')).toHaveCount(1);
+  await expect(v3.locator('.case-media img')).toHaveCount(7);
+  await expect(v3.locator('.more-screens')).toHaveCount(1);
   await expect(v3.getByRole('link', { name: 'Play Echo Mountain V3' })).toHaveCount(0);
   await expect(v3.locator('.case-body')).toContainText('not manually launched');
   await expect(page.locator('#echo-mountain').getByRole('link', { name: 'Play Echo Mountain V1' })).toHaveAttribute('href', 'https://dlg309.github.io/Echo-Mountain/');
