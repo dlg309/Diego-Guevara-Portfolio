@@ -457,3 +457,58 @@ footer > a { display: inline-flex; align-items: center; min-height: 44px; }
   .scroll-reveal, .reveal-pending { opacity: 1; transform: none; transition: none; }
 }
 
+
+/* Selectable experience rail and detail card. */
+.experience-layout { display: grid; grid-template-columns: minmax(15rem, .36fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.role-rail, .role-detail, .hobbies-block { min-width: 0; border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface); }
+.role-rail { padding: var(--space-6); }
+.role-rail ol { margin: 0; padding: 0 0 0 var(--space-6); list-style: none; border-left: 2px solid var(--line-soft); }
+.role-rail li { position: relative; }
+.role-rail li + li { margin-top: var(--space-3); }
+.role-rail li::before { position: absolute; top: 1.2rem; left: calc(-1 * var(--space-6) - .44rem); width: .75rem; height: .75rem; border-radius: 50%; border: 2px solid var(--line); background: var(--bg); content: ''; }
+.role-rail li:has(.role-choice[aria-pressed="true"])::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 .25rem #57e5ff24; }
+.role-choice { display: grid; width: 100%; min-height: 64px; gap: .15rem; padding: var(--space-3); border: 1px solid transparent; border-radius: var(--radius-small); background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.role-choice:hover, .role-choice[aria-pressed="true"] { border-color: var(--line); background: var(--surface-raised); }
+.role-choice[aria-pressed="true"] { border-color: var(--accent); }
+.role-choice__dates, .role-choice__organization { color: var(--meta); font-size: .8rem; line-height: 1.4; }
+.role-choice__title { font-weight: 700; line-height: 1.3; }
+.role-detail { padding: clamp(1.5rem, 3vw, 2.5rem); overflow-wrap: anywhere; }
+.role-detail h2 { margin-top: var(--space-2); font-size: clamp(1.4rem, 2.3vw, 2rem); }
+.role-detail__meta { color: var(--meta); font-size: .9rem; }
+.role-detail > p:not(.eyebrow) { max-width: var(--reading-width); }
+.role-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--space-3); margin: var(--space-6) 0; }
+.role-metrics > div { padding: var(--space-4); border: 1px solid var(--line-soft); border-radius: var(--radius-small); background: var(--bg); }
+.role-metrics dt { color: var(--meta); font-size: .8rem; }
+.role-metrics dd { display: grid; gap: .25rem; margin: var(--space-2) 0 0; line-height: 1.4; }
+.role-metrics dd strong { color: var(--accent-strong); font-size: 1.15rem; }
+.role-metrics dd span { color: var(--muted); font-size: .85rem; }
+.role-deliverables { margin-top: var(--space-6); border-top: 1px solid var(--line-soft); padding-top: var(--space-6); }
+.role-deliverables h3 { font-size: 1.05rem; }
+.role-deliverables ul { margin: var(--space-3) 0 0; padding-left: 1.3rem; }
+.role-deliverables li + li { margin-top: var(--space-2); }
+.role-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-6); }
+.experience-extras { display: grid; gap: var(--space-8); margin-top: var(--space-12); }
+.experience-extras .credentials { margin: 0; }
+.experience-extras .credential { border-top: 2px solid var(--line); }
+.experience-extras .credential h3 { overflow-wrap: anywhere; }
+
+/* Personal story, approach, interests, and retained grouped skills. */
+.background-grid { padding: 0; border: 0; background: transparent; gap: var(--space-4); grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+.about-copy, .approach-content { min-width: 0; max-width: none; padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface); }
+.about-copy h2, .approach-content h2 { margin: var(--space-3) 0 var(--space-6); font-size: 1.5rem; }
+.about-copy p { max-width: var(--reading-width); }
+.about-copy .lead { font-size: 1.15rem; }
+.about-copy .interest-list li { background: var(--bg); }
+.approach-content .principles { grid-template-columns: 1fr; gap: var(--space-6); }
+.approach-content .principles > div { border-left-color: var(--accent); }
+.approach-content .principles h3, .approach-content .principles p { margin-top: var(--space-1); }
+.hobbies-block { margin-top: var(--space-4); padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface-raised); }
+.hobbies-block h2 { margin: var(--space-2) 0 var(--space-6); font-size: 1.4rem; }
+.hobby-list { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.hobby-list li { padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text); font-size: .9rem; }
+@media (max-width: 760px) {
+  .experience-layout, .background-grid { grid-template-columns: minmax(0, 1fr); }
+  .role-rail { padding: var(--space-4); }
+  .role-detail, .about-copy, .approach-content, .hobbies-block { padding: var(--space-6); }
+  .experience-extras { margin-top: var(--space-8); }
+}
