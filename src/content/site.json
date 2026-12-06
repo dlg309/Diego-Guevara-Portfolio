@@ -23,12 +23,12 @@
       "title": "Department Assistant",
       "organization": "NJIT · University Advancement & Development",
       "dates": "Jul 2025 - Present",
-      "summary": "I maintain and check database records, investigate discrepancies, and support document, event, and office workflows. I developed ZipHeatMap to show donor concentration by ZIP code and make the geographic pattern easier to see and present to department leadership."
+      "summary": "I support University Advancement & Development operations through database management, reconciliation, reporting, and workflow automation. I improved data accuracy and record completion from 30% to 90%, a 60-percentage-point increase, through cleanup, validation, and discrepancy resolution. I built a Python Windows application that turns donor CSV files into personalized pledge-reminder PDFs and print batches. In a 30-donor test, it generated 30 two-page reminders and a 60-page merged batch; drag-and-drop input, signature checks, formatted payment histories, and unique output folders make it easier for staff to use. I reconciled 330 GiveCampus registrations against Raiser’s Edge, confirming 259 matches and identifying 71 missing entries. I checked IDs, event names, and dates, then prepared an exception report retaining all 60 source fields. I developed ZipHeatMap in MATLAB to validate donor ZIP codes and export geographic summaries, exceptions, and heatmaps. I also built a Python text-extraction and OCR workflow to split and name pledge-reminder documents. I research constituent IDs in Blackbaud, flag unresolved matches, and support digitization, archival access, events, and technical setup."
     },
     {
       "title": "Waiter",
       "organization": "Nanina’s In the Park – Catering and Wedding venue",
-      "dates": "April 2025 – Present",
+      "dates": "April 2025 – July 2026",
       "summary": "I provide table service for weddings and large events, coordinate with kitchen and event staff on plated meals, buffets, and cocktail hour service, and handle guest needs and special requests."
     },
     {
