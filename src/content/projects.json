@@ -509,22 +509,6 @@
         "height": 1078
       },
       {
-        "src": "./assets/visuals/echo-v3-rider-gallery.jpg",
-        "alt": "Echo Mountain V3 rider gallery showing character choices, a selected rider, and a snowboard preview.",
-        "caption": "Rider selection and character preview.",
-        "fullSize": true,
-        "width": 1917,
-        "height": 1078
-      },
-      {
-        "src": "./assets/visuals/echo-v3-board-customizer.jpg",
-        "alt": "Echo Mountain V3 board customizer showing deck shape, graphic, bindings, and a board preview.",
-        "caption": "Board customizer interface.",
-        "fullSize": true,
-        "width": 1917,
-        "height": 1078
-      },
-      {
         "src": "./assets/visuals/echo-v3-switchyard.jpg",
         "alt": "Echo Mountain V3 rider on a rail in Switchyard, with ride controls, trick score, and speed display.",
         "caption": "Switchyard riding view with rail and trick HUD.",
@@ -541,6 +525,22 @@
         "height": 1015
       },
       {
+        "src": "./assets/visuals/echo-v3-rider-gallery.jpg",
+        "alt": "Echo Mountain V3 rider gallery showing character choices, a selected rider, and a snowboard preview.",
+        "caption": "Rider selection and character preview.",
+        "fullSize": true,
+        "width": 1917,
+        "height": 1078
+      },
+      {
+        "src": "./assets/visuals/echo-v3-board-customizer.jpg",
+        "alt": "Echo Mountain V3 board customizer showing deck shape, graphic, bindings, and a board preview.",
+        "caption": "Board customizer interface.",
+        "fullSize": true,
+        "width": 1917,
+        "height": 1078
+      },
+      {
         "src": "./assets/visuals/echo-v3-settings.jpg",
         "alt": "Echo Mountain V3 Display settings screen with window mode, resolution, VSync, and frame-limit controls.",
         "caption": "Display settings screen.",
@@ -550,7 +550,7 @@
       }
     ],
     "cardCaption": "High Traverse · user-supplied V3 Unity screenshot",
-    "previewFit": "top"
+    "previewFit": "natural"
   },
   {
     "id": "rps",

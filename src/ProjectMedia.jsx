@@ -32,7 +32,7 @@ export function ProjectMedia({ project, detail = false, eager = false }) {
     const phones = project.galleryLayout === 'phone';
     return (
       <figure className={`project-media ${phones ? 'project-media--phones' : ''}`}>
-        <div className={`media-viewport ${project.previewFit === 'top' ? 'media-viewport--top' : ''}`}>
+        <div className={`media-viewport ${project.previewFit === 'top' ? 'media-viewport--top' : project.previewFit === 'natural' ? 'media-viewport--natural' : ''}`}>
           {phones ? <div className="phone-pair">{[image, gallery[0]].filter(Boolean).map((item, index) => <ProjectImage key={item.src} image={item} eager={eager && index === 0} />)}</div> : <ProjectImage image={image} eager={eager} />}
         </div>
         <figcaption>{project.cardCaption || image.caption}</figcaption>
