@@ -1,6 +1,6 @@
 # Diego Guevara — portfolio
 
-A portfolio for internship opportunities and selected coursework, built with React, HTML, CSS, and Vite. Home, Work, Background, Experience, and Contact are separate static pages with shared navigation and styling. Content is stored separately from the React components so it can be updated without redesigning the pages. The site does not require a database, API keys, or analytics.
+A portfolio for internship opportunities and selected coursework, built with React, HTML, CSS, and Vite. Home, Work, Experience, Background, and Contact are separate static pages with shared navigation and styling. Content is stored separately from the React components so it can be updated without redesigning the pages. The site does not require a database, API keys, or analytics.
 
 ## Run it
 
@@ -23,7 +23,7 @@ For browser tests or generated PDF and social-image assets, install Chromium onc
 
 ## Update content
 
-- `src/content/site.json`: name, two-line headline (`headline` and `headlineEmphasis`), introduction, professional focus, interests, grouped skills, experience, profile URLs, contact email, both résumé paths, and `projectOrder`. The `projectOrder` array controls Work and the comparison layouts; its first `featuredProjectCount` projects appear on Home. Add confirmed experience entries to the `experience` array using `title`, `organization`, optional `dates`, and `summary`.
+- `src/content/site.json`: name, two-line headline (`headline` and `headlineEmphasis`), introduction, professional focus, interests, grouped skills, experience, profile URLs, contact email, both résumé paths, and `projectOrder`. The `projectOrder` array controls Work and the comparison layouts; its first `featuredProjectCount` projects appear on Home. Add confirmed experience entries to the `experience` array using `title`, `organization`, `dates`, `summary`, and optional `metrics`, `deliverables`, and `links`. The Experience page presents these in an accessible role selector and detail card. `credentialsAndInvolvement` uses `category` to separate credentials from involvement; `hobbies` supplies the Background interests outside work.
 - `src/content/projects.json`: project labels, status, tags, `role`, `scope`, `verifiedContribution`, optional `proofLabel`, case-study sections, visuals, links, and an optional verified `demoUrl`. Add or remove sections as evidence becomes available. Keep `id` unique, short, and URL-safe; display numbers are derived from `projectOrder` in `site.json`. Use real links and describe your own contribution accurately. A section can include its own `links` array for evidence beside a claim.
 - `src/App.jsx`: shared React components, page content, and some headings and explanatory sentences. Each page has its own `index.html` entry with title and sharing metadata. ALPFA is identified as a personal collaborative project, not the required IS218 customer project.
 - `src/style.css`: colors, font roles, 4px spacing scale, content widths, radii, motion, and shadows are CSS variables in `:root`; component and responsive rules follow. The single system-sans stack uses installed platform fonts; no font files or font services are loaded.
