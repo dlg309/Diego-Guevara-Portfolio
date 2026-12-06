@@ -32,10 +32,9 @@ test('legacy links, V1/V3 evidence, and every disclosure remain accessible', asy
   await v3.locator('.case-trigger').click();
   await expect(v3).toContainText('Standalone record persistence after reopening remains unresolved');
   await expect(v3.locator('.project-media img')).toHaveCount(1);
-  await expect(v3.locator('.case-media img')).toHaveCount(7);
+  await expect(v3.locator('.case-media img')).toHaveCount(6);
   await expect(v3.locator('.more-screens')).toHaveCount(1);
   expect(await v3.locator('.case-media img').evaluateAll(images => images.map(image => image.getAttribute('src').split('/').pop()))).toEqual([
-    'echo-v3-high-traverse.jpg',
     'echo-v3-menu.jpg',
     'echo-v3-switchyard.jpg',
     'echo-v3-west-ridge.jpg',
