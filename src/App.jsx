@@ -19,8 +19,8 @@ const ProjectLandscape = lazy(() => import('./ProjectLandscape'));
 const navigationItems = [
   { label: 'Home', path: '', page: 'home' },
   { label: 'Work', path: 'work/', page: 'work' },
-  { label: 'Background', path: 'background/', page: 'background' },
   { label: 'Experience', path: 'experience/', page: 'experience' },
+  { label: 'Background', path: 'background/', page: 'background' },
   { label: 'Contact', path: 'contact/', page: 'contact' },
 ];
 
@@ -162,8 +162,39 @@ function SkillGroups({ groups }) {
   return <div className="skill-groups" aria-label="Skills by area">{groups.map(group => <section className="skill-group" key={group.label}><h3>{group.label}</h3><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></section>)}</div>;
 }
 
+function ExperienceTimeline({ items }) {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const selected = items[selectedIndex];
+  return <div className="experience-layout">
+    <nav className="role-rail" aria-label="Experience roles">
+      <ol>{items.map((item, index) => <li key={`${item.organization}-${item.title}`}>
+        <button type="button" className="role-choice" aria-pressed={index === selectedIndex} aria-controls="role-detail" onClick={() => setSelectedIndex(index)}>
+          <span className="role-choice__dates">{item.dates}</span>
+          <span className="role-choice__title">{item.title}</span>
+          <span className="role-choice__organization">{item.organization}</span>
+        </button>
+      </li>)}</ol>
+    </nav>
+    <article className="role-detail" id="role-detail" aria-label="Selected role details">
+      <p className="eyebrow">Selected role</p>
+      <h2 aria-live="polite">{selected.title}</h2>
+      <p className="role-detail__meta">{selected.organization} · {selected.dates}</p>
+      <p>{selected.summary}</p>
+      {selected.metrics?.length > 0 && <dl className="role-metrics">{selected.metrics.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd><strong>{metric.value}</strong><span>{metric.detail}</span></dd></div>)}</dl>}
+      {selected.deliverables?.length > 0 && <div className="role-deliverables"><h3>{selectedIndex === 0 ? 'Work and deliverables' : 'Responsibilities'}</h3><ul>{selected.deliverables.map(detail => <li key={detail}>{detail}</li>)}</ul></div>}
+      {selected.links?.length > 0 && <div className="role-links">{selected.links.map(link => <TextLink key={link.url} href={link.url}>{link.label}</TextLink>)}</div>}
+    </article>
+  </div>;
+}
+
 function CredentialsAndInvolvement({ items }) {
-  return <div className="credentials"><h2>Credentials & involvement</h2><div className="credentials-grid">{items.map(item => <article className="credential" key={item.title}><div className="credential-top"><h3>{item.title}</h3><span>{item.status}</span></div><p className="credential-organization">{item.organization}</p><p>{item.description}</p>{item.url && <TextLink href={item.url}>{item.linkLabel}</TextLink>}</article>)}</div></div>;
+  return <div className="experience-extras">{[
+    ['credential', 'Credentials'],
+    ['involvement', 'Involvement'],
+  ].map(([category, title]) => <section className="credentials" key={category} aria-label={title}>
+    <h2>{title}</h2>
+    <div className="credentials-grid">{items.filter(item => item.category === category).map(item => <article className="credential" key={item.title}><div className="credential-top"><h3>{item.title}</h3><span>{item.status}</span></div><p className="credential-organization">{item.organization}</p><p>{item.description}</p>{item.url && <TextLink href={item.url}>{item.linkLabel}</TextLink>}</article>)}</div>
+  </section>)}</div>;
 }
 
 function useCaseStudyAnchors(currentPage) {
@@ -288,8 +319,16 @@ export default function App({ page = 'home' }) {
             {orderedProjects.map((project, index) => <ProjectCard key={project.id} project={project} eager={index === 0} />)}
           </Accordion.Root>
         </section>}
-        {page === 'background' && <section className="section wrap" id="about" aria-labelledby="about-title"><SectionHeading number="03" label="BACKGROUND & APPROACH" title="A business lens. A builder’s curiosity." id="about-title" description="Understand the need, make the work tangible, and check the result." /><div className="background-grid"><div className="about-copy"><p className="lead">{site.about}</p><p>{site.aboutDetail}</p><h2 className="small-heading">What I’m exploring</h2><ul className="interest-list">{site.interests.map(interest => <li key={interest}>{interest}</li>)}</ul></div><div className="approach-content" id="approach"><h2>How I approach the work</h2><div className="principles"><div><span aria-hidden="true">01</span><h3>Understand the need</h3><p>Ask how the work gets done and where people encounter friction.</p></div><div><span aria-hidden="true">02</span><h3>Make it tangible</h3><p>Build something specific enough to try, discuss, and improve.</p></div><div><span aria-hidden="true">03</span><h3>Check the work</h3><p>Use tests, evidence, and honest limitations to guide the next step.</p></div></div></div></div><div className="skills-area"><h2>Skills used in projects and coursework</h2><SkillGroups groups={site.skillGroups} /></div></section>}
-        {page === 'experience' && <section className="section wrap" id="experience" aria-labelledby="experience-title"><SectionHeading number="04" label="EXPERIENCE & INVOLVEMENT" title="Where I’ve put the work to use." id="experience-title" /><div className="experience">{site.experience.map(item => <article className="experience-entry" key={`${item.organization}-${item.title}`}><span className="experience-dates">{item.dates}</span><h2>{item.title}</h2><p className="experience-meta">{item.organization}</p><p>{item.summary}</p></article>)}</div><CredentialsAndInvolvement items={site.credentialsAndInvolvement} /></section>}
+        {page === 'background' && <section className="section wrap" id="about" aria-labelledby="about-title">
+          <SectionHeading number="04" label="BACKGROUND & APPROACH" title="The person behind the projects." id="about-title" description="Business context, hands-on building, and the interests that keep me curious." />
+          <div className="background-grid">
+            <article className="about-copy"><p className="eyebrow">My story</p><h2>From the workflow to the build.</h2><p className="lead">{site.about}</p><p>{site.aboutDetail}</p><h3 className="small-heading">What I’m exploring</h3><ul className="interest-list">{site.interests.map(interest => <li key={interest}>{interest}</li>)}</ul></article>
+            <div className="approach-content" id="approach"><p className="eyebrow">My approach</p><h2>How I work</h2><div className="principles"><div><span aria-hidden="true">01</span><h3>Understand the need</h3><p>Ask how the work gets done and where people encounter friction.</p></div><div><span aria-hidden="true">02</span><h3>Make it tangible</h3><p>Build something specific enough to try, discuss, and improve.</p></div><div><span aria-hidden="true">03</span><h3>Check the work</h3><p>Use tests, evidence, and honest limitations to guide the next step.</p></div></div></div>
+          </div>
+          <section className="hobbies-block" aria-labelledby="hobbies-title"><p className="eyebrow">Outside work</p><h2 id="hobbies-title">What keeps me curious</h2><ul className="hobby-list">{site.hobbies.map(hobby => <li key={hobby}>{hobby}</li>)}</ul></section>
+          <div className="skills-area"><h2>Skills used in projects and coursework</h2><SkillGroups groups={site.skillGroups} /></div>
+        </section>}
+        {page === 'experience' && <section className="section wrap" id="experience" aria-labelledby="experience-title"><SectionHeading number="03" label="EXPERIENCE & INVOLVEMENT" title="Where I’ve put the work to use." id="experience-title" description="Choose a role to see the responsibilities, deliverables, and documented results." /><ExperienceTimeline items={site.experience} /><CredentialsAndInvolvement items={site.credentialsAndInvolvement} /></section>}
         {page === 'contact' && <section className="contact wrap" id="contact" aria-labelledby="contact-title"><div><p className="eyebrow">05 / CONTACT</p><h1 id="contact-title">Let’s make<br />something useful.</h1></div><div className="contact-copy"><p>Have an opportunity or a project in mind? I’d welcome a conversation.</p><ContactActions email={site.email} resume={site.resume} resumeDetailed={site.resumeDetailed} linkedin={site.linkedin} github={site.github} /></div></section>}
       </main>
       <footer className="wrap"><span>© {new Date().getFullYear()} {site.name}</span><a href="#main">Back to top ↑</a><TextLink href={site.portfolioRepo}>Portfolio source</TextLink></footer>
