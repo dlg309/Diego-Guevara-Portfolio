@@ -338,7 +338,7 @@ test('experience timeline and background stay usable at mobile and desktop sizes
     await page.keyboard.press('Space');
     await expect(page.locator('.role-detail h2')).toHaveText('Poll Worker / Election Administrator');
     await expect(page.locator('.skills-area .skill-group')).toHaveCount(site.skillGroups.length);
-    expect(await page.locator('.experience-layout, .skills-area, .experience-extras').evaluateAll(nodes => nodes[0].compareDocumentPosition(nodes[1]) & Node.DOCUMENT_POSITION_FOLLOWING && nodes[1].compareDocumentPosition(nodes[2]) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
+    expect(await page.locator('.experience-layout, .skills-area, .experience-extras').evaluateAll(nodes => nodes.map(node => node.className))).toEqual(['experience-layout', 'skills-area', 'experience-extras']);
     await expect(page.locator('.experience-extras .credentials')).toHaveCount(2);
     await expect(page.getByRole('heading', { name: 'Credentials', exact: true })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Involvement', exact: true })).toBeVisible();
