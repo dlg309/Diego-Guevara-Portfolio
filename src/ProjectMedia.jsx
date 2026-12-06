@@ -40,8 +40,9 @@ export function ProjectMedia({ project, detail = false, eager = false }) {
     );
   }
   const phones = project.galleryLayout === 'phone';
-  const leading = phones ? [image, gallery[0]].filter(Boolean) : [image];
-  const additional = phones ? gallery.slice(1) : gallery;
+  const detailImages = project.thumbnailOnly ? gallery : [image, ...gallery];
+  const leading = detailImages.slice(0, phones ? 2 : 1);
+  const additional = detailImages.slice(phones ? 2 : 1);
   return (
     <div className="case-media">
       <div className={phones ? 'phone-gallery' : 'screenshot-gallery'}>{leading.map(item => <ImageFigure key={item.src} image={item} />)}</div>
