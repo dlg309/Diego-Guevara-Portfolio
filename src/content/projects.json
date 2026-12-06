@@ -466,7 +466,7 @@
       },
       {
         "title": "Recorded checks",
-        "text": "At snapshot 94b91e6, the November 18 QA record reports 41/41 PlayMode tests and a successful GlacierPass-Polished-r2 Windows build. An earlier marginal camera-obstruction failure passed on rerun. These historical checks were not rerun for this portfolio.",
+        "text": "At snapshot 94b91e6, the November 18 QA record reports 41/41 PlayMode tests and a successful GlacierPass-Polished-r2 Windows build. An earlier marginal camera-obstruction failure passed on rerun. These historical checks were not rerun for this portfolio. Diego supplied newer V3 screenshots on December 6, 2026, showing the menu, rider and board selection, three labeled riding views, and display settings. These captures show the interface at that time; they do not establish new automated QA results or resolve the checks below.",
         "links": [
           {
             "label": "Read V3 QA results and manual checklist",
@@ -491,8 +491,66 @@
         "url": "https://github.com/dlg309/EchoMountainGame"
       }
     ],
-    "mediaLabel": "V3 · Source evidence",
-    "mediaNote": "V3 has no gameplay screenshot here; V1 media stays in its browser entry. Final art remains pending."
+    "image": {
+      "src": "./assets/visuals/echo-v3-high-traverse.jpg",
+      "alt": "Echo Mountain V3 rider airborne above a snowy mountain run, with High Traverse label, trick score, ride controls, and speed display.",
+      "caption": "High Traverse riding view in the user-supplied Unity V3 capture.",
+      "fullSize": true,
+      "width": 1917,
+      "height": 1020
+    },
+    "gallery": [
+      {
+        "src": "./assets/visuals/echo-v3-menu.jpg",
+        "alt": "Echo Mountain V3 main menu over a sunset mountain scene with Ride, Character gallery, Settings, and Quit controls.",
+        "caption": "V3 main menu and mountain scene.",
+        "fullSize": true,
+        "width": 1917,
+        "height": 1078
+      },
+      {
+        "src": "./assets/visuals/echo-v3-rider-gallery.jpg",
+        "alt": "Echo Mountain V3 rider gallery showing character choices, a selected rider, and a snowboard preview.",
+        "caption": "Rider selection and character preview.",
+        "fullSize": true,
+        "width": 1917,
+        "height": 1078
+      },
+      {
+        "src": "./assets/visuals/echo-v3-board-customizer.jpg",
+        "alt": "Echo Mountain V3 board customizer showing deck shape, graphic, bindings, and a board preview.",
+        "caption": "Board customizer interface.",
+        "fullSize": true,
+        "width": 1917,
+        "height": 1078
+      },
+      {
+        "src": "./assets/visuals/echo-v3-switchyard.jpg",
+        "alt": "Echo Mountain V3 rider on a rail in Switchyard, with ride controls, trick score, and speed display.",
+        "caption": "Switchyard riding view with rail and trick HUD.",
+        "fullSize": true,
+        "width": 1917,
+        "height": 1013
+      },
+      {
+        "src": "./assets/visuals/echo-v3-west-ridge.jpg",
+        "alt": "Echo Mountain V3 rider on West Ridge snow with mountain backdrop, trick score, and speed display.",
+        "caption": "West Ridge riding view.",
+        "fullSize": true,
+        "width": 1917,
+        "height": 1015
+      },
+      {
+        "src": "./assets/visuals/echo-v3-settings.jpg",
+        "alt": "Echo Mountain V3 Display settings screen with window mode, resolution, VSync, and frame-limit controls.",
+        "caption": "Display settings screen.",
+        "fullSize": true,
+        "width": 1698,
+        "height": 1003
+      }
+    ],
+    "cardCaption": "High Traverse · user-supplied V3 Unity screenshot",
+    "previewFit": "top"
   },
   {
     "id": "rps",
