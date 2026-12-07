@@ -38,7 +38,7 @@ export default function ContactActions({ email, resume, resumeDetailed, linkedin
         <a className="button button--secondary" href={assetHref(resume)} download>Download résumé <span aria-hidden="true">↓</span></a>
       </div>
       <p className="contact-action-card__copy-label">Or copy email address</p>
-      <button type="button" className="contact-action-card__copy" onClick={copyEmail} aria-label={`Copy email address ${email}`}>
+      <button type="button" className="contact-action-card__copy" onClick={copyEmail} aria-label={`${email} ${copied ? "Copied ✓" : "Copy"} email address`}>
         <span className="contact-action-card__email">{email}</span>
         <span className={copied ? 'contact-action-card__copied' : ''} aria-hidden="true">{copied ? 'Copied ✓' : 'Copy'}</span>
       </button>
