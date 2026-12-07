@@ -70,8 +70,8 @@ test('silver controls and editorial contact stay consistent at mobile, tablet, a
         await expect(page.locator('#work .section-header__widget')).toHaveCount(0);
       }
       if (route === 'contact/') {
-        await expect(page.locator('#contact .section-header h1')).toHaveText('Let’s make something useful.');
-        await expect(page.getByRole('link', { name: 'Email Diego' })).toHaveCSS('background-color', 'rgb(226, 232, 240)');
+        await expect(page.locator('#contact .contact-hero h1')).toHaveText('Let’s make something useful.');
+        await expect(page.getByRole('link', { name: 'Email Diego' })).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       }
     }
   }
@@ -269,22 +269,33 @@ test('cold lazy load and gallery stay measured across scrolling and rapid toggle
   await expect.poll(measured).toBeLessThan(2);
 });
 
-test('contact actions copy the email and explain clipboard failure', async ({ page, context }) => {
-  await page.goto('./contact/');
+test('contact cards and copy control work by keyboard and report clipboard failure', async ({ page, context }) => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('./contact/');
+    await expect(page.locator('.contact-hero, .contact-action-card')).toHaveCount(2);
+    await expect(page.locator('.contact-action-card__profiles li')).toHaveCount(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
   const resumeLink = page.getByRole('link', { name: 'Download résumé' });
   const resumeResponse = await page.request.get(new URL(await resumeLink.getAttribute('href'), page.url()).href);
   expect(resumeResponse.ok()).toBe(true);
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.getByRole('button', { name: 'Copy email' }).click();
-  await expect(page.locator('.contact-actions__status')).toHaveText('Email address copied.');
+  const copy = page.locator('.contact-action-card__copy');
+  await copy.focus();
+  await page.keyboard.press('Enter');
+  await expect(copy).toContainText('Copied ✓');
+  await expect(page.locator('.contact-action-card__status')).toHaveText('Email address copied.');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(site.email);
+  await expect(copy).toContainText('Copy', { timeout: 4000 });
   await expect(page.getByRole('link', { name: 'Email Diego' })).toHaveAttribute('href', `mailto:${site.email}`);
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
     configurable: true,
     value: { writeText: async () => { throw new Error('Clipboard unavailable in test'); } },
   }));
-  await page.getByRole('button', { name: 'Copy email' }).click();
-  await expect(page.locator('.contact-actions__status')).toContainText(`Email me at ${site.email}`);
+  await copy.focus();
+  await page.keyboard.press('Space');
+  await expect(page.locator('.contact-action-card__status')).toContainText(`Email me at ${site.email}`);
 });
 
 test('keyboard navigation, compact header, and mobile focus return', async ({ page }, testInfo) => {
