@@ -303,16 +303,15 @@ export default function App({ page = 'home' }) {
       <main id="main" tabIndex={-1}>
         {page === 'home' && <section className="hero wrap" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">NJIT · Business & Information Systems · Open to internships</p>
-            <h1 id="hero-title">{site.name}</h1>
-            <p className="hero-tagline">{site.headline} {site.headlineEmphasis}</p>
+            <p className="eyebrow hero-eyebrow">NJIT BUSINESS & INFORMATION SYSTEMS · OPEN TO INTERNSHIPS</p>
+            <h1 id="hero-title"><span className="hero-tagline">{site.headline} {site.headlineEmphasis}</span><span className="hero-name">{site.name}</span></h1>
             <p className="hero-intro">{site.intro} {site.professionalFocus}</p>
             <div className="hero-actions">
               <a className="button button--primary" href={siteHref('work/')}>Explore my work<Arrow /></a>
               <a className="button button--secondary" href={assetHref(site.resume)} download>Download résumé<Arrow /></a>
             </div>
             <p className="hero-availability"><span className="dot" aria-hidden="true" />{site.availability}</p>
-            <div className="hero-links"><TextLink href={`mailto:${site.email}`}>Contact me</TextLink><TextLink href={site.linkedin}>LinkedIn</TextLink><TextLink href={site.github}>GitHub</TextLink></div>
+            <div className="hero-links"><a className="button button--secondary" href={siteHref("contact/")}>Contact me</a><a className="button button--secondary" href={site.linkedin}>LinkedIn</a><a className="button button--secondary" href={site.github}>GitHub</a></div>
           </div>
           {showLandscape && <Suspense fallback={null}><ProjectLandscape projects={orderedProjects} /></Suspense>}
         </section>}
@@ -325,11 +324,11 @@ export default function App({ page = 'home' }) {
         </section>}
         {page === 'home' && <section className="home-next wrap" aria-label="More about Diego">
           <div><p className="eyebrow">The work behind the work</p><h2>Curious about the person behind the projects?</h2></div>
-          <div><p>I support University Advancement operations at NJIT and build tools that help make information easier to use.</p><a className="featured-all" href={siteHref('background/')}>About me</a><a className="featured-all" href={siteHref('experience/')}>Experience</a></div>
+          <div><p>I support University Advancement operations at NJIT and build tools that help make information easier to use.</p><div className="home-next__links"><a className="button button--secondary" href={siteHref('background/')}>About me</a><a className="button button--secondary" href={siteHref('experience/')}>Experience</a></div></div>
         </section>}
         {page === 'home' && <section className="layout-preview wrap" aria-labelledby="layout-preview-title"><div><p className="eyebrow">Layout experiments</p><h2 id="layout-preview-title">Two ways to explore.</h2><p>The same work and experience, with a different starting point.</p></div><div className="layout-preview-links"><a className="button button--secondary" href={siteHref('layout-options/?view=cards')}>Projects first<Arrow /></a><a className="button button--secondary" href={siteHref('layout-options/?view=index')}>Experience first<Arrow /></a></div></section>}
         {page === 'work' && <section className="section section--work wrap" id="work" aria-labelledby="work-title">
-          <SectionHeader number="01" label="SELECTED WORK" title="Projects with a purpose." id="work-title" description="Software, data, and operations projects—with my role and the evidence close at hand." widgetLabel="Discipline filter" options={workOptions} selected={projectFilter} onSelect={setProjectFilter} />
+          <SectionHeader number="01" label="SELECTED WORK" title="Projects with a purpose." id="work-title" description="Software, data, and operations projects—with my role and the evidence close at hand." widgetLabel="Discipline filter" options={workOptions} selected={projectFilter} onSelect={setProjectFilter} variant="inline" />
           <Accordion.Root className="project-grid" id="project-grid" type="multiple">
             {orderedProjects.map((project, index) => <ProjectCard key={project.id} project={project} eager={index === 0} hidden={projectFilter !== 'All' && !project.disciplines.includes(projectFilter)} />)}
           </Accordion.Root>
@@ -343,7 +342,7 @@ export default function App({ page = 'home' }) {
           <section className={`hobbies-block${backgroundFocus === 'hobbies' ? ' background-card--selected' : ''}`} id="hobbies" aria-labelledby="hobbies-title"><p className="eyebrow">Outside work</p><h2 id="hobbies-title">What keeps me curious</h2><ul className="hobby-list">{site.hobbies.map(hobby => <li key={hobby}>{hobby}</li>)}</ul></section>
         </section>}
         {page === 'experience' && <section className="section wrap" id="experience" aria-labelledby="experience-title"><SectionHeader number="03" label="EXPERIENCE & INVOLVEMENT" title="Where I’ve put the work to use." id="experience-title" description="Choose a role to see the responsibilities, deliverables, and documented results." widgetLabel="Role selector" options={roleOptions} selected={selectedRoleIndex} onSelect={setSelectedRoleIndex} /><ExperienceTimeline items={site.experience} selectedIndex={selectedRoleIndex} onSelect={setSelectedRoleIndex} /><div className="skills-area"><h2>Skills used in projects and coursework</h2><SkillGroups groups={site.skillGroups} /></div><CredentialsAndInvolvement items={site.credentialsAndInvolvement} /></section>}
-        {page === 'contact' && <section className="contact wrap" id="contact" aria-labelledby="contact-title"><div><p className="eyebrow">05 / CONTACT</p><h1 id="contact-title">Let’s make<br />something useful.</h1></div><div className="contact-copy"><p>Have an opportunity or a project in mind? I’d welcome a conversation.</p><ContactActions email={site.email} resume={site.resume} resumeDetailed={site.resumeDetailed} linkedin={site.linkedin} github={site.github} /></div></section>}
+        {page === 'contact' && <section className="section contact wrap" id="contact" aria-labelledby="contact-title"><SectionHeader number="05" label="CONTACT" title="Let’s make something useful." id="contact-title" description="Have an opportunity or a project in mind? I’d welcome a conversation." /><div className="contact-copy"><ContactActions email={site.email} resume={site.resume} resumeDetailed={site.resumeDetailed} linkedin={site.linkedin} github={site.github} /></div></section>}
       </main>
       <footer className="wrap"><span>© {new Date().getFullYear()} {site.name}</span><a href="#main">Back to top ↑</a><TextLink href={site.portfolioRepo}>Portfolio source</TextLink></footer>
     </>
