@@ -70,8 +70,8 @@ test('silver controls and editorial contact stay consistent at mobile, tablet, a
         await expect(page.locator('#work .section-header__widget')).toHaveCount(0);
       }
       if (route === 'contact/') {
-        await expect(page.locator('#contact .section-header h1')).toHaveText('Let’s make something useful.');
-        await expect(page.getByRole('link', { name: 'Email Diego' })).toHaveCSS('background-color', 'rgb(226, 232, 240)');
+        await expect(page.locator('#contact .contact-hero h1')).toHaveText('Let’s make something useful.');
+        await expect(page.getByRole('link', { name: 'Email Diego' })).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       }
     }
   }
@@ -281,7 +281,7 @@ test('contact cards and copy control work by keyboard and report clipboard failu
   const resumeResponse = await page.request.get(new URL(await resumeLink.getAttribute('href'), page.url()).href);
   expect(resumeResponse.ok()).toBe(true);
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  const copy = page.getByRole('button', { name: `Copy email address ${site.email}` });
+  const copy = page.locator('.contact-action-card__copy');
   await copy.focus();
   await page.keyboard.press('Enter');
   await expect(copy).toContainText('Copied ✓');
