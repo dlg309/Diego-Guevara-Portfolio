@@ -658,13 +658,31 @@
       }
     ],
     "links": [],
-    "mediaLabel": "Harbor Helpers · Preview",
-    "mediaNote": "Project screenshot coming soon.",
     "cardFacts": [
       "Requests stay pending until a coordinator confirms or declines them.",
       "SQLite transactions protect the last place and save decisions with their history.",
       "Recorded tests cover races, rollback, and persistence."
-    ]
+    ],
+    "image": {
+      "src": "./assets/visuals/harbor-helpers-coordinator.png",
+      "alt": "Harbor Helpers dashboard with shift capacities and confirmed, pending, and declined requests.",
+      "caption": "Coordinator dashboard: shift capacity and request decisions.",
+      "fullSize": true,
+      "width": 771,
+      "height": 972
+    },
+    "gallery": [
+      {
+        "src": "./assets/visuals/harbor-helpers-volunteer.png",
+        "alt": "Harbor Helpers request form with Garden crew selected, a volunteer name, and shift availability.",
+        "caption": "Volunteer intake before submitting a Garden crew request.",
+        "fullSize": true,
+        "width": 1083,
+        "height": 975
+      }
+    ],
+    "cardCaption": "Coordinator dashboard · local app",
+    "previewFit": "natural"
   },
   {
     "id": "rps",
