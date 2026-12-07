@@ -50,6 +50,46 @@ test('legacy links, V1/V3 evidence, and every disclosure remain accessible', asy
   expect(errors).toEqual([]);
 });
 
+test('editorial headers filter work and sync role and background focus', async ({ page }) => {
+  await page.goto('./work/');
+  const work = page.locator('#work');
+  await expect(work.getByRole('heading', { level: 1 })).toHaveText('Projects with a purpose.');
+  const workChoices = work.locator('.section-header__choice');
+  await expect(workChoices).toHaveCount(4);
+  await expect(work.locator('.project-card:visible')).toHaveCount(6);
+  await workChoices.nth(2).click();
+  await expect(workChoices.nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await expect(work.locator('.project-card:visible')).toHaveCount(2);
+  await expect(work.locator('#zipheatmap')).toBeVisible();
+  await workChoices.nth(3).click();
+  await expect(work.locator('.project-card:visible')).toHaveCount(2);
+  await workChoices.first().click();
+  await expect(work.locator('.project-card:visible')).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  await page.goto('./experience/');
+  const experience = page.locator('#experience');
+  const roles = experience.locator('.section-header__choice');
+  await roles.nth(1).focus();
+  await page.keyboard.press('Enter');
+  await expect(roles.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(experience.locator('#role-detail h2')).toHaveText('Waiter');
+  await expect(experience.locator('.role-choice').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await experience.locator('.role-choice').nth(2).click();
+  await expect(roles.nth(2)).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  await page.goto('./background/');
+  const background = page.locator('#about');
+  const focus = background.locator('.section-header__choice');
+  await focus.nth(1).click();
+  await expect(focus.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(background.locator('#approach')).toHaveClass(/background-card--selected/);
+  await focus.nth(2).click();
+  await expect(background.locator('#hobbies')).toHaveClass(/background-card--selected/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('scroll reveals, keyboard focus, live reduced motion, and theme contrast', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./');
