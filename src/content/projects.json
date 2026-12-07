@@ -685,6 +685,96 @@
     "previewFit": "natural"
   },
   {
+    "id": "personal-portfolio",
+    "disciplines": [
+      "Software"
+    ],
+    "kind": "Individual · Web development",
+    "status": "Published · Ongoing improvements",
+    "title": "Personal Portfolio",
+    "summary": "A static React portfolio website built to showcase my coursework, projects, experience, and technical skills, helping recruiters and collaborators inspect my contributions and supporting evidence.",
+    "role": "Frontend development, content, and project direction (AI-assisted)",
+    "scope": "Individual portfolio · November–December 2026, with ongoing updates",
+    "verifiedContribution": "Developed shared pages, responsive navigation, JSON-driven project cards, and expandable evidence sections with coding-agent assistance. The linked source and audit document the implementation and recorded checks.",
+    "tags": [
+      "React",
+      "JavaScript / JSX",
+      "HTML",
+      "CSS",
+      "Vite",
+      "JSON",
+      "Radix UI",
+      "GitHub Actions / GitHub Pages"
+    ],
+    "overview": "I built this portfolio to make my work, individual contributions, and supporting evidence easy to inspect. It grew from an initial site into separate Home, Work, Experience, Background, and Contact pages with shared components, responsive navigation, and automated verification.",
+    "sections": [
+      {
+        "title": "The problem",
+        "text": "Recruiters and collaborators need more than a list of repository links: they need to understand the problem each project addresses, my contribution, the available evidence, and the remaining limitations. The portfolio brings that context together with my coursework, experience, technical skills, résumé, and contact information."
+      },
+      {
+        "title": "My contribution & engineering challenges",
+        "text": "I developed separate Home, Work, Experience, Background, and Contact pages with shared desktop and mobile navigation, using coding-agent assistance during implementation and verification. I coordinated Radix UI expandable project disclosures with dynamic content height measurement, lazy-loaded details, and prefers-reduced-motion support. I also removed unused dependencies and assets and deferred code to control bundle size.",
+        "links": [
+          {
+            "label": "Inspect shared components and disclosure behavior",
+            "url": "https://github.com/dlg309/Diego-Guevara-Portfolio/blob/main/src/App.jsx"
+          }
+        ]
+      },
+      {
+        "title": "Architecture & how it works",
+        "text": "The stack is React, JavaScript / JSX, HTML, CSS, Vite, JSON, Radix UI, and GitHub Actions / GitHub Pages. Content is separated into JSON files including projects.json, rendered into reusable React components in App.jsx, and styled responsively in style.css. Radix UI supplies expandable project sections and the mobile navigation dialog. Vite bundles the static site, and GitHub Actions verifies and deploys it to GitHub Pages without a backend or database.",
+        "links": [
+          {
+            "label": "Read the architecture and content guidance",
+            "url": "https://github.com/dlg309/Diego-Guevara-Portfolio/blob/main/README.md"
+          }
+        ]
+      },
+      {
+        "title": "Evidence and checks",
+        "text": "Verification includes content and asset checks, Node tests, Knip for unused code, Size Limit for bundle budgets, Playwright browser and responsive tests, and Axe accessibility scans. The historical optimization audit records a 25.5% reduction in compressed JavaScript during that pass, following dependency removal and code cleanup. This is a recorded bundle-size result, not a current bundle measurement or a measured loading-time improvement.",
+        "links": [
+          {
+            "label": "Read the measured optimization audit",
+            "url": "https://github.com/dlg309/Diego-Guevara-Portfolio/blob/main/docs/DEBLOAT_AUDIT.md"
+          },
+          {
+            "label": "Inspect verification scripts and dependencies",
+            "url": "https://github.com/dlg309/Diego-Guevara-Portfolio/blob/main/package.json"
+          },
+          {
+            "label": "Inspect browser and accessibility checks",
+            "url": "https://github.com/dlg309/Diego-Guevara-Portfolio/blob/main/tests/browser/portfolio.spec.mjs"
+          }
+        ]
+      },
+      {
+        "title": "Limitations & next steps",
+        "text": "The interface requires JavaScript. Content updates require editing JSON or components and rebuilding. GitHub Pages does not apply the custom response-header files included for other hosts. Manual human usability sessions, observed retests, and screen-reader testing remain next steps; automated checks do not establish those results."
+      }
+    ],
+    "links": [
+      {
+        "label": "View source repository",
+        "url": "https://github.com/dlg309/Diego-Guevara-Portfolio"
+      },
+      {
+        "label": "Visit portfolio website",
+        "url": "https://dlg309.github.io/Diego-Guevara-Portfolio/"
+      }
+    ],
+    "cardContribution": "I developed shared React pages, responsive navigation, and expandable project evidence, with coding-agent assistance.",
+    "mediaLabel": "Personal Portfolio · Source evidence",
+    "mediaNote": "Explore the repository and linked engineering evidence. A website screenshot has not been added yet.",
+    "cardFacts": [
+      "Five main pages share React components and responsive navigation.",
+      "Radix disclosures support lazy-loaded details and reduced motion.",
+      "A historical optimization pass recorded 25.5% less compressed JavaScript."
+    ]
+  },
+  {
     "id": "rps",
     "disciplines": [
       "Software"
