@@ -1,5 +1,11 @@
 # Portfolio project record
 
+## Harbor Helpers and project order — December 7, 2026
+
+Diego supplied Harbor Helpers project notes and requested this Work order: ZipHeatMap, ALPFA NJIT App, Echo Mountain V3, Tempo, Echo Mountain V1, Harbor Helpers, Rock, Paper, Scissors. The shared order also updates the comparison layouts and the first three Home features. Harbor Helpers now fills the previously deferred group customer studio entry. Its case explains coordinator approval, capacity transactions, Diego's Part B contribution, teammates' roles, AI assistance, recorded checks, and remaining usability and access-control work. The supplied record reports 73 passing integrated tests; the Harbor Helpers application suite was not rerun for this portfolio change. A screenshot placeholder is shown until Diego supplies an image; no unverified repository or demo link is published. Older dated gap statements below describe the earlier state.
+
+Local verification: content, assets, dead-code checks, dependency audit (zero vulnerabilities), production build, and existing bundle budgets passed. Node checks passed 5/5 runnable tests; four unrelated GitHub maintenance tests require jq and were skipped locally. Browser checks passed 26 unaffected desktop/mobile cases plus both rerun disclosure/accessibility cases after waiting for fade animations and refreshing stale V3 assertions. The Harbor Helpers card and expanded case were visually inspected at 390 and 1440 pixels; all seven project numbers and titles matched the requested order.
+
 ## Current local update — December 5, 2026
 
 The site now uses sapphire surfaces with electric cyan and ice-blue highlights, a single Work destination with project evidence accordions, and reduced-motion-aware scroll reveals. The homepage comparison links are labeled Projects first / Experience first; JSON controls project order and the featured prefix. Legacy case-study URLs retain their hashes through a redirect to Work.

@@ -162,9 +162,10 @@
   "projectOrder": [
     "zipheatmap",
     "alpfa",
+    "echo-mountain-v3",
     "tempo",
     "echo-mountain",
-    "echo-mountain-v3",
+    "harbor-helpers",
     "rps"
   ],
   "headlineEmphasis": "Practical software.",

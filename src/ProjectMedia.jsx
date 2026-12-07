@@ -26,7 +26,7 @@ function ImageFigure({ image, className = '' }) {
 
 export function ProjectMedia({ project, detail = false, eager = false }) {
   const { image, gallery = [] } = project;
-  if (!image && project.mediaNote) return <div className="source-evidence"><p className="eyebrow">{project.mediaLabel}</p><p>{project.mediaNote}</p><TextLink href={project.links[0].url}>{project.links[0].label}</TextLink></div>;
+  if (!image && project.mediaNote) return <div className="source-evidence"><p className="eyebrow">{project.mediaLabel}</p><p>{project.mediaNote}</p><TextLink href={project.links?.[0]?.url}>{project.links?.[0]?.label}</TextLink></div>;
   if (!image) return null;
   if (!detail) {
     const phones = project.galleryLayout === 'phone';

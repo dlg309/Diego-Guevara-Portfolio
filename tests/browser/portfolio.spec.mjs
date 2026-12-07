@@ -26,11 +26,15 @@ test('legacy links, V1/V3 evidence, and every disclosure remain accessible', asy
       expect(await image.getAttribute('alt')).toBeTruthy();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    // Image-free entries can finish loading before the reveal animation ends.
+    await expect(card).toHaveCSS('opacity', '1');
+    await expect(card.locator('.case-panel')).toHaveCSS('opacity', '1');
     expect((await new AxeBuilder({ page }).analyze()).violations, project.id).toEqual([]);
   }
+  await page.goto('./work/');
   const v3 = page.locator('#echo-mountain-v3');
   await v3.locator('.case-trigger').click();
-  await expect(v3).toContainText('Standalone record persistence after reopening remains unresolved');
+  await expect(v3).toContainText('standalone save/restart checks remain open');
   await expect(v3.locator('.project-media img')).toHaveCount(1);
   await expect(v3.locator('.case-media img')).toHaveCount(6);
   await expect(v3.locator('.more-screens')).toHaveCount(1);
@@ -45,7 +49,7 @@ test('legacy links, V1/V3 evidence, and every disclosure remain accessible', asy
   const thumbnailGap = await v3.locator('.media-viewport').evaluate(frame => Math.abs(frame.getBoundingClientRect().height - frame.querySelector('img').getBoundingClientRect().height));
   expect(thumbnailGap).toBeLessThan(2);
   await expect(v3.getByRole('link', { name: 'Play Echo Mountain V3' })).toHaveCount(0);
-  await expect(v3.locator('.case-body')).toContainText('not manually launched');
+  await expect(v3.locator('.case-body')).toContainText('coding-agent assistance');
   await expect(page.locator('#echo-mountain').getByRole('link', { name: 'Play Echo Mountain V1' })).toHaveAttribute('href', 'https://dlg309.github.io/Echo-Mountain/');
   expect(errors).toEqual([]);
 });
@@ -80,7 +84,7 @@ test('editorial headers show all work and sync role and background focus', async
   await expect(work.locator('.section-header__choice, .section-header__widget')).toHaveCount(0);
   await expect(work.locator('.section-header__index')).toHaveText('SELECTED WORK');
   await expect(work.locator('.section-header__visual')).toBeVisible();
-  await expect(work.locator('.project-card:visible')).toHaveCount(6);
+  await expect(work.locator('.project-card:visible')).toHaveCount(site.projectOrder.length);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
   await page.goto('./experience/');

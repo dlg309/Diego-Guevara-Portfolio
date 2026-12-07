@@ -54,7 +54,7 @@ Set `fullSize` to `true` to provide a link to the original image, or omit it for
 
 The latest two-direction comparison, baseline and revised screenshots, browser-check output, and an unfilled peer-review record are kept in ignored `private/design-review/`. They are local review artifacts, not user-study findings or deployment assets. The selected direction uses a compact sans hierarchy, restrained surfaces, direct evidence links, and expandable case studies. The serif comparison is an alternative, not a tested user preference.
 
-The public [Review 2 layout comparison](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/) uses the same `site.json` and `projects.json` content in two orders: [Option A, project-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=cards) and [Option B, experience-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=index). The homepage links to both. The first puts project contributions at the top; the second puts experience, credentials, and skills before the same project list. See [the project record](docs/PORTFOLIO_RECORD.md) for the decision and status, and [the classmate script](docs/USER_RESEARCH.md) for the pending usability review. The required IS218 group customer case remains a clearly labeled gap until its facts and evidence are provided.
+The public [Review 2 layout comparison](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/) uses the same `site.json` and `projects.json` content in two orders: [Option A, project-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=cards) and [Option B, experience-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=index). The homepage links to both. The first puts project contributions at the top; the second puts experience, credentials, and skills before the same project list. See [the project record](docs/PORTFOLIO_RECORD.md) for the decision and status, and [the classmate script](docs/USER_RESEARCH.md) for the pending usability review. Harbor Helpers is the IS218 group customer studio case; its screenshot and public repository link remain to be supplied.
 
 ## Course record and privacy
 
@@ -92,7 +92,7 @@ The `Deploy portfolio to GitHub Pages` workflow checks and builds the site, then
 
 ## Still to add or confirm
 
-- Identify the actual required IS218 customer project, your contribution, teammates’ work, links, checks, and limitations. You confirmed ALPFA is a personal collaborative project, not that course project.
+- Add the Harbor Helpers screenshot and a confirmed public repository link. Its case already documents Diego's coordinator work, teammates' roles, recorded checks, and limitations from the supplied notes. To add the picture, place it in `public/visuals/`, add an `image` object to the `harbor-helpers` entry as described above, and remove `mediaLabel` and `mediaNote`; image rendering takes priority over the placeholder.
 - Share any further ALPFA contributions, production QA evidence, or credential badge links you want published. The ALPFA repository belongs to your partner.
 - Update Tempo’s published rebuild status and checks as it changes; provide a hosted demo when one is ready. The default branch still contains the earlier version.
 - Supply a shareable SelfGrow Figma prototype or images if you want its design work shown on the site. Add other projects or screenshots only when you are comfortable publishing them.

@@ -615,6 +615,58 @@
     ]
   },
   {
+    "id": "harbor-helpers",
+    "disciplines": [
+      "Software",
+      "Operations"
+    ],
+    "kind": "Group project · IS218 customer studio",
+    "status": "Local demonstration · Usability review pending",
+    "title": "Harbor Helpers",
+    "summary": "A volunteer shift request system with coordinator approval and limited capacity.",
+    "role": "Part B: coordinator workflow and integration",
+    "scope": "Three-person course project · Fictional volunteer organization",
+    "proofLabel": "Documented contribution",
+    "verifiedContribution": "Coordinator dashboard, decisions, capacity enforcement, atomic status/history writes, and integration checks, with documented AI assistance.",
+    "cardContribution": "I worked on the coordinator dashboard, approval rules, capacity checks, and decision history, with AI assistance.",
+    "tags": [
+      "Python / Flask",
+      "SQLite",
+      "pytest / Playwright"
+    ],
+    "overview": "Harbor Helpers collects shift requests for a fictional volunteer organization. Requesting a shift does not reserve a place: a coordinator must confirm or decline it. The receipt shows the saved decision and history.",
+    "sections": [
+      {
+        "title": "The problem",
+        "text": "Only confirmed requests consume capacity. Pending requests await coordinator review. The system must prevent overbooking and keep each decision consistent with its history."
+      },
+      {
+        "title": "My contribution and team roles",
+        "text": "I worked on the coordinator dashboard, capacity display, decisions, atomic saves, and integration checks with AI assistance. Anabhayan handled intake and validation; Jasdeep handled receipts and history."
+      },
+      {
+        "title": "Architecture and the last available place",
+        "text": "Python/Flask handles requests and rules, Jinja/HTML and CSS render pages, and SQLite stores data. BEGIN IMMEDIATE reserves the writer before checking pending status and capacity. Decision and history commit together or roll back together. A competing approval checks the updated capacity, so two requests cannot take the last place."
+      },
+      {
+        "title": "Evidence and checks",
+        "text": "The supplied record reports 73 passing pytest and Playwright tests: competing approvals, rollback after history-write failure, repeated decisions, and database persistence. That suite was not rerun for this portfolio update."
+      },
+      {
+        "title": "Status and limitations",
+        "text": "A local demo with fictional data, three shifts, two places each, and final decisions. Public access needs coordinator authentication and authorization. Cancellation, notifications, and calendars are outside scope. Human usability review and simulated acceptance remain pending. Next: disable Confirm on full shifts and keep feedback near the action."
+      }
+    ],
+    "links": [],
+    "mediaLabel": "Harbor Helpers · Preview",
+    "mediaNote": "Project screenshot coming soon.",
+    "cardFacts": [
+      "Requests stay pending until a coordinator confirms or declines them.",
+      "SQLite transactions protect the last place and save decisions with their history.",
+      "Recorded tests cover races, rollback, and persistence."
+    ]
+  },
+  {
     "id": "rps",
     "disciplines": [
       "Software"
