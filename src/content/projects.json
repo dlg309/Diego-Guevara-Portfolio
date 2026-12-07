@@ -479,46 +479,64 @@
     "overview": "V3 is the separate Unity / C# Windows prototype. Glacier Pass is an 860 m course with Pine and Summit routes. V1 remains the playable browser version.",
     "sections": [
       {
-        "title": "The idea",
-        "text": "Explore snowboarding in a connected 3D course, with riding, tricks, and completed-run review."
+        "title": "The idea and player loop",
+        "text": "I wanted a replayable 3D snowboarding game: choose Pine or Summit, ride a line, attempt a trick, inspect time, speed and points, then retry or replay. Glacier Pass is an 860 m Windows course; Jump practice provides a shorter target."
       },
       {
-        "title": "Contribution and assistance",
-        "text": "I direct iteration on riding, records, replay, and tests. The project records document coding-agent assistance and user feedback; commit attribution does not establish unaided authorship.",
+        "title": "My contribution and AI-assisted process",
+        "text": "I set the project direction, chose the riding and feedback goals, reviewed builds and playtest results, and directed iterations with coding-agent assistance. The repo documents implementation, test results, failures, and open checks; commit attribution alone does not mean I wrote every line unaided.",
         "links": [
           {
-            "label": "Inspect V3 riding and pause changes",
+            "label": "Inspect handling and pause changes",
             "url": "https://github.com/dlg309/EchoMountainGame/commit/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810"
           }
         ]
       },
       {
-        "title": "Implemented in source",
-        "text": "Source implements Pine/Summit routes, jump practice, spins and grabs with landing-based scores, pause/restart/menu, versioned local records, and a three-minute in-memory replay. Saved ghosts and replay files are pending.",
+        "title": "Progress from prototype to playable course",
+        "text": "The work began with a small physics lab for board contact, downhill motion, steering, jumping and reset. After an early Windows build exposed a board that barely moved, the ground probes and friction were corrected. The project then grew into Glacier Pass with two routes and finish/retry, followed by tricks and landing-based scores, jump practice, local records, in-memory replay, snow spray, sound, and later steering, pause-menu and lighting revisions.",
         "links": [
           {
-            "label": "Read V3 controls and source scope",
-            "url": "https://github.com/dlg309/EchoMountainGame/blob/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810/README.md"
-          }
-        ]
-      },
-      {
-        "title": "Recorded checks",
-        "text": "At snapshot 94b91e6, the November 18 QA record reports 41/41 PlayMode tests and a successful GlacierPass-Polished-r2 Windows build. An earlier marginal camera-obstruction failure passed on rerun. These historical checks were not rerun for this portfolio. Diego supplied newer V3 screenshots on December 6, 2026, showing the menu, rider and board selection, three labeled riding views, and display settings. These captures show the interface at that time; they do not establish new automated QA results or resolve the checks below.",
-        "links": [
-          {
-            "label": "Read V3 QA results and manual checklist",
+            "label": "See dated milestones and QA",
             "url": "https://github.com/dlg309/EchoMountainGame/blob/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810/docs/QA.md"
           }
         ]
       },
       {
-        "title": "Open limits",
-        "text": "The final polished r2 player was not manually launched in that pass. Standalone record persistence after reopening remains unresolved. Physical gamepad, audio, performance, and visual acceptance remain open. No GitHub release was present. The README names an older build; the newer QA record governs the polished build’s limits.",
+        "title": "Technology and system design",
+        "text": "Unity 6000.3.28f1 and C# run the Windows game. Rigidbody physics updates the rider at a 60 Hz fixed step; the Unity Input System maps keyboard and gamepad actions; URP renders the mountain, rider and effects. Separate components own riding and contact, run phases, landing and scoring rules, versioned JSON records, and bounded snapshot replay. Unity PlayMode tests exercise those systems. The VitePress research site, deployed with GitHub Actions to GitHub Pages, documents decisions and evidence; it does not host the Windows game.",
         "links": [
           {
-            "label": "Read V3 current status and unresolved limits",
+            "label": "Read the technical specification",
+            "url": "https://dlg309.github.io/ai-game-dev-research/spec/tech-spec"
+          },
+          {
+            "label": "Inspect Unity dependencies",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/main/Packages/manifest.json"
+          }
+        ]
+      },
+      {
+        "title": "What gave me the most trouble",
+        "text": "Riding feel and verification were the hardest parts. Basic tests initially passed while the Windows rider barely moved; correcting contact detection and friction required a real build and new slope, braking and jump checks. Later feedback showed steering and landing rules could feel harsh even when scores were technically correct, so handling and recoverable landings were tuned. A menu input configuration also blocked runtime OnGUI controls until the project enabled both input backends. These cases taught me to compare automated results with actual gameplay.",
+        "links": [
+          {
+            "label": "Read the failure and repair record",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/main/docs/QA.md"
+          }
+        ]
+      },
+      {
+        "title": "Evidence and current limits",
+        "text": "The original main-branch snapshot at 94b91e6 reports 41/41 Unity PlayMode tests and a successful polished Windows build; those historical results were not rerun for this portfolio. The final r2 player still needed a complete hands-on walkthrough, and a reported record-persistence issue after reopening remained unresolved. Replay was limited to the current attempt in memory; saved ghosts and replay files were pending. Physical gamepad, audio, sustained performance and visual acceptance needed review. A separate experiment branch explored free roam, rails, customization and optional local accounts, but its results should not be treated as acceptance of this main-branch build. The newer user-supplied V3 screenshots show interface and riding views without establishing new QA results.",
+        "links": [
+          {
+            "label": "Read original build status",
             "url": "https://github.com/dlg309/EchoMountainGame/blob/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810/docs/STATUS.md"
+          },
+          {
+            "label": "See the research roadmap",
+            "url": "https://dlg309.github.io/ai-game-dev-research/roadmap"
           }
         ]
       }
@@ -591,9 +609,9 @@
     "previewFit": "natural",
     "thumbnailOnly": true,
     "cardFacts": [
-      "Pine and Summit routes, jump practice, and landing-based trick scores are in source.",
-      "Pause, local records, and an in-memory replay are implemented.",
-      "Saved replay files and standalone persistence checks remain pending."
+      "Physics lab → 860 m Pine/Summit course → tricks, local records, and in-memory replay.",
+      "Unity/C#, Rigidbody physics, Input System, URP, and PlayMode tests power the Windows prototype.",
+      "Manual riding feel, saved replay, and standalone save/restart checks remain open."
     ]
   },
   {
