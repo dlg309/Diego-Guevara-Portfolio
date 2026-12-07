@@ -164,6 +164,8 @@ test('pages, assets, project navigation, and accessibility', async ({ page, requ
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Projects with a purpose.');
   await expect(page.locator('.nav-link[aria-current="page"]')).toHaveText('Work');
   await expect(page.locator('.project-card')).toHaveCount(site.projectOrder.length);
+  await expect(page.locator('.project-card__facts')).toHaveCount(site.projectOrder.length);
+  for (const card of await page.locator('.project-card').all()) await expect(card.locator('.project-card__facts li')).toHaveCount(3);
   expect((await new AxeBuilder({ page }).analyze()).violations, 'work').toEqual([]);
   await expect(page.locator('.project-card').filter({ hasText: 'Echo Mountain V1' }).getByRole('link', { name: 'Play Echo Mountain V1' })).toHaveAttribute('href', 'https://dlg309.github.io/Echo-Mountain/');
   for (const image of await page.locator('.project-card img').all()) {

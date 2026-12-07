@@ -1,7 +1,10 @@
 [
   {
     "id": "zipheatmap",
-    "disciplines": ["Data","Operations"],
+    "disciplines": [
+      "Data",
+      "Operations"
+    ],
     "kind": "Individual · Operations",
     "status": "Packaged application",
     "title": "ZipHeatMap",
@@ -105,11 +108,18 @@
         "height": 440
       }
     ],
-    "cardCaption": "ZIP-frequency map · sample/public data in the actual app"
+    "cardCaption": "ZIP-frequency map · sample/public data in the actual app",
+    "cardFacts": [
+      "Matches donor ZIP codes to reference coordinates and flags unmatched entries.",
+      "Filters locations, summarizes states, and exports map images or plotted data.",
+      "Published screenshots use sample or public data."
+    ]
   },
   {
     "id": "alpfa",
-    "disciplines": ["Software"],
+    "disciplines": [
+      "Software"
+    ],
     "kind": "Collaborative · Mobile app",
     "status": "In development",
     "title": "ALPFA NJIT App",
@@ -220,11 +230,20 @@
       }
     ],
     "galleryLayout": "phone",
-    "cardCaption": "Dashboard and events · actual app screens"
+    "cardCaption": "Dashboard and events · actual app screens",
+    "cardFacts": [
+      "Chapter calendar, reminders, E-Board directory, and photo-sharing flow are in the code.",
+      "Final visual polish, cross-device QA, and production builds remain ahead.",
+      "The partner owns the repository; my changes cover profiles, headshots, and fixes."
+    ]
   },
   {
     "id": "tempo",
-    "disciplines": ["Software","Data","Operations"],
+    "disciplines": [
+      "Software",
+      "Data",
+      "Operations"
+    ],
     "kind": "Collaborative project",
     "status": "Rebuild in progress",
     "title": "Tempo",
@@ -318,11 +337,18 @@
       }
     ],
     "cardCaption": "Dashboard detail · fictional sample data",
-    "previewFit": "top"
+    "previewFit": "top",
+    "cardFacts": [
+      "The rebuild proposes schedule changes for review before applying them.",
+      "A deterministic planner works without an AI key.",
+      "Live service integrations remain unverified; no production deployment is reported."
+    ]
   },
   {
     "id": "echo-mountain",
-    "disciplines": ["Software"],
+    "disciplines": [
+      "Software"
+    ],
     "kind": "Individual · Browser game",
     "status": "Prototype in development",
     "title": "Echo Mountain V1",
@@ -425,11 +451,18 @@
       }
     ],
     "cardCaption": "V1 browser game · actual downhill gameplay capture",
-    "proofLabel": "Verified evidence"
+    "proofLabel": "Verified evidence",
+    "cardFacts": [
+      "Downhill, Practice, Trick run, and Halfpipe modes are available.",
+      "Keyboard and touch controls, lighting choices, and local records are included.",
+      "The November 2026 local Node suite passed 57 tests."
+    ]
   },
   {
     "id": "echo-mountain-v3",
-    "disciplines": ["Software"],
+    "disciplines": [
+      "Software"
+    ],
     "kind": "Individual project · Unity / Windows",
     "status": "In development · Manual QA pending",
     "title": "Echo Mountain V3",
@@ -556,11 +589,18 @@
     ],
     "cardCaption": "High Traverse · user-supplied V3 Unity screenshot",
     "previewFit": "natural",
-    "thumbnailOnly": true
+    "thumbnailOnly": true,
+    "cardFacts": [
+      "Pine and Summit routes, jump practice, and landing-based trick scores are in source.",
+      "Pause, local records, and an in-memory replay are implemented.",
+      "Saved replay files and standalone persistence checks remain pending."
+    ]
   },
   {
     "id": "rps",
-    "disciplines": ["Software"],
+    "disciplines": [
+      "Software"
+    ],
     "kind": "Individual · IS218 coursework",
     "status": "Completed coursework",
     "title": "Rock, Paper, Scissors",
@@ -635,6 +675,11 @@
         "height": 1040
       }
     ],
-    "cardCaption": "Round result, recent games, and streaks"
+    "cardCaption": "Round result, recent games, and streaks",
+    "cardFacts": [
+      "Round rules cover all nine move combinations.",
+      "Recent games and streaks last only for the browser session.",
+      "The project record reports 38 non-browser and 10 Chromium tests passing."
+    ]
   }
 ]
