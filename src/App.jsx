@@ -337,7 +337,13 @@ export default function App({ page = 'home' }) {
           <section className={`hobbies-block${backgroundFocus === 'hobbies' ? ' background-card--selected' : ''}`} id="hobbies" aria-labelledby="hobbies-title"><p className="eyebrow">Outside work</p><h2 id="hobbies-title">What keeps me curious</h2><ul className="hobby-list">{site.hobbies.map(hobby => <li key={hobby}>{hobby}</li>)}</ul></section>
         </section>}
         {page === 'experience' && <section className="section wrap" id="experience" aria-labelledby="experience-title"><SectionHeader label="EXPERIENCE & INVOLVEMENT" visual="experience" title="Where I’ve put the work to use." id="experience-title" description="Choose a role to see the responsibilities, deliverables, and documented results." widgetLabel="Role selector" options={roleOptions} selected={selectedRoleIndex} onSelect={setSelectedRoleIndex} /><ExperienceTimeline items={site.experience} selectedIndex={selectedRoleIndex} onSelect={setSelectedRoleIndex} /><div className="skills-area"><h2>Skills used in projects and coursework</h2><SkillGroups groups={site.skillGroups} /></div><CredentialsAndInvolvement items={site.credentialsAndInvolvement} /></section>}
-        {page === 'contact' && <section className="section contact wrap" id="contact" aria-labelledby="contact-title"><SectionHeader label="CONTACT" title="Let’s make something useful." id="contact-title" description="Have an opportunity or a project in mind? I’d welcome a conversation." /><div className="contact-copy"><ContactActions email={site.email} resume={site.resume} resumeDetailed={site.resumeDetailed} linkedin={site.linkedin} github={site.github} /></div></section>}
+        {page === 'contact' && <section className="section contact wrap" id="contact" aria-labelledby="contact-title">
+          <header className="contact-hero">
+            <div className="contact-hero__meta"><span className="contact-hero__label"><span aria-hidden="true">●</span> CONTACT</span><span className="contact-hero__availability"><span aria-hidden="true">●</span> Available for opportunities · EST</span></div>
+            <div className="contact-hero__grid"><h1 id="contact-title">Let’s make something useful.</h1><p>Have an opportunity or a project in mind? I’d welcome a conversation.</p></div>
+          </header>
+          <ContactActions email={site.email} resume={site.resume} resumeDetailed={site.resumeDetailed} linkedin={site.linkedin} github={site.github} />
+        </section>}
       </main>
       <footer className="wrap"><span>© {new Date().getFullYear()} {site.name}</span><a href="#main">Back to top ↑</a><TextLink href={site.portfolioRepo}>Portfolio source</TextLink></footer>
     </>
