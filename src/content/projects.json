@@ -1,6 +1,7 @@
 [
   {
     "id": "zipheatmap",
+    "disciplines": ["Data","Operations"],
     "kind": "Individual · Operations",
     "status": "Packaged application",
     "title": "ZipHeatMap",
@@ -108,6 +109,7 @@
   },
   {
     "id": "alpfa",
+    "disciplines": ["Software"],
     "kind": "Collaborative · Mobile app",
     "status": "In development",
     "title": "ALPFA NJIT App",
@@ -222,6 +224,7 @@
   },
   {
     "id": "tempo",
+    "disciplines": ["Software","Data","Operations"],
     "kind": "Collaborative project",
     "status": "Rebuild in progress",
     "title": "Tempo",
@@ -319,6 +322,7 @@
   },
   {
     "id": "echo-mountain",
+    "disciplines": ["Software"],
     "kind": "Individual · Browser game",
     "status": "Prototype in development",
     "title": "Echo Mountain V1",
@@ -425,6 +429,7 @@
   },
   {
     "id": "echo-mountain-v3",
+    "disciplines": ["Software"],
     "kind": "Individual project · Unity / Windows",
     "status": "In development · Manual QA pending",
     "title": "Echo Mountain V3",
@@ -555,6 +560,7 @@
   },
   {
     "id": "rps",
+    "disciplines": ["Software"],
     "kind": "Individual · IS218 coursework",
     "status": "Completed coursework",
     "title": "Rock, Paper, Scissors",
