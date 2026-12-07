@@ -76,6 +76,7 @@ function ProjectCard({ project, eager = false, hidden = false }) {
         <h2 id={`card-${project.id}`}>{project.title}</h2>
         <p>{project.summary}</p>
         <p className="contribution"><strong>My contribution</strong>{project.cardContribution}</p>
+        <div className="project-card__facts"><h3>At a glance</h3><ul>{project.cardFacts.map(fact => <li key={fact}>{fact}</li>)}</ul></div>
       </div>
       <ProjectMedia project={project} eager={eager} />
       <div className="project-card__footer">
