@@ -193,7 +193,7 @@ function CredentialsAndInvolvement({ items }) {
   </section>)}</div>;
 }
 
-function useCaseStudyAnchors(currentPage, setProjectFilter) {
+function useCaseStudyAnchors(currentPage) {
   useEffect(() => {
     if (currentPage !== 'work') return;
     // Load the small details chunk before the visitor reaches the dropdowns,
@@ -211,7 +211,6 @@ function useCaseStudyAnchors(currentPage, setProjectFilter) {
       try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
       const target = document.getElementById(id);
       if (!target?.matches('.case-study')) return;
-      setProjectFilter('All');
       const trigger = target.querySelector('.case-trigger');
       if (trigger?.getAttribute('aria-expanded') !== 'true') trigger?.click();
       if (scroll) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
@@ -225,7 +224,7 @@ function useCaseStudyAnchors(currentPage, setProjectFilter) {
     window.addEventListener('hashchange', onHashChange);
     document.addEventListener('click', onClick);
     return () => { preload.disconnect(); window.removeEventListener('hashchange', onHashChange); document.removeEventListener('click', onClick); };
-  }, [currentPage, setProjectFilter]);
+  }, [currentPage]);
 }
 
 // One intentional order for Work, the home feature, and the comparison layouts.
@@ -240,14 +239,9 @@ const focusOptions = [
 ];
 
 export default function App({ page = 'home' }) {
-  const [projectFilter, setProjectFilter] = useState('All');
   const [selectedRoleIndex, setSelectedRoleIndex] = useState(0);
   const [backgroundFocus, setBackgroundFocus] = useState('about-story');
-  useCaseStudyAnchors(page, setProjectFilter);
-  const workOptions = ['All', 'Software', 'Data', 'Operations'].map(value => {
-    const count = value === 'All' ? orderedProjects.length : orderedProjects.filter(project => project.disciplines.includes(value)).length;
-    return { value, label: value === 'All' ? 'All Work' : value, meta: `${count} ${count === 1 ? 'project' : 'projects'}`, controls: 'project-grid', description: `Showing ${count} of ${orderedProjects.length} projects.` };
-  });
+  useCaseStudyAnchors(page);
   const roleOptions = site.experience.map((item, index) => ({ value: index, label: item.title, meta: item.dates, controls: 'role-detail', description: `${item.organization} · ${item.dates}` }));
   const selectFocus = value => {
     setBackgroundFocus(value);
@@ -328,21 +322,21 @@ export default function App({ page = 'home' }) {
         </section>}
         {page === 'home' && <section className="layout-preview wrap" aria-labelledby="layout-preview-title"><div><p className="eyebrow">Layout experiments</p><h2 id="layout-preview-title">Two ways to explore.</h2><p>The same work and experience, with a different starting point.</p></div><div className="layout-preview-links"><a className="button button--secondary" href={siteHref('layout-options/?view=cards')}>Projects first<Arrow /></a><a className="button button--secondary" href={siteHref('layout-options/?view=index')}>Experience first<Arrow /></a></div></section>}
         {page === 'work' && <section className="section section--work wrap" id="work" aria-labelledby="work-title">
-          <SectionHeader number="01" label="SELECTED WORK" title="Projects with a purpose." id="work-title" description="Software, data, and operations projects—with my role and the evidence close at hand." widgetLabel="Discipline filter" options={workOptions} selected={projectFilter} onSelect={setProjectFilter} variant="inline" />
+          <SectionHeader label="SELECTED WORK" visual="work" title="Projects with a purpose." id="work-title" description="Software, data, and operations projects—with my role and the evidence close at hand." />
           <Accordion.Root className="project-grid" id="project-grid" type="multiple">
-            {orderedProjects.map((project, index) => <ProjectCard key={project.id} project={project} eager={index === 0} hidden={projectFilter !== 'All' && !project.disciplines.includes(projectFilter)} />)}
+            {orderedProjects.map((project, index) => <ProjectCard key={project.id} project={project} eager={index === 0} />)}
           </Accordion.Root>
         </section>}
         {page === 'background' && <section className="section wrap" id="about" aria-labelledby="about-title">
-          <SectionHeader number="04" label="BACKGROUND & APPROACH" title="The person behind the projects." id="about-title" description="Business context, hands-on building, and the interests that keep me curious." widgetLabel="Approach focus" options={focusOptions} selected={backgroundFocus} onSelect={selectFocus} />
+          <SectionHeader label="BACKGROUND & APPROACH" visual="background" title="The person behind the projects." id="about-title" description="Business context, hands-on building, and the interests that keep me curious." widgetLabel="Approach focus" options={focusOptions} selected={backgroundFocus} onSelect={selectFocus} />
           <div className="background-grid">
             <article id="about-story" className={`about-copy${backgroundFocus === 'about-story' ? ' background-card--selected' : ''}`}><p className="eyebrow">My story</p><h2>From the workflow to the build.</h2><p className="lead">{site.about}</p><p>{site.aboutDetail}</p><h3 className="small-heading">What I’m exploring</h3><ul className="interest-list">{site.interests.map(interest => <li key={interest}>{interest}</li>)}</ul></article>
             <div className={`approach-content${backgroundFocus === 'approach' ? ' background-card--selected' : ''}`} id="approach"><p className="eyebrow">My approach</p><h2>How I work</h2><div className="principles"><div><span aria-hidden="true">01</span><h3>Understand the need</h3><p>Ask how the work gets done and where people encounter friction.</p></div><div><span aria-hidden="true">02</span><h3>Make it tangible</h3><p>Build something specific enough to try, discuss, and improve.</p></div><div><span aria-hidden="true">03</span><h3>Check the work</h3><p>Use tests, evidence, and honest limitations to guide the next step.</p></div></div></div>
           </div>
           <section className={`hobbies-block${backgroundFocus === 'hobbies' ? ' background-card--selected' : ''}`} id="hobbies" aria-labelledby="hobbies-title"><p className="eyebrow">Outside work</p><h2 id="hobbies-title">What keeps me curious</h2><ul className="hobby-list">{site.hobbies.map(hobby => <li key={hobby}>{hobby}</li>)}</ul></section>
         </section>}
-        {page === 'experience' && <section className="section wrap" id="experience" aria-labelledby="experience-title"><SectionHeader number="03" label="EXPERIENCE & INVOLVEMENT" title="Where I’ve put the work to use." id="experience-title" description="Choose a role to see the responsibilities, deliverables, and documented results." widgetLabel="Role selector" options={roleOptions} selected={selectedRoleIndex} onSelect={setSelectedRoleIndex} /><ExperienceTimeline items={site.experience} selectedIndex={selectedRoleIndex} onSelect={setSelectedRoleIndex} /><div className="skills-area"><h2>Skills used in projects and coursework</h2><SkillGroups groups={site.skillGroups} /></div><CredentialsAndInvolvement items={site.credentialsAndInvolvement} /></section>}
-        {page === 'contact' && <section className="section contact wrap" id="contact" aria-labelledby="contact-title"><SectionHeader number="05" label="CONTACT" title="Let’s make something useful." id="contact-title" description="Have an opportunity or a project in mind? I’d welcome a conversation." /><div className="contact-copy"><ContactActions email={site.email} resume={site.resume} resumeDetailed={site.resumeDetailed} linkedin={site.linkedin} github={site.github} /></div></section>}
+        {page === 'experience' && <section className="section wrap" id="experience" aria-labelledby="experience-title"><SectionHeader label="EXPERIENCE & INVOLVEMENT" visual="experience" title="Where I’ve put the work to use." id="experience-title" description="Choose a role to see the responsibilities, deliverables, and documented results." widgetLabel="Role selector" options={roleOptions} selected={selectedRoleIndex} onSelect={setSelectedRoleIndex} /><ExperienceTimeline items={site.experience} selectedIndex={selectedRoleIndex} onSelect={setSelectedRoleIndex} /><div className="skills-area"><h2>Skills used in projects and coursework</h2><SkillGroups groups={site.skillGroups} /></div><CredentialsAndInvolvement items={site.credentialsAndInvolvement} /></section>}
+        {page === 'contact' && <section className="section contact wrap" id="contact" aria-labelledby="contact-title"><SectionHeader label="CONTACT" title="Let’s make something useful." id="contact-title" description="Have an opportunity or a project in mind? I’d welcome a conversation." /><div className="contact-copy"><ContactActions email={site.email} resume={site.resume} resumeDetailed={site.resumeDetailed} linkedin={site.linkedin} github={site.github} /></div></section>}
       </main>
       <footer className="wrap"><span>© {new Date().getFullYear()} {site.name}</span><a href="#main">Back to top ↑</a><TextLink href={site.portfolioRepo}>Portfolio source</TextLink></footer>
     </>

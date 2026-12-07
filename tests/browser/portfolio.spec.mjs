@@ -63,8 +63,7 @@ test('silver controls and editorial contact stay consistent at mobile, tablet, a
       });
       expect(tokens).toEqual(['#061933', '#0c2649', '#102f59', '#e2e8f0', '1.05rem']);
       if (route === 'work/') {
-        await expect(page.locator('.section-header--inline .section-header__widget')).toHaveCSS('border-top-width', '0px');
-        await expect(page.locator('.section-header__widget-top')).toHaveCount(0);
+        await expect(page.locator('#work .section-header__widget')).toHaveCount(0);
       }
       if (route === 'contact/') {
         await expect(page.locator('#contact .section-header h1')).toHaveText('Let’s make something useful.');
@@ -74,20 +73,13 @@ test('silver controls and editorial contact stay consistent at mobile, tablet, a
   }
 });
 
-test('editorial headers filter work and sync role and background focus', async ({ page }) => {
+test('editorial headers show all work and sync role and background focus', async ({ page }) => {
   await page.goto('./work/');
   const work = page.locator('#work');
   await expect(work.getByRole('heading', { level: 1 })).toHaveText('Projects with a purpose.');
-  const workChoices = work.locator('.section-header__choice');
-  await expect(workChoices).toHaveCount(4);
-  await expect(work.locator('.project-card:visible')).toHaveCount(6);
-  await workChoices.nth(2).click();
-  await expect(workChoices.nth(2)).toHaveAttribute('aria-pressed', 'true');
-  await expect(work.locator('.project-card:visible')).toHaveCount(2);
-  await expect(work.locator('#zipheatmap')).toBeVisible();
-  await workChoices.nth(3).click();
-  await expect(work.locator('.project-card:visible')).toHaveCount(2);
-  await workChoices.first().click();
+  await expect(work.locator('.section-header__choice, .section-header__widget')).toHaveCount(0);
+  await expect(work.locator('.section-header__index')).toHaveText('SELECTED WORK');
+  await expect(work.locator('.section-header__visual')).toBeVisible();
   await expect(work.locator('.project-card:visible')).toHaveCount(6);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
