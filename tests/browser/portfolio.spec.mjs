@@ -50,6 +50,30 @@ test('legacy links, V1/V3 evidence, and every disclosure remain accessible', asy
   expect(errors).toEqual([]);
 });
 
+test('silver controls and editorial contact stay consistent at mobile, tablet, and desktop sizes', async ({ page }) => {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 900 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const route of ['', 'work/', 'experience/', 'background/', 'contact/']) {
+      await page.goto(`./${route}`);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${route || 'home'} at ${viewport.width}`).toBe(true);
+      const tokens = await page.evaluate(() => {
+        const css = getComputedStyle(document.documentElement);
+        return ['--bg', '--surface', '--surface-raised', '--accent', '--pill-pad-inline'].map(name => css.getPropertyValue(name).trim());
+      });
+      expect(tokens).toEqual(['#061933', '#0c2649', '#102f59', '#e2e8f0', '1.05rem']);
+      if (route === 'work/') {
+        await expect(page.locator('.section-header--inline .section-header__widget')).toHaveCSS('border-top-width', '0px');
+        await expect(page.locator('.section-header__widget-top')).toHaveCount(0);
+      }
+      if (route === 'contact/') {
+        await expect(page.locator('#contact .section-header h1')).toHaveText('Let’s make something useful.');
+        await expect(page.getByRole('link', { name: 'Email Diego' })).toHaveCSS('background-color', 'rgb(226, 232, 240)');
+      }
+    }
+  }
+});
+
 test('editorial headers filter work and sync role and background focus', async ({ page }) => {
   await page.goto('./work/');
   const work = page.locator('#work');
