@@ -10,10 +10,10 @@ Run the Review 2 task with one classmate; two additional reviewers can provide b
 
 ## Review 2 classmate script (ready to send)
 
-Send this link and the seven tasks below to a classmate: [portfolio homepage](https://dlg309.github.io/Diego-Guevara-Portfolio/). The two comparison URLs are [Option A — Project-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=cards) and [Option B — Experience-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=index). Use these URLs only after the updated build has been deployed and checked. The complete seven-task review should wait until the IS218 group case is ready; the other tasks may be piloted sooner. Start from the homepage, use your own path, and say when each task is done. Do not get hints unless you are stuck; note any help received.
+Send this link and the seven tasks below to a classmate: [portfolio homepage](https://dlg309.github.io/Diego-Guevara-Portfolio/). The two comparison URLs are [Option A - Project-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=cards) and [Option B - Experience-first](https://dlg309.github.io/Diego-Guevara-Portfolio/layout-options/?view=index). Use the published site and first check its routes. Start from the homepage, use your own path, and say when each task is done. Do not give hints unless the reviewer is stuck; note any help received.
 
-1. Find Echo Mountain, the creative browser game. Open its case study or live demo.
-2. Find the IS218 group customer project. This task is **not yet testable** because the project is still in progress. When its case is published, ask the reviewer to find it; until then, record the task as deferred rather than failed. ALPFA NJIT is a separate collaborative project.
+1. Find Echo Mountain V1, the creative browser game, and open its case study or live demo. Distinguish it from the Unity V3 case.
+2. Find the IS218 Group Customer Studio case at `/work/customer-studio/` and explain the public browser simulation's limits. ALPFA NJIT is a separate collaborative project.
 3. Find and open Diego's résumé PDF.
 4. Find Diego's GitHub and LinkedIn profiles.
 5. Identify Diego's individual contribution to one project and show where the evidence lives.
