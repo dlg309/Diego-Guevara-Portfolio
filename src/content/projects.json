@@ -464,87 +464,104 @@
       "Software"
     ],
     "kind": "Individual project · Unity / Windows",
-    "status": "In development · Manual QA pending",
+    "status": "V3 Windows prototype · Physical feel review pending",
     "title": "Echo Mountain V3",
-    "summary": "A Unity snowboarding prototype with two routes, trick scoring, local records, and replay.",
+    "summary": "A Unity snowboarding sandbox with connected Sunset Basin drop-ins, trick and rail riding, and rider/board customization.",
     "role": "Project direction (coding-agent-assisted development)",
-    "scope": "Unity 6000.3.28f1 · Windows prototype",
-    "verifiedContribution": "My account owns the repository and authors its feature and test commits.",
-    "cardContribution": "I direct the project and review iteration with coding-agent assistance.",
+    "scope": "Unity 6000.3.28f1 · V3 asset-and-riding-refresh branch",
+    "verifiedContribution": "Set riding and feedback goals, reviewed iterations, and directed coding-agent-assisted development. The V3 branch documents movement, landings, HUD, customization, and verification work; implementation and play-review boundaries remain explicit.",
+    "cardContribution": "I direct research-led Unity iterations, review riding and interface behavior, and track engineering checks with coding-agent assistance.",
     "tags": [
       "Unity",
       "C#",
-      "PlayMode tests"
+      "Rigidbody physics",
+      "Iterative development"
     ],
-    "overview": "V3 is the separate Unity / C# Windows prototype. Glacier Pass is an 860 m course with Pine and Summit routes. V1 remains the playable browser version.",
+    "overview": "Echo Mountain explores what makes a snowboard run worth repeating and how to build and verify the mechanics behind it. The documented V3 direction is Sunset Basin Free Roam: High Traverse, West Ridge, and Switchyard connect within one mountain, with jumps, rail/box riding, trick feedback, and customization. The research frames riding feel, readable landings, and repeatable practice as goals to test.",
     "sections": [
       {
-        "title": "The idea and player loop",
-        "text": "I wanted a replayable 3D snowboarding game: choose Pine or Summit, ride a line, attempt a trick, inspect time, speed and points, then retry or replay. Glacier Pass is an 860 m Windows course; Jump practice provides a shorter target."
-      },
-      {
-        "title": "My contribution and AI-assisted process",
-        "text": "I set the project direction, chose the riding and feedback goals, reviewed builds and playtest results, and directed iterations with coding-agent assistance. The repo documents implementation, test results, failures, and open checks; commit attribution alone does not mean I wrote every line unaided.",
+        "title": "Research purpose",
+        "text": "The AI Game Dev Research site asks which snowboard-game patterns make runs worth repeating and how the resulting Unity mechanics can be tested. Echo Mountain uses research, small implementation steps, AI-assisted iteration, play review, and evidence to investigate that question. Riding feel and replayability are design goals, not measured user outcomes.",
         "links": [
           {
-            "label": "Inspect handling and pause changes",
-            "url": "https://github.com/dlg309/EchoMountainGame/commit/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810"
-          }
-        ]
-      },
-      {
-        "title": "Progress from prototype to playable course",
-        "text": "The work began with a small physics lab for board contact, downhill motion, steering, jumping and reset. After an early Windows build exposed a board that barely moved, the ground probes and friction were corrected. The project then grew into Glacier Pass with two routes and finish/retry, followed by tricks and landing-based scores, jump practice, local records, in-memory replay, snow spray, sound, and later steering, pause-menu and lighting revisions.",
-        "links": [
-          {
-            "label": "See dated milestones and QA",
-            "url": "https://github.com/dlg309/EchoMountainGame/blob/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810/docs/QA.md"
-          }
-        ]
-      },
-      {
-        "title": "Technology and system design",
-        "text": "Unity 6000.3.28f1 and C# run the Windows game. Rigidbody physics updates the rider at a 60 Hz fixed step; the Unity Input System maps keyboard and gamepad actions; URP renders the mountain, rider and effects. Separate components own riding and contact, run phases, landing and scoring rules, versioned JSON records, and bounded snapshot replay. Unity PlayMode tests exercise those systems. The VitePress research site, deployed with GitHub Actions to GitHub Pages, documents decisions and evidence; it does not host the Windows game.",
-        "links": [
-          {
-            "label": "Read the technical specification",
-            "url": "https://dlg309.github.io/ai-game-dev-research/spec/tech-spec"
+            "label": "Read the research purpose",
+            "url": "https://dlg309.github.io/ai-game-dev-research/"
           },
           {
-            "label": "Inspect Unity dependencies",
-            "url": "https://github.com/dlg309/EchoMountainGame/blob/main/Packages/manifest.json"
+            "label": "Read snowboard-game research",
+            "url": "https://dlg309.github.io/ai-game-dev-research/research/snowboarding.html"
+          },
+          {
+            "label": "Read the V3 reuse and verification plan",
+            "url": "https://dlg309.github.io/ai-game-dev-research/research/v3-unity-reuse.html"
           }
         ]
       },
       {
-        "title": "What gave me the most trouble",
-        "text": "Riding feel and verification were the hardest parts. Basic tests initially passed while the Windows rider barely moved; correcting contact detection and friction required a real build and new slope, braking and jump checks. Later feedback showed steering and landing rules could feel harsh even when scores were technically correct, so handling and recoverable landings were tuned. A menu input configuration also blocked runtime OnGUI controls until the project enabled both input backends. These cases taught me to compare automated results with actual gameplay.",
+        "title": "Version history",
+        "text": "V1 is the separate browser prototype. Diego clarified that V2 was an earlier stage of V3 with fewer features and the pre-revamp map, rather than a separate final project. The main Unity branch describes the older Glacier Pass/Pine/Summit course; the V3 asset-and-riding-refresh branch documents Sunset Basin Free Roam."
+      },
+      {
+        "title": "The documented V3 loop",
+        "text": "Choose a Sunset Basin drop-in, build speed, jump or ride a rail/box, inspect trick feedback, reset to the drop-in, and try another line. High Traverse, West Ridge, and Switchyard share the same mountain. Free Roam has no race clock or finish line, and banked points last until quitting. Rider-gallery and board choices save locally.",
         "links": [
           {
-            "label": "Read the failure and repair record",
-            "url": "https://github.com/dlg309/EchoMountainGame/blob/main/docs/QA.md"
+            "label": "Read the V3 player guide",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/README.md"
+          },
+          {
+            "label": "Read the character/customization guide",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/docs/CHARACTER_GALLERY.md"
           }
         ]
       },
       {
-        "title": "Evidence and current limits",
-        "text": "The original main-branch snapshot at 94b91e6 reports 41/41 Unity PlayMode tests and a successful polished Windows build; those historical results were not rerun for this portfolio. The final r2 player still needed a complete hands-on walkthrough, and a reported record-persistence issue after reopening remained unresolved. Replay was limited to the current attempt in memory; saved ghosts and replay files were pending. Physical gamepad, audio, sustained performance and visual acceptance needed review. A separate experiment branch explored free roam, rails, customization and optional local accounts, but its results should not be treated as acceptance of this main-branch build. The newer user-supplied V3 screenshots show interface and riding views without establishing new QA results.",
+        "title": "Technology and system boundaries",
+        "text": "The source pins Unity 6000.3.28f1 and documents C#, Rigidbody/contact-driven riding, the Unity Input System, URP, camera options, and PlayMode tests. Rider/board preferences save locally. The older Glacier Pass completed-run records/replay and optional local account prototype are distinct from Free Roam; the README says Free Roam has no completed-run account save and remote scores are unverified.",
         "links": [
           {
-            "label": "Read original build status",
+            "label": "Inspect V3 dependencies",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/Packages/manifest.json"
+          },
+          {
+            "label": "Inspect the pinned Unity version",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/ProjectSettings/ProjectVersion.txt"
+          }
+        ]
+      },
+      {
+        "title": "Technical challenge: stronger jumps and rail approaches",
+        "text": "The V3 QA record describes a stronger pop causing an existing short-rail test approach to overshoot. The fixture's takeoff was moved earlier while keeping physical contact, wrong-way approach rejection, and single-bank checks. The runtime was retained after the target-speed flip measurements. This is documented test work; it does not establish physical keyboard/gamepad feel.",
+        "links": [
+          {
+            "label": "Read V3 QA and measurement notes",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/docs/QA.md"
+          }
+        ]
+      },
+      {
+        "title": "Recorded results and limits",
+        "text": "The December 5 V3 QA/STATUS entries report 124/124 graphical Unity PlayMode tests, a successful Windows build, and menu/Ride/Pause/HUD inspection. These are source-reported results, not a new portfolio rerun. Physical feel and manual jump review remain pending. The supplied screenshots show interface states, while a current gameplay recording and broader performance/device acceptance still need evidence.",
+        "links": [
+          {
+            "label": "Read the V3 status and open checks",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/docs/STATUS.md"
+          },
+          {
+            "label": "Read the historical main-branch status",
             "url": "https://github.com/dlg309/EchoMountainGame/blob/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810/docs/STATUS.md"
-          },
-          {
-            "label": "See the research roadmap",
-            "url": "https://dlg309.github.io/ai-game-dev-research/roadmap"
           }
         ]
       }
     ],
     "links": [
       {
-        "label": "View V3 Unity repository",
-        "url": "https://github.com/dlg309/EchoMountainGame"
+        "label": "View the V3 source branch",
+        "url": "https://github.com/dlg309/EchoMountainGame/tree/v3/asset-and-riding-refresh"
+      },
+      {
+        "label": "Research and project purpose",
+        "url": "https://dlg309.github.io/ai-game-dev-research/"
       }
     ],
     "image": {
@@ -609,9 +626,9 @@
     "previewFit": "natural",
     "thumbnailOnly": true,
     "cardFacts": [
-      "Physics lab → 860 m Pine/Summit course → tricks, local records, and in-memory replay.",
-      "Unity/C#, Rigidbody physics, Input System, URP, and PlayMode tests power the Windows prototype.",
-      "Manual riding feel, saved replay, and standalone save/restart checks remain open."
+      "High Traverse, West Ridge, and Switchyard are drop-ins within Sunset Basin Free Roam.",
+      "V3 documents trick/rail riding, local rider and board choices, and camera/HUD iterations.",
+      "The branch reports a dated PlayMode/build check; physical feel and broader player acceptance remain open."
     ]
   },
   {
@@ -705,7 +722,7 @@
     "summary": "A static React portfolio website built to showcase my coursework, projects, experience, and technical skills, helping recruiters and collaborators inspect my contributions and supporting evidence.",
     "role": "Frontend development, content, and project direction (AI-assisted)",
     "scope": "Individual portfolio · November–December 2026, with ongoing updates",
-    "verifiedContribution": "Developed shared pages, responsive navigation, JSON-driven project cards, and expandable evidence sections with coding-agent assistance. The linked source and audit document the implementation and recorded checks.",
+    "verifiedContribution": "Developed shared pages, responsive navigation, centralized case studies, and static project routes with coding-agent assistance. Historical records retain the earlier disclosure implementation and optimization checks.",
     "tags": [
       "React",
       "JavaScript / JSX",
@@ -724,17 +741,17 @@
       },
       {
         "title": "My contribution & engineering challenges",
-        "text": "I developed separate Home, Work, Experience, Background, and Contact pages with shared desktop and mobile navigation, using coding-agent assistance during implementation and verification. I coordinated Radix UI expandable project disclosures with dynamic content height measurement, lazy-loaded details, and prefers-reduced-motion support. I also removed unused dependencies and assets and deferred code to control bundle size.",
+        "text": "I developed separate Home, Work, Experience, Background, and Contact pages with shared desktop and mobile navigation, using coding-agent assistance. Earlier versions coordinated expandable disclosures, dynamic content measurement, and lazy loading; Work now opens dedicated case studies. I also removed unused code and assets and checked bundle size.",
         "links": [
           {
-            "label": "Inspect shared components and disclosure behavior",
+            "label": "Inspect shared page components",
             "url": "https://github.com/dlg309/Diego-Guevara-Portfolio/blob/main/src/App.jsx"
           }
         ]
       },
       {
         "title": "Architecture & how it works",
-        "text": "The stack is React, JavaScript / JSX, HTML, CSS, Vite, JSON, Radix UI, and GitHub Actions / GitHub Pages. Content is separated into JSON files including projects.json, rendered into reusable React components in App.jsx, and styled responsively in style.css. Radix UI supplies expandable project sections and the mobile navigation dialog. Vite bundles the static site, and GitHub Actions verifies and deploys it to GitHub Pages without a backend or database.",
+        "text": "React components render centralized JSON into static pages styled with existing navy/silver tokens. Vite emits HTML entries for direct project URLs. Radix UI supports the mobile navigation dialog and compact secondary-project directory. GitHub Actions verifies and deploys the static output to GitHub Pages without a portfolio backend or database.",
         "links": [
           {
             "label": "Read the architecture and content guidance",
@@ -775,12 +792,12 @@
         "url": "https://dlg309.github.io/Diego-Guevara-Portfolio/"
       }
     ],
-    "cardContribution": "I developed shared React pages, responsive navigation, and expandable project evidence, with coding-agent assistance.",
+    "cardContribution": "I developed shared React pages, focused case studies, and responsive navigation with coding-agent assistance.",
     "mediaLabel": "Personal Portfolio · Source evidence",
     "mediaNote": "Explore the repository and linked engineering evidence. A website screenshot has not been added yet.",
     "cardFacts": [
       "Five main pages share React components and responsive navigation.",
-      "Radix disclosures support lazy-loaded details and reduced motion.",
+      "Dedicated case studies use shared project and section navigation.",
       "A historical optimization pass recorded 25.5% less compressed JavaScript."
     ]
   },

@@ -1,5 +1,10 @@
 # Portfolio project record
 
+## Dedicated Work case study follow-up
+
+Work now presents a concise hub and dedicated case studies instead of the stacked project disclosures. Every existing project route uses the seven-section layout, including earlier work and coursework. The desktop directory and in-page index are separate panels in one persistent rail; mobile/tablet use a native project selector. Original screenshots, source links, historical checks and candid limitations remain. The retired disclosure renderer is removed; the shared image/link helpers and secondary-project disclosure remain in use. Detailed AI notes stay in maintenance data with concise public attribution. Diego clarified V2 as an earlier, less-featured stage of Echo Mountain V3 before the map revamp, so its separate screenshot placeholder is removed.
+
+
 ## Current structure and documentation - December 8, 2026
 
 Phases 1–3 were merged through [PR #43](https://github.com/dlg309/Diego-Guevara-Portfolio/pull/43) and deployed by the GitHub Pages workflow. Home now leads with the NJIT professional identity and four capabilities; `site.flagshipProjectId` chooses the Echo Mountain V3 feature. The shared React/Vite shell keeps Home, Work, Experience, Background, Contact, comparison layouts, and existing Work disclosures. `src/content/project-pages.json` plus static HTML entries define ten directly refreshable project routes. The first six use the seven-section `ProjectPage.jsx` case layout, persistent project navigation, `case-studies.json`, and `engineering.json`; the other four use the existing detail fallback. Background includes a six-step Engineering Approach. The design retains the navy/silver tokens and system typography. No browser port of the Unity game was made.
@@ -140,3 +145,5 @@ At Diego's request, the site-wide background, header, project surfaces, actions,
 ## Echo Mountain V3 screenshots (December 6, 2026)
 
 Diego supplied captures of the Unity prototype's main menu, rider gallery, board customizer, Switchyard, High Traverse, West Ridge, and Display settings. The High Traverse capture appears on the Work card; the case study orders the images as High Traverse, main menu, Switchyard, West Ridge, rider gallery, board customizer, and Display settings. The card uses the screenshot's natural proportions so the full frame appears without a blank strip. All seven images have descriptive alternative text and full-size links. These later interface captures do not rerun or supersede the November 18 QA record pinned to `94b91e6`; persistence, hardware, audio, performance, and visual acceptance remain unverified by those historical checks.
+
+Echo Mountain description audit: the research homepage supports the purpose, while the main Unity branch documents the older Glacier Pass source. The newer `v3/asset-and-riding-refresh` branch was located and inspected at `35534c7b2eb139bf445cd687baa27ed8ad554651`; README, QA, STATUS, character guide and project/package settings document Sunset Basin Free Roam, rails/tricks and local customization. The case now uses this V3 context, retains old-course details as history, and distinguishes the branch's source-reported test/build results from a fresh game rerun. Gameplay footage and physical-feel/performance acceptance remain open.

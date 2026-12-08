@@ -1,6 +1,6 @@
 # Case study standard
 
-Use this standard for the six primary project pages. The rendered implementation is `src/ProjectPage.jsx`; the content lives in `src/content/case-studies.json`, `src/content/engineering.json`, and the matching `projects.json` or `project-pages.json` entry. This document defines presentation and claim quality, not game mechanics.
+Use this standard for every dedicated project page. The rendered implementation is `src/ProjectPage.jsx`; the content lives in `src/content/case-studies.json`, `src/content/engineering.json`, and the matching `projects.json` or `project-pages.json` entry. This document defines presentation and claim quality, not game mechanics.
 
 ## Required hierarchy
 
@@ -21,3 +21,5 @@ Populate all six fields in `engineering.json` as **Problem encountered**, **Inve
 Separate Diego's implemented or directed work, teammate work, AI assistance, and third-party libraries/assets. Link source changes or obtain contributor confirmation before naming another person's scope. Keep detailed AI collaboration notes in `src/content/engineering.json` as maintenance evidence rather than a separate public case-study block. In those notes, describe the delegated task, an actual incomplete/wrong output, Diego's correction, and validation. If a specific episode is absent, write `TODO [AI COLLABORATION]`; do not infer an AI failure from an unrelated bug. State when AI use itself is unverified.
 
 Use real assets under `public/` with descriptive alt text and captions. If a planned capture/video is absent, display `TODO [MEDIA]`. Avoid donor-identifiable or private records. Update [the evidence register](EVIDENCE_REGISTER.md) when evidence is added or a pending claim is resolved. The case study validator is `npm run check`.
+
+`sourceSections` in `case-studies.json` can reference existing `projects.json` section indices for additional verified context, preserving original source wording within the seven-section hierarchy. Do not use a second expandable case-study format. Echo Mountain V2 was clarified by Diego as an earlier stage of V3 with fewer features and the pre-revamp map, rather than a separate final project; no V2 media slot is required.
