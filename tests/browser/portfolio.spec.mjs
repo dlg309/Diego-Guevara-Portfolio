@@ -214,7 +214,7 @@ test('dedicated project pages navigate on desktop and mobile', async ({ page }) 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(page.locator('.case-study-section h2')).toHaveText(['Overview', 'Problem', 'Solution', 'Architecture', 'Development', 'Results', 'Evidence']);
     await expect(page.locator('.case-decision dt')).toHaveText(['Problem encountered', 'Investigation and research', 'Alternatives considered', 'Implementation decision', 'Verification and results', 'Lessons learned']);
-    await expect(page.getByRole('heading', { name: 'AI collaboration' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'AI collaboration' })).toHaveCount(0);
   }
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
@@ -512,4 +512,40 @@ test('experience timeline and background stay usable at mobile and desktop sizes
     await expect(page.locator('.masthead nav a')).toHaveText(['Home', 'Work', 'Experience', 'Background', 'Contact']);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
+});
+
+test('project process navigation stays reachable beside long case studies', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const viewport of [{ width: 1440, height: 720 }, { width: 768, height: 480 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('./work/echo-mountain/');
+    await page.evaluate(() => window.scrollTo({ top: 1100, behavior: 'instant' }));
+    const sidebar = page.locator('.project-page__nav');
+    await expect(sidebar.getByRole('navigation', { name: 'Other projects' })).toHaveCount(0);
+    await expect(page.locator('.project-page__switcher').getByRole('navigation', { name: 'Other projects' }).getByRole('link')).toHaveCount(6);
+    await expect(sidebar).toHaveCSS('position', 'sticky');
+    await expect.poll(() => sidebar.evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= innerHeight - 15;
+    })).toBe(true);
+    const development = page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Development', exact: true });
+    await development.focus();
+    expect(await development.evaluate(node => {
+      const link = node.getBoundingClientRect();
+      const panel = node.closest('aside').getBoundingClientRect();
+      return link.top >= panel.top && link.bottom <= panel.bottom;
+    })).toBe(true);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#development$/);
+    await expect.poll(() => page.locator('#development').evaluate(node => node.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
+    const evidence = page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Evidence', exact: true });
+    await evidence.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#evidence$/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./work/echo-mountain/');
+  await expect(page.locator('.project-page__nav')).toHaveCSS('position', 'static');
+  await expect(page.locator('#project-picker')).toBeVisible();
 });

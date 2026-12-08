@@ -8,7 +8,6 @@ import { ProjectMedia, TextLink, assetHref, siteHref } from './ProjectMedia';
 const sections = ['Overview', 'Problem', 'Solution', 'Architecture', 'Development', 'Results', 'Evidence'];
 
 const decisionFields = [['problem', 'Problem encountered'], ['investigation', 'Investigation and research'], ['alternatives', 'Alternatives considered'], ['implementation', 'Implementation decision'], ['verification', 'Verification and results'], ['lesson', 'Lessons learned']];
-const aiFields = [['delegated', 'Delegated task'], ['failure', 'Incomplete or incorrect output'], ['correction', 'Correction'], ['validation', 'Validation']];
 
 function CaseStudy({ study, project, details }) {
   const evidenceLinks = [...(project.links || []), ...(project.sections || []).flatMap(section => section.links || [])];
@@ -18,7 +17,7 @@ function CaseStudy({ study, project, details }) {
     <section id="problem" className="case-study-section"><h2>Problem</h2><p>{study.problem}</p></section>
     <section id="solution" className="case-study-section"><h2>Solution</h2><p>{study.solution}</p></section>
     <section id="architecture" className="case-study-section"><h2>Architecture</h2><ol className="case-flow" aria-label="System data flow">{study.architecture.map(step => <li key={step}>{step}</li>)}</ol>{details.architectureNote && <p className="case-placeholder">{details.architectureNote}</p>}</section>
-    <section id="development" className="case-study-section"><h2>Development</h2><p>{study.development}</p><h3>Technical decision and challenge</h3><dl className="case-attribution case-decision">{decisionFields.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{details.decision[key]}</dd></div>)}</dl><h3>Contributions and components</h3><dl className="case-attribution">{[['Diego implemented or directed', study.attribution.diego], ['Teammates', study.attribution.teammates], ['AI assistance', study.attribution.ai], ['Third-party components', study.attribution.thirdParty]].map(([label, detail]) => <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}</dl><h3>AI collaboration</h3><dl className="case-attribution">{aiFields.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{details.ai[key]}</dd></div>)}</dl></section>
+    <section id="development" className="case-study-section"><h2>Development</h2><p>{study.development}</p><h3>Technical decision and challenge</h3><dl className="case-attribution case-decision">{decisionFields.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{details.decision[key]}</dd></div>)}</dl><h3>Contributions and components</h3><dl className="case-attribution">{[['Diego implemented or directed', study.attribution.diego], ['Teammates', study.attribution.teammates], ['AI assistance', study.attribution.ai], ['Third-party components', study.attribution.thirdParty]].map(([label, detail]) => <div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}</dl></section>
     <section id="results" className="case-study-section"><h2>Results</h2><p>{study.results}</p><p className="case-measurement"><strong>Measurement and limits:</strong> {study.measurement}</p></section>
     <section id="evidence" className="case-study-section"><h2>Evidence</h2><p>Source repository, specifications, progress notes, and checks linked by the project record:</p>{links.length ? <div className="case-links">{links.map(link => <TextLink key={link.url} href={link.url}>{link.label}</TextLink>)}</div> : <p className="case-placeholder">TODO [EVIDENCE]: add a public or redacted method and evidence link.</p>}<p className="case-placeholder">{details.evidenceNote}</p>
       <div className="case-media-groups">{study.media.map(group => {
@@ -40,16 +39,19 @@ export default function ProjectPage({ slug }) {
   const projectPath = item => siteHref(`work/${item.slug}/`);
   return <section className="section wrap project-page" aria-labelledby="project-page-title">
     <div className="project-page__heading"><p className="eyebrow">Selected work / {entry.label}</p><h1 id="project-page-title">{entry.label}</h1><p>{project.summary}</p></div>
-    <div className="project-page__layout">
-      <aside className="project-page__nav" aria-label="Project navigation">
-        <label htmlFor="project-picker">Explore projects</label>
-        <select id="project-picker" value={selected} onChange={event => { setSelected(event.target.value); window.location.href = projectPath(pages.find(item => item.slug === event.target.value)); }}>
-          {pages.map(item => <option value={item.slug} key={item.slug}>{item.label}</option>)}
-        </select>
-        <nav aria-label="Other projects"><ul>{primaryPages.map(item => <li key={item.slug}><a href={projectPath(item)} aria-current={item.slug === slug ? 'page' : undefined}>{item.label}</a></li>)}</ul></nav>
-        <a className="back-link" href={siteHref('work/')}>All projects</a>
-        {study && <nav className="case-section-nav" aria-label="On this page"><p>On this page</p><ul>{sections.map(section => <li key={section}><a href={`#${section.toLowerCase()}`}>{section}</a></li>)}</ul></nav>}
-      </aside>
+    <div className="project-page__switcher">
+      <p className="eyebrow">Explore projects</p>
+      <label htmlFor="project-picker">Choose a project</label>
+      <select id="project-picker" value={selected} onChange={event => { setSelected(event.target.value); window.location.href = projectPath(pages.find(item => item.slug === event.target.value)); }}>
+        {pages.map(item => <option value={item.slug} key={item.slug}>{item.label}</option>)}
+      </select>
+      <nav aria-label="Other projects"><ul>{primaryPages.map(item => <li key={item.slug}><a href={projectPath(item)} aria-current={item.slug === slug ? 'page' : undefined}>{item.label}</a></li>)}</ul></nav>
+      <a className="back-link" href={siteHref('work/')}>All projects</a>
+    </div>
+    <div className={`project-page__layout${study ? '' : ' project-page__layout--simple'}`}>
+      {study && <aside className="project-page__nav" aria-label="Case study sections">
+        <nav className="case-section-nav" aria-label="On this page"><p>On this page</p><ul>{sections.map(section => <li key={section}><a href={`#${section.toLowerCase()}`}>{section}</a></li>)}</ul></nav>
+      </aside>}
       <article className="project-page__content">
         {study ? <CaseStudy study={study} project={project} details={engineering[slug]} /> : <>
         <p className="project-page__overview">{project.overview}</p>
