@@ -82,14 +82,18 @@ export default function WorkHub() {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const threshold = window.innerWidth <= 1000 ? 180 : 130;
-        const current = config.sections.filter(item => document.getElementById(item.id)?.getBoundingClientRect().top <= threshold).at(-1);
+        const visible = config.sections.map(item => ({ ...item, top: document.getElementById(item.id)?.getBoundingClientRect().top })).filter(item => item.top <= threshold);
+        const rowTop = Math.max(...visible.map(item => item.top));
+        const row = visible.filter(item => Math.abs(item.top - rowTop) < 2);
+        const current = row.find(item => item.id === window.location.hash.slice(1)) || row[0];
         setActive(current?.id || 'glance');
       });
     };
     window.addEventListener('scroll',update,{passive:true});
     window.addEventListener('resize',update);
+    window.addEventListener('hashchange',update);
     update();
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll',update); window.removeEventListener('resize',update); };
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll',update); window.removeEventListener('resize',update); window.removeEventListener('hashchange',update); };
   },[selected]);
   const select = slug => {
     setSelected(slug); setActive('glance');
