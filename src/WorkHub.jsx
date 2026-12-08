@@ -1,28 +1,105 @@
+import './workspace.css';
+import { useEffect, useRef, useState } from 'react';
+import config from './content/workspace.json';
 import pages from './content/project-pages.json';
 import projects from './content/projects.json';
 import studies from './content/case-studies.json';
-import site from './content/site.json';
-import ProjectNavigation from './ProjectNavigation';
+import engineering from './content/engineering.json';
 import { ProjectImage, siteHref } from './ProjectMedia';
 
+function initialProject() {
+  const requested = new URLSearchParams(window.location.search).get('project');
+  return config.projects.some(item => item.slug === requested) ? requested : config.projects[0].slug;
+}
+
+function ProjectSwitcher({ selected, onSelect }) {
+  return <section className="workspace-switcher" aria-label="Explore projects"><p className="workspace-label">Explore Projects</p><div className="workspace-tabs">{config.projects.map((item, index) => <button key={item.slug} type="button" aria-pressed={selected === item.slug} onClick={() => onSelect(item.slug)}><span className="workspace-tab-icon" aria-hidden="true">{item.icon}</span><span><strong>{pages.find(page => page.slug === item.slug).label}</strong><small>{studies[item.slug].capability}</small></span>{selected === item.slug && <span className="workspace-active">{index === 0 ? 'ACTIVE • FEATURED' : 'ACTIVE'}</span>}</button>)}</div></section>;
+}
+
+function TableOfContentsSidebar({ active }) {
+  return <nav className="workspace-toc" aria-label="On this page"><p className="workspace-label">◎ ON THIS PAGE</p><ul>{config.sections.map(item => <li key={item.id}><a href={'#' + item.id} aria-current={active === item.id ? 'location' : undefined}><span aria-hidden="true" />{item.label}</a></li>)}</ul></nav>;
+}
+
+function ArchitectureDiagram({ steps }) {
+  const [selected, setSelected] = useState(0);
+  return <figure className="workspace-diagram"><figcaption>SYSTEM ARCHITECTURE / DOCUMENTED FLOW</figcaption><ol>{steps.map((step, index) => <li key={step}><button type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}><span>{String(index + 1).padStart(2, '0')}</span>{step}</button>{index < steps.length - 1 && <span className="workspace-connector" aria-hidden="true">↓</span>}</li>)}</ol><p aria-live="polite">{steps[selected]}</p></figure>;
+}
+
+function AtAGlanceHeader({ project, study }) {
+  return <section id="glance" className="workspace-glance"><div><h3>At a Glance Info</h3><dl>{[['Role',project.role],['Timeline',project.timeline || 'No separate timeline published'],['Scope',project.scope],['Tech Stack',(project.tags || []).join(' · ') || 'See documented approach below'],['Impact',study.results.split(/(?<=\.)\s/)[0]]].map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></div><ArchitectureDiagram key={project.id || project.label} steps={study.architecture} /></section>;
+}
+
+function MetricCardRow({ slug }) {
+  const metrics = config.projects.find(project => project.slug === slug)?.metrics || [];
+  return <div className="workspace-metrics">{metrics.map(([value,label,note]) => <article key={label}><strong>{value}</strong><span>{label}</span><small>{note}</small></article>)}</div>;
+}
+
+function EvidenceLinks({ project }) {
+  const links = [...new Map([...(project.links || []),...(project.sections || []).flatMap(section => section.links || [])].map(link => [link.url,link])).values()];
+  return links.length ? <ul className="workspace-evidence">{links.map(link => <li key={link.url}><a href={link.url}>{link.label} ↗</a></li>)}</ul> : <p>TODO [VERIFY EVIDENCE]: add an approved public or redacted source.</p>;
+}
+
+function CaseStudyBody({ slug, project, study }) {
+  const details = engineering[slug];
+  const values = {
+    role: project.role,
+    problem: study.problem,
+    solution: study.solution,
+    development: study.development,
+    results: study.results,
+    context: project.scope,
+    contribution: study.attribution.diego,
+    built: study.overview,
+    checks: study.measurement,
+    limitations: details.evidenceNote
+  };
+  return <div className="workspace-sections">{config.sections.slice(1).map((section,index) => <section id={section.id} key={section.id} className={'workspace-section workspace-section--' + section.id}><h3><span>{String(index + 1).padStart(2,'0')}.</span> {section.id === 'problem' ? 'The Problem' : section.id === 'solution' ? 'The Solution' : section.label}</h3>{values[section.id] && <p>{values[section.id]}</p>}
+    {section.id === 'solution' && <ul className="workspace-bullets">{study.architecture.map(step => <li key={step}>{step}</li>)}</ul>}
+    {section.id === 'architecture' && <><p>{study.architecture.join(' · ')}</p>{details.architectureNote && <p>{details.architectureNote}</p>}</>}
+    {section.id === 'development' && <details><summary>Technical decisions and attribution</summary><dl>{Object.entries(details.decision).map(([key,value]) => <div key={key}><dt>{({problem:'Problem encountered',investigation:'Investigation and research',alternatives:'Alternatives considered',implementation:'Implementation decision',verification:'Verification and results',lesson:'Lessons learned'})[key]}</dt><dd>{value}</dd></div>)}{Object.entries(study.attribution).map(([key,value]) => <div key={key}><dt>{({diego:'Diego',teammates:'Teammates',ai:'AI assistance',thirdParty:'Third-party components'})[key]}</dt><dd>{value}</dd></div>)}</dl></details>}
+    {section.id === 'results' && <MetricCardRow slug={slug} />}
+    {section.id === 'evidence' && <EvidenceLinks project={project} />}
+    {section.id === 'built' && project.image && <div className="workspace-media">{[project.image,...(project.gallery || [])].map(image => <figure key={image.src}><ProjectImage image={image} /><figcaption>{image.caption}</figcaption></figure>)}</div>}
+    {section.id === 'checks' && <EvidenceLinks project={project} />}
+  </section>)}</div>;
+}
+
 export default function WorkHub() {
-  const featured = pages.find(entry => entry.projectId === site.flagshipProjectId) || pages[0];
-  const project = projects.find(item => item.id === featured.projectId) || featured;
-  return <section className="section wrap work-hub" aria-labelledby="work-title">
-    <header className="project-page__heading"><p className="eyebrow">Selected work</p><h1 id="work-title">Projects with a purpose.</h1><p>Explore the problem, my contribution, the engineering process, and the evidence behind each project.</p></header>
-    <div className="project-page__layout">
-      <aside className="project-page__rail" aria-label="Project navigation"><ProjectNavigation /></aside>
-      <div className="project-page__content">
-        <article className="work-hub__featured">
-          <div><p className="eyebrow">Featured case study</p><h2>{featured.label}</h2><p>{project.summary}</p><p className="work-hub__status">{project.status}</p><a className="button button--primary" href={siteHref(`work/${featured.slug}/`)}>Read the case study</a></div>
-          {project.image && <ProjectImage image={project.image} eager />}
-        </article>
-        <div className="work-hub__grid">{pages.slice(0, 6).filter(entry => entry.slug !== featured.slug).map(entry => {
-          const item = projects.find(project => project.id === entry.projectId) || entry;
-          return <article className="work-hub__card" key={entry.slug}><p className="eyebrow">{studies[entry.slug].capability}</p><h2><a href={siteHref(`work/${entry.slug}/`)}>{entry.label}</a></h2><p>{item.summary}</p>{item.status && <p className="work-hub__status">{item.status}</p>}<a className="text-link" href={siteHref(`work/${entry.slug}/`)}>Explore case study<span className="sr-only">: {entry.label}</span></a></article>;
-        })}</div>
-        <section className="work-hub__earlier" aria-labelledby="earlier-work-title"><h2 id="earlier-work-title">Earlier work & coursework</h2><ul>{pages.slice(6).map(entry => <li key={entry.slug}><a href={siteHref(`work/${entry.slug}/`)}>{entry.label}</a></li>)}</ul></section>
-      </div>
-    </div>
-  </section>;
+  const [selected,setSelected] = useState(initialProject);
+  const [active,setActive] = useState('glance');
+  const content = useRef(null);
+  const entry = pages.find(item => item.slug === selected);
+  const project = projects.find(item => item.id === entry.projectId) || entry;
+  const study = studies[selected];
+  useEffect(() => {
+    const pop = () => setSelected(initialProject());
+    window.addEventListener('popstate',pop);
+    return () => window.removeEventListener('popstate',pop);
+  },[]);
+  useEffect(() => {
+    let frame;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const threshold = window.innerWidth <= 1000 ? 180 : 130;
+        const visible = config.sections.map(item => ({ ...item, top: document.getElementById(item.id)?.getBoundingClientRect().top })).filter(item => item.top <= threshold);
+        const rowTop = Math.max(...visible.map(item => item.top));
+        const row = visible.filter(item => Math.abs(item.top - rowTop) < 2);
+        const current = row.find(item => item.id === window.location.hash.slice(1)) || row[0];
+        setActive(current?.id || 'glance');
+      });
+    };
+    window.addEventListener('scroll',update,{passive:true});
+    window.addEventListener('resize',update);
+    window.addEventListener('hashchange',update);
+    update();
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll',update); window.removeEventListener('resize',update); window.removeEventListener('hashchange',update); };
+  },[selected]);
+  const select = slug => {
+    setSelected(slug); setActive('glance');
+    const url = new URL(window.location.href); url.searchParams.set('project',slug); url.hash = '';
+    window.history.pushState({},'',url);
+    requestAnimationFrame(() => content.current?.querySelector('h2')?.focus({preventScroll:true}));
+  };
+  return <div className="work-reference"><header className="workspace-hero"><div className="workspace-width"><span className="workspace-wire" aria-hidden="true"><svg viewBox="0 0 64 64" width="58" height="58" fill="none" stroke="currentColor" strokeWidth="1"><path d="M32 5 55 18v28L32 59 9 46V18ZM9 18l23 14 23-14M32 32v27M32 5v15L20 27v14l12 7 12-7V27L32 20M20 27l12 7 12-7M32 34v14"/><circle cx="32" cy="5" r="3"/><circle cx="55" cy="18" r="3"/><circle cx="55" cy="46" r="3"/><circle cx="32" cy="59" r="3"/><circle cx="9" cy="46" r="3"/><circle cx="9" cy="18" r="3"/></svg></span><div><h1>Projects with Purpose</h1><p>Engineering practical solutions through research, implementation, and verified evidence.</p></div></div></header><div className="workspace-width"><ProjectSwitcher selected={selected} onSelect={select} /><div className="workspace-layout"><TableOfContentsSidebar active={active} /><article className="workspace-card" ref={content}><header className="workspace-project-heading"><p className="workspace-label">{study.capability}</p><h2 tabIndex={-1}>{entry.label}</h2><p>{project.summary}</p><a href={siteHref('work/' + selected + '/')}>Open dedicated case study ↗</a></header><AtAGlanceHeader project={project} study={study} /><CaseStudyBody slug={selected} project={project} study={study} /></article></div><nav className="workspace-more" aria-label="All case studies"><h2>More case studies</h2>{pages.filter(item => !config.projects.some(project => project.slug === item.slug)).map(item => <a key={item.slug} href={siteHref('work/' + item.slug + '/')}>{item.label} ↗</a>)}</nav></div></div>;
 }
