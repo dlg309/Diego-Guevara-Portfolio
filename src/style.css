@@ -629,7 +629,7 @@ footer > a { display: inline-flex; align-items: center; min-height: 44px; }
 .project-page__heading h1 { margin-block: var(--space-3); font-size: clamp(2.4rem, 4vw, 4rem); }
 .project-page__heading > p:last-child { color: var(--muted); font-size: 1.125rem; line-height: 1.55; }
 .project-page__layout { display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); align-items: start; gap: var(--space-8); }
-.project-page__nav { position: sticky; top: calc(var(--header-height) + 1rem); padding: var(--space-4); border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface); }
+.project-page__nav { position: sticky; top: calc(var(--header-height) + 1rem); max-height: calc(100dvh - var(--header-height) - 2rem); overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; padding: var(--space-4); border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface); }
 .project-page__nav label { display: none; }
 .project-page__nav select { display: none; }
 .project-page__nav ul { list-style: none; padding: 0; }
@@ -671,9 +671,14 @@ footer > a { display: inline-flex; align-items: center; min-height: 44px; }
 .operations-links { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-8); padding: var(--space-4); border: 1px solid var(--line-soft); border-radius: var(--radius); }
 .operations-links h2 { flex-basis: 100%; font-size: 1.2rem; }
 .operations-links a { display: inline-flex; gap: var(--space-2); color: var(--text); padding: var(--space-2); }
+@media (min-width: 761px) {
+  .project-page__nav a { min-height: 44px; padding-block: var(--space-2); font-size: .9375rem; }
+  .case-section-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-section-nav a { display: flex; align-items: center; padding-inline: var(--space-1); font-size: .875rem; line-height: 1.35; }
+}
 @media (max-width: 760px) {
   .project-page__layout { grid-template-columns: 1fr; gap: var(--space-4); }
-  .project-page__nav { position: static; }
+  .project-page__nav { position: static; max-height: none; overflow-y: visible; }
   .project-page__nav nav { display: none; }
   .project-page__nav .case-section-nav { display: block; }
   .case-section-nav ul { display: flex; flex-wrap: wrap; }

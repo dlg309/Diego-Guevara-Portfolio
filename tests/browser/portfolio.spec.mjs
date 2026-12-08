@@ -513,3 +513,37 @@ test('experience timeline and background stay usable at mobile and desktop sizes
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+
+test('project process navigation stays reachable beside long case studies', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const viewport of [{ width: 1440, height: 720 }, { width: 768, height: 480 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('./work/echo-mountain/');
+    await page.evaluate(() => window.scrollTo({ top: 1100, behavior: 'instant' }));
+    const sidebar = page.locator('.project-page__nav');
+    await expect(sidebar).toHaveCSS('position', 'sticky');
+    await expect.poll(() => sidebar.evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= innerHeight - 15;
+    })).toBe(true);
+    const development = page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Development', exact: true });
+    await development.focus();
+    expect(await development.evaluate(node => {
+      const link = node.getBoundingClientRect();
+      const panel = node.closest('aside').getBoundingClientRect();
+      return link.top >= panel.top && link.bottom <= panel.bottom;
+    })).toBe(true);
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#development$/);
+    await expect.poll(() => page.locator('#development').evaluate(node => node.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
+    const evidence = page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Evidence', exact: true });
+    await evidence.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#evidence$/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./work/echo-mountain/');
+  await expect(page.locator('.project-page__nav')).toHaveCSS('position', 'static');
+  await expect(page.locator('#project-picker')).toBeVisible();
+});
