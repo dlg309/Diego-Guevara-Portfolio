@@ -1,22 +1,22 @@
 {
   "echo-mountain": {
     "capability": "Software engineering and iterative development",
-    "overview": "A Unity Windows snowboarding prototype developed through riding, scoring, replay, interface, and customization iterations. The separate V1 browser prototype documents an earlier exploration.",
-    "problem": "A convincing snowboard run needs responsive contact, steering, landing, and feedback. Early automated checks did not catch a Windows build in which the rider barely moved.",
-    "solution": "The Unity build separates movement and contact, run phases, landing and score rules, local records, and replay snapshots. Real play sessions informed handling and menu revisions.",
+    "overview": "Echo Mountain explores what makes a snowboard run worth repeating and how to build and verify the mechanics behind it. The research connects riding feel, line choice, landing feedback, and replay to bounded experiments. V3 screenshots show the current visual direction; the linked EchoMountainGame main-branch documentation describes an earlier Glacier Pass build.",
+    "problem": "A snowboarding prototype needs readable movement and feedback that give players a reason to retry. The research treats responsive riding, line choice, landings, and replay as questions to test rather than assuming that more features create a better experience.",
+    "solution": "Use a bounded Unity prototype to connect snowboard-game research with implementation, play review, and focused verification. The V3 reuse plan evaluates earlier code and tests before adopting them into the newer project.",
     "architecture": [
-      "Keyboard/gamepad input → rider physics and contact",
-      "Run state → landing and score rules → HUD",
-      "Run snapshots → in-memory replay; records → local JSON"
+      "Earlier source: input → Rigidbody rider and ground contact",
+      "Earlier source: run state + landing/score rules → HUD/results",
+      "Earlier source: motion snapshots → in-memory replay; local records → JSON"
     ],
-    "development": "Diego set riding and feedback goals, reviewed builds, and directed iterations with coding-agent assistance. The source record describes a physics lab, contact/friction repair, course and trick systems, then pause, lighting, and customization work. Authorship of every implementation line is not established by repository ownership. V2 was an earlier stage of V3 with fewer features and the pre-revamp map; it did not become a separate final project.",
-    "results": "The dated portfolio record cites the original project's historical PlayMode and Windows-build reports. TODO [VERIFY METRIC]: rerun or inspect the source QA record before presenting test counts as current V3 acceptance. Manual riding, saved-record persistence, gamepad, audio, and performance checks remain open.",
-    "measurement": "Historical source links in the existing project entry and docs/PORTFOLIO_RECORD.md; later screenshots establish visible UI only.",
+    "development": "Diego set riding and feedback goals, reviewed builds, and directed iterations with coding-agent assistance. The published research and source records distinguish planned experiments, earlier implementation, and hands-on checks. V2 was an earlier stage of V3 with fewer features and the pre-revamp map; it did not become a separate final project.",
+    "results": "V3 screenshots support the visible riding/menu/customization direction. They are not a current gameplay or performance test. Historical Glacier Pass tests and features belong to their recorded source version. TODO [VERIFY METRIC]: attach current V3 test output before describing a current acceptance count.",
+    "measurement": "Purpose verified against the live research homepage and its source pages; implementation history checked against the linked game README and STATUS. Current V3 source/build mapping remains unconfirmed.",
     "attribution": {
       "diego": "Project direction, play review, feature priorities, and iteration decisions; coding-agent-assisted development.",
       "teammates": "No teammate contribution is documented for this Unity project.",
       "ai": "Coding agents assisted implementation and tests; Diego reviewed the requested behavior and documented limitations.",
-      "thirdParty": "Unity engine, Input System, URP, and project assets. TODO [VERIFY]: confirm the exact source and license of integrated snowboard and art assets before release."
+      "thirdParty": "Unity and earlier documented packages. TODO [VERIFY]: confirm the exact V3 dependencies and source/license of integrated snowboard and art assets before release."
     },
     "media": [
       {
@@ -42,8 +42,11 @@
       }
     ],
     "sourceSections": {
+      "solution": [
+        2
+      ],
       "development": [
-        2,
+        1,
         4
       ],
       "results": [

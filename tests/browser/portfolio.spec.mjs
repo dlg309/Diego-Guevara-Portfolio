@@ -95,6 +95,8 @@ test('case deep links, V1/V3 distinctions and missing-media notes stay honest', 
   await expect(page.locator('#development')).toContainText('V2 was an earlier stage of V3');
   await expect(page.locator('#evidence')).toContainText('TODO [MEDIA]: add a verified gameplay recording');
   await expect(page.locator('#evidence a[href="https://github.com/dlg309/EchoMountainGame"]')).toHaveCount(1);
+  await expect(page.locator('#evidence a[href="https://dlg309.github.io/ai-game-dev-research/"]')).toHaveCount(1);
+  await expect(page.locator('.project-page__heading')).not.toContainText('two routes');
   await page.goto('./work/echo-mountain-v1/');
   await expect(page.locator('#evidence a[href="https://dlg309.github.io/Echo-Mountain/"]')).toHaveCount(1);
   await expect(page.locator('#results')).toContainText('57 tests');
@@ -198,8 +200,8 @@ test('scroll reveals, keyboard focus, live reduced motion, and theme contrast', 
     return ['--bg', '--surface', '--surface-raised'].flatMap(bg => ['--text', '--muted', '--meta', '--accent', '--accent-strong'].map(fg => contrast(fg, bg))).concat(contrast('--ink', '--accent'), contrast('--ink', '--accent-strong'));
   });
   expect(Math.min(...ratios)).toBeGreaterThanOrEqual(4.5);
-  await last.getByRole('link').first().focus();
-  const focus = await last.getByRole('link').first().evaluate(node => { const s = getComputedStyle(node); return { style: s.outlineStyle, width: s.outlineWidth }; });
+  await lastCard.getByRole('link').first().focus();
+  const focus = await lastCard.getByRole('link').first().evaluate(node => { const s = getComputedStyle(node); return { style: s.outlineStyle, width: s.outlineWidth }; });
   expect(focus).toEqual({ style: 'solid', width: '2px' });
 });
 

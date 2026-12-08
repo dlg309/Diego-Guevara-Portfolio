@@ -1,11 +1,11 @@
 {
   "echo-mountain": {
     "decision": {
-      "problem": "An early Windows build barely moved although basic checks passed.",
+      "problem": "In the earlier Unity prototype, a Windows build barely moved although basic checks passed.",
       "investigation": "The documented play review compared board contact, slope motion, and friction with the test results.",
       "alternatives": "TODO [VERIFY]: record the other contact or friction approaches considered.",
       "implementation": "Ground probes and friction were corrected; handling was iterated after further play review.",
-      "verification": "The existing QA and status links describe subsequent build and PlayMode checks. TODO [VERIFY EVIDENCE]: inspect the exact run against the current V3 build.",
+      "verification": "Historical QA records describe contact/friction fixes and subsequent PlayMode/build checks. TODO [VERIFY EVIDENCE]: do not transfer those results to the current V3 build without matching source and output.",
       "lesson": "A passing automated check does not establish believable riding feel."
     },
     "ai": {
@@ -14,7 +14,8 @@
       "correction": "TODO [AI COLLABORATION]: link the corresponding redirect or correction.",
       "validation": "The rider-motion defect was found in a real Windows build; attribution of that defect to AI output is unverified."
     },
-    "evidenceNote": "TODO [VERIFY EVIDENCE]: match the historical QA links to the current V3 build and gameplay media."
+    "evidenceNote": "The research establishes project purpose and a reuse plan, while the linked main source describes the earlier Glacier Pass build. TODO [VERIFY EVIDENCE]: identify current V3 source, build, gameplay capture, and acceptance output.",
+    "architectureNote": "TODO [VERIFY ARCH]: confirm the current V3 source and map its components; the blocks above describe the earlier documented Unity implementation."
   },
   "pledge-reminders": {
     "decision": {

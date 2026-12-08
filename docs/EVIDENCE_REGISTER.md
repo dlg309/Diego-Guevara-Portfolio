@@ -37,3 +37,7 @@ Every path below is referenced in `src/content/projects.json` and checked as a p
 | Pledge / Registration | No public screenshot referenced. | `TODO [MEDIA]`: use fictional or fully redacted output/interface capture only after approval; no donor record. |
 
 Other real URLs, commit links and QA/spec links appear in `projects.json` section links, which are the source of the rendered Evidence block. `TODO [VERIFY]`: periodically open external links, confirm destination and applicability to the claim. Specific AI-output corrections and uncertain team or third-party attribution remain marked in `engineering.json` and `case-studies.json`; see [the template](CASE_STUDY_TEMPLATE.md) for the required proof before resolving those markers.
+
+## Echo Mountain version boundary
+
+The live research homepage and its `docs/index.md`, `docs/research/snowboarding.md`, `docs/research/v3-unity-reuse.md`, and `docs/spec/tech-spec.md` were inspected for purpose and scope. The project investigates replayable snowboarding mechanics through bounded Unity development and verification. `EchoMountainGame` main's README/STATUS describe the earlier Glacier Pass build; those routes, package versions and historical tests are not current V3 acceptance evidence. The research-linked `Echo-Mountain-V3` repository contains only a title README at this review. `TODO [VERIFY EVIDENCE]`: confirm the current V3 source repository/build before asserting its implementation details. Existing V3 screenshots establish visible UI states only.
