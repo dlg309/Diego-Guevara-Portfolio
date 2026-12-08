@@ -78,3 +78,6 @@ body:has(.work-reference) footer{color:#475569}
 
 body:has(.work-reference) footer a{color:#4338ca}
 .workspace-tabs button[aria-pressed=true] small{color:#475569}
+
+/* Reserve the two-row tablet header's height change during anchor navigation. */
+@media(min-width:761px) and (max-width:1000px){.work-reference .workspace-section[id],.work-reference .workspace-glance[id]{scroll-margin-top:calc(var(--header-height) + 9rem)}}
