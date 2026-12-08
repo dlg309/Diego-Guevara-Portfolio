@@ -81,7 +81,7 @@ export default function WorkHub() {
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const threshold = window.innerWidth <= 1000 ? 180 : 130;
+        const threshold = parseFloat(getComputedStyle(document.getElementById('glance')).scrollMarginTop) + 8;
         const visible = config.sections.map(item => ({ ...item, top: document.getElementById(item.id)?.getBoundingClientRect().top })).filter(item => item.top <= threshold);
         const rowTop = Math.max(...visible.map(item => item.top));
         const row = visible.filter(item => Math.abs(item.top - rowTop) < 2);
