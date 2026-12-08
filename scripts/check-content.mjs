@@ -59,8 +59,8 @@ const projectIds = projects.map((project) => project.id);
 check(projects.some(project => project.id === site.flagshipProjectId && project.image), 'site.flagshipProjectId must select a project with an image');
 check(projectPages.length === new Set(projectPages.map(page => page.slug)).size, 'project page slugs must be unique');
 check(projectIds.every(id => projectPages.some(page => page.projectId === id)), 'Every listed project needs a dedicated page');
-check(projectPages.slice(0, 6).every(page => caseStudies[page.slug]), 'The six primary projects need structured case studies');
-check(projectPages.slice(0, 6).every(page => engineering[page.slug]), 'The six primary projects need engineering records');
+check(projectPages.every(page => caseStudies[page.slug]), 'Every project route needs a structured case study');
+check(projectPages.every(page => engineering[page.slug]), 'Every project route needs an engineering record');
 for (const [slug, details] of Object.entries(engineering)) {
   check(Boolean(caseStudies[slug]), `${slug} engineering record needs a case study`);
   for (const key of ['problem', 'investigation', 'alternatives', 'implementation', 'verification', 'lesson']) check(typeof details.decision?.[key] === 'string' && details.decision[key].trim(), `${slug} needs decision.${key}`);
@@ -73,6 +73,11 @@ for (const [slug, study] of Object.entries(caseStudies)) {
   check(Array.isArray(study.architecture) && study.architecture.length > 0, `${slug} needs architecture steps`);
   for (const field of ['diego', 'teammates', 'ai', 'thirdParty']) check(typeof study.attribution?.[field] === 'string' && study.attribution[field].trim(), `${slug} needs attribution.${field}`);
   check(Array.isArray(study.media) && study.media.length > 0, `${slug} needs media or a placeholder`);
+  for (const [section, indices] of Object.entries(study.sourceSections || {})) {
+    const entry = projectPages.find(page => page.slug === slug);
+    const source = projects.find(project => project.id === entry?.projectId) || entry;
+    check(['problem', 'solution', 'development', 'results'].includes(section) && Array.isArray(indices) && indices.every(index => Number.isInteger(index) && source?.sections?.[index]), `${slug} needs valid source-section references`);
+  }
   for (const group of study.media || []) check(!group.projectId || projectIds.includes(group.projectId), `${slug} media references an unknown project`);
 }
 for (const page of projectPages) {

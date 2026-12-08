@@ -21,13 +21,14 @@ Dedicated routes are defined in `src/content/project-pages.json`, rendered by `s
 | `/work/personal-portfolio/` | Personal Portfolio |
 | `/work/rps/` | Rock, Paper, Scissors |
 
-The first six have the seven-section case study template; other routes retain their existing project detail rendering. Direct refresh at each static entry must work. Work cards still expand their existing contribution/evidence summaries.
+All ten routes use the same seven-section case study template and retain their existing source links and media. Work is a concise hub that links to dedicated pages, with six core cases and a separate earlier-work/coursework group. Direct refresh at each static entry must work. Legacy Work and case-study project fragments redirect to the corresponding dedicated route.
 
 ## Home and project navigation
 
 Home leads with Diego's NJIT Business & Information Systems identity, the headline in `src/content/site.json`, the introduction, work and résumé actions, four capabilities, and the availability/contact/profile links. The project landscape remains. `site.flagshipProjectId` selects the featured card from `src/content/projects.json`; it currently selects Echo Mountain V3 and uses existing real screenshots. Do not imply a playable V3 browser build or publish a video path without an asset.
 
-On dedicated pages, a separate project-switching area above the case study links to the six primary projects and All projects. The mobile native selector includes all project routes. The sidebar contains only the seven in-page section links and stays below the site header as the reader scrolls on desktop/tablet. Its height is bounded by the viewport, with internal scrolling on short screens. Mobile section links remain in the page flow. The header and responsive menu keep Home, Work, Experience, Background, Contact. Keep anchor targets and keyboard access aligned with visible headings.
+On desktop, the hub and case studies share a persistent project directory, with six core projects and a compact expandable earlier-work/coursework group. Dedicated pages add a separate in-page section panel. The two panels stay together below the site header; the directory scrolls independently on short screens so Development and Evidence remain reachable. Mobile and tablet use a compact native selector and wrapping section links. The top-level navigation order is unchanged. Detailed AI collaboration notes remain maintenance evidence; public pages retain concise attribution.
+
 
 ## Design and content constraints
 

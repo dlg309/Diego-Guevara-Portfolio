@@ -1,5 +1,10 @@
 # Portfolio project record
 
+## Dedicated Work case study follow-up
+
+Work now presents a concise hub and dedicated case studies instead of the stacked project disclosures. Every existing project route uses the seven-section layout, including earlier work and coursework. The desktop directory and in-page index are separate panels in one persistent rail; mobile/tablet use a native project selector. Original screenshots, source links, historical checks and candid limitations remain. The retired disclosure renderer is removed; the shared image/link helpers and secondary-project disclosure remain in use. Detailed AI notes stay in maintenance data with concise public attribution. Diego clarified V2 as an earlier, less-featured stage of Echo Mountain V3 before the map revamp, so its separate screenshot placeholder is removed.
+
+
 ## Current structure and documentation - December 8, 2026
 
 Phases 1–3 were merged through [PR #43](https://github.com/dlg309/Diego-Guevara-Portfolio/pull/43) and deployed by the GitHub Pages workflow. Home now leads with the NJIT professional identity and four capabilities; `site.flagshipProjectId` chooses the Echo Mountain V3 feature. The shared React/Vite shell keeps Home, Work, Experience, Background, Contact, comparison layouts, and existing Work disclosures. `src/content/project-pages.json` plus static HTML entries define ten directly refreshable project routes. The first six use the seven-section `ProjectPage.jsx` case layout, persistent project navigation, `case-studies.json`, and `engineering.json`; the other four use the existing detail fallback. Background includes a six-step Engineering Approach. The design retains the navy/silver tokens and system typography. No browser port of the Unity game was made.

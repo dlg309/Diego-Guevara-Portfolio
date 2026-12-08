@@ -26,12 +26,12 @@ Other existing checks: `npm run deadcode`, `npm run assets:check`, `npm audit --
 
 ## Structure and content
 
-- `src/App.jsx` renders Home, Work, Experience, Background, Contact, and the shared shell. Work retains expandable project summaries.
-- `src/ProjectPage.jsx` renders dedicated pages, the persistent project sidebar/mobile selector, and the seven case study sections.
+- `src/App.jsx` renders Home, Work, Experience, Background, Contact, and the shared shell. Work is a concise case-study hub with core and earlier/coursework groups.
+- `src/ProjectPage.jsx` renders dedicated pages, the persistent project directory/mobile selector, separate in-page index, and seven sections for all ten project routes.
 - `src/content/site.json` holds homepage text, capabilities, navigation-related content, experience, contact links, résumé paths, project order, and the flagship project ID.
-- `src/content/projects.json` holds the project card content, real media references, and source links. `src/content/project-pages.json` maps dedicated slugs to entries; `src/content/case-studies.json` and `src/content/engineering.json` hold the six detailed studies and technical records.
+- `src/content/projects.json` holds the project card content, real media references, and source links. `src/content/project-pages.json` maps dedicated slugs to entries; `src/content/case-studies.json` and `src/content/engineering.json` hold the detailed studies and technical records for all project routes.
 - `src/style.css` contains the navy/silver tokens and responsive rules. `public/visuals/` contains public screenshots; `public/` also holds downloadable résumé PDFs. Never publish donor data or private material there.
-- `vite.config.js` lists the static HTML build entries. `work/{slug}/index.html` provides direct-refresh support. `src/main.jsx` keeps old fragment links pointing at Work.
+- `vite.config.js` lists the static HTML build entries. `work/{slug}/index.html` provides direct-refresh support. `src/main.jsx` redirects old project fragments to their dedicated case-study routes.
 
 See [website requirements](docs/PORTFOLIO_SPEC.md), [case study standard](docs/CASE_STUDY_TEMPLATE.md), [evidence register](docs/EVIDENCE_REGISTER.md), [acceptance criteria](docs/ACCEPTANCE_TESTS.md), and [project history](docs/PORTFOLIO_RECORD.md). [Agent instructions](AGENTS.md) apply to coding changes. `docs/USER_RESEARCH.md` retains the pending peer-review script; `docs/DEBLOAT_AUDIT.md` and `docs/UPDATE_VERIFICATION_2026-12-05.md` are dated historical snapshots.
 

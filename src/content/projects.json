@@ -705,7 +705,7 @@
     "summary": "A static React portfolio website built to showcase my coursework, projects, experience, and technical skills, helping recruiters and collaborators inspect my contributions and supporting evidence.",
     "role": "Frontend development, content, and project direction (AI-assisted)",
     "scope": "Individual portfolio · November–December 2026, with ongoing updates",
-    "verifiedContribution": "Developed shared pages, responsive navigation, JSON-driven project cards, and expandable evidence sections with coding-agent assistance. The linked source and audit document the implementation and recorded checks.",
+    "verifiedContribution": "Developed shared pages, responsive navigation, centralized case studies, and static project routes with coding-agent assistance. Historical records retain the earlier disclosure implementation and optimization checks.",
     "tags": [
       "React",
       "JavaScript / JSX",
@@ -724,17 +724,17 @@
       },
       {
         "title": "My contribution & engineering challenges",
-        "text": "I developed separate Home, Work, Experience, Background, and Contact pages with shared desktop and mobile navigation, using coding-agent assistance during implementation and verification. I coordinated Radix UI expandable project disclosures with dynamic content height measurement, lazy-loaded details, and prefers-reduced-motion support. I also removed unused dependencies and assets and deferred code to control bundle size.",
+        "text": "I developed separate Home, Work, Experience, Background, and Contact pages with shared desktop and mobile navigation, using coding-agent assistance. Earlier versions coordinated expandable disclosures, dynamic content measurement, and lazy loading; Work now opens dedicated case studies. I also removed unused code and assets and checked bundle size.",
         "links": [
           {
-            "label": "Inspect shared components and disclosure behavior",
+            "label": "Inspect shared page components",
             "url": "https://github.com/dlg309/Diego-Guevara-Portfolio/blob/main/src/App.jsx"
           }
         ]
       },
       {
         "title": "Architecture & how it works",
-        "text": "The stack is React, JavaScript / JSX, HTML, CSS, Vite, JSON, Radix UI, and GitHub Actions / GitHub Pages. Content is separated into JSON files including projects.json, rendered into reusable React components in App.jsx, and styled responsively in style.css. Radix UI supplies expandable project sections and the mobile navigation dialog. Vite bundles the static site, and GitHub Actions verifies and deploys it to GitHub Pages without a backend or database.",
+        "text": "React components render centralized JSON into static pages styled with existing navy/silver tokens. Vite emits HTML entries for direct project URLs. Radix UI supports the mobile navigation dialog and compact secondary-project directory. GitHub Actions verifies and deploys the static output to GitHub Pages without a portfolio backend or database.",
         "links": [
           {
             "label": "Read the architecture and content guidance",
@@ -775,12 +775,12 @@
         "url": "https://dlg309.github.io/Diego-Guevara-Portfolio/"
       }
     ],
-    "cardContribution": "I developed shared React pages, responsive navigation, and expandable project evidence, with coding-agent assistance.",
+    "cardContribution": "I developed shared React pages, focused case studies, and responsive navigation with coding-agent assistance.",
     "mediaLabel": "Personal Portfolio · Source evidence",
     "mediaNote": "Explore the repository and linked engineering evidence. A website screenshot has not been added yet.",
     "cardFacts": [
       "Five main pages share React components and responsive navigation.",
-      "Radix disclosures support lazy-loaded details and reduced motion.",
+      "Dedicated case studies use shared project and section navigation.",
       "A historical optimization pass recorded 25.5% less compressed JavaScript."
     ]
   },

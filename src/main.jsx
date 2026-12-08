@@ -2,7 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import { siteHref } from './ProjectMedia.jsx';
-import projects from './content/projects.json';
+import pages from './content/project-pages.json';
 import './style.css';
 
 const page = document.documentElement.dataset.page || 'home';
@@ -15,12 +15,13 @@ const legacySections = {
   contact: 'contact/',
 };
 
-let destination = page === 'case-studies' ? `work/${window.location.hash}` : undefined;
-if (page === 'home' && window.location.hash) {
-  let id = '';
-  try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { /* Ignore malformed old fragments. */ }
-  destination = legacySections[id] || (projects.some(project => project.id === id) && `work/#${id}`);
-}
+let id = '';
+try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { /* Ignore malformed old fragments. */ }
+const legacyProject = pages.find(entry => entry.projectId === id) || pages.find(entry => entry.slug === id);
+let destination;
+if (['home', 'work', 'case-studies'].includes(page) && legacyProject) destination = `work/${legacyProject.slug}/`;
+else if (page === 'home' && legacySections[id]) destination = legacySections[id];
+else if (page === 'case-studies') destination = 'work/';
 
 if (destination) window.location.replace(siteHref(destination));
 else createRoot(document.getElementById('root')).render(<App page={page} projectSlug={document.documentElement.dataset.project} />);
