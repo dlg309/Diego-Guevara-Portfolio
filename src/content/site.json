@@ -1,6 +1,6 @@
 {
   "name": "Diego Guevara",
-  "eyebrow": "NJIT � BUSINESS & INFORMATION SYSTEMS",
+  "eyebrow": "NJIT · BUSINESS & INFORMATION SYSTEMS",
   "headline": "Building technology that solves real problems.",
   "intro": "I'm a Business & Information Systems student at NJIT focused on software engineering, business process automation, and applied AI. I build practical technology solutions that connect organizational needs with reliable systems and measurable results.",
   "capabilities": [
@@ -27,13 +27,13 @@
   "experience": [
     {
       "title": "Department Assistant",
-      "organization": "NJIT � University Advancement & Development",
+      "organization": "NJIT · University Advancement & Development",
       "dates": "Jul 2025 - Present",
       "summary": "I support NJIT University Advancement & Development through database management, reconciliation, reporting, digitization, and workflow automation. My projects turn donor and event data into usable staff tools and exception reports.",
       "metrics": [
         {
           "label": "Record accuracy and completion",
-          "value": "30%  90%",
+          "value": "30% → 90%",
           "detail": "60-percentage-point increase through cleanup, validation, and discrepancy resolution"
         },
         {
@@ -49,7 +49,7 @@
       ],
       "deliverables": [
         "Built a Python Windows pledge-reminder app from donor CSV input with drag-and-drop, signature-file checks, formatted payment histories, and unique output folders.",
-        "Reconciled GiveCampus registrations with Raiser's Edge by ID, event name, and date, then prepared a missing-registration report retaining all 60 source fields.",
+        "Reconciled GiveCampus registrations with Raiser’s Edge by ID, event name, and date, then prepared a missing-registration report retaining all 60 source fields.",
         "Developed ZipHeatMap in MATLAB to validate donor ZIP codes and export geographic filters, state summaries, exception reports, and presentation-ready heatmaps.",
         "Built a Python text-extraction and OCR workflow to split and name pledge-reminder documents.",
         "Research constituent IDs in Blackbaud, flag unresolved matches, and support archival access, event logistics, and technical equipment setup."
@@ -67,9 +67,9 @@
     },
     {
       "title": "Waiter",
-      "organization": "Nanina's In the Park - Catering and Wedding venue",
-      "dates": "April 2025 - July 2026",
-      "summary": "I provided table service for weddings and large events at Nanina's In the Park, working with kitchen and event staff and responding to guest needs.",
+      "organization": "Nanina’s In the Park – Catering and Wedding venue",
+      "dates": "April 2025 – July 2026",
+      "summary": "I provided table service for weddings and large events at Nanina’s In the Park, working with kitchen and event staff and responding to guest needs.",
       "deliverables": [
         "Coordinated plated meals, buffets, and cocktail-hour service.",
         "Handled guest requests and special needs during events."
@@ -151,10 +151,10 @@
     {
       "title": "ALPFA NJIT",
       "organization": "NJIT chapter",
-      "status": "Jan 2026 - Present",
+      "status": "Jan 2026 – Present",
       "description": "IT Committee member and intramural team captain. I collaborate with committee members on the chapter app and member points system, helping define requirements, coordinate front-end and back-end work, test features, and troubleshoot issues.",
       "url": "https://github.com/AnabhayanA/alpfa-njit-app",
-      "linkLabel": "Partner's app repository",
+      "linkLabel": "Partner’s app repository",
       "category": "involvement"
     },
     {

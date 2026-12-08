@@ -70,7 +70,7 @@ test('silver controls and editorial contact stay consistent at mobile, tablet, a
         await expect(page.locator('#work .section-header__widget')).toHaveCount(0);
       }
       if (route === 'contact/') {
-        await expect(page.locator('#contact .contact-hero h1')).toHaveText('Let's make something useful.');
+        await expect(page.locator('#contact .contact-hero h1')).toHaveText('Let’s make something useful.');
         await expect(page.getByRole('link', { name: 'Email Diego' })).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       }
     }
@@ -309,14 +309,14 @@ test('contact cards and copy control work by keyboard and report clipboard failu
     await expect(page.locator('.contact-action-card__profiles li')).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
-  const resumeLink = page.getByRole('link', { name: 'Download r�sum�' });
+  const resumeLink = page.getByRole('link', { name: 'Download résumé' });
   const resumeResponse = await page.request.get(new URL(await resumeLink.getAttribute('href'), page.url()).href);
   expect(resumeResponse.ok()).toBe(true);
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const copy = page.locator('.contact-action-card__copy');
   await copy.focus();
   await page.keyboard.press('Enter');
-  await expect(copy).toContainText('Copied �');
+  await expect(copy).toContainText('Copied ✓');
   await expect(page.locator('.contact-action-card__status')).toHaveText('Email address copied.');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(site.email);
   await expect(copy).toContainText('Copy', { timeout: 4000 });
@@ -385,7 +385,7 @@ test('layout options reorder the same content and keep required links', async ({
   await expect(page.getByRole('link', { name: 'GitHub profile' })).toHaveAttribute('href', site.github);
   await expect(page.getByRole('link', { name: 'LinkedIn profile' })).toHaveAttribute('href', site.linkedin);
   await expect(page.getByRole('link', { name: 'Portfolio repository' })).toHaveAttribute('href', site.portfolioRepo);
-  const resume = page.getByRole('link', { name: 'Open r�sum� (PDF)' });
+  const resume = page.getByRole('link', { name: 'Open résumé (PDF)' });
   const response = await request.get(new URL(await resume.getAttribute('href'), page.url()).href);
   expect(response.ok()).toBe(true);
   const projectLinks = await page.locator('#projects .project-links a').evaluateAll(links => links.map(link => [link.textContent, link.href]));

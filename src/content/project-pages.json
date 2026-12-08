@@ -3,7 +3,7 @@
   {
     "slug": "pledge-reminders", "label": "Pledge Reminder Automation",
     "summary": "Generate individual pledge reminders and a print-ready batch from donor CSV data.",
-    "role": "Application development and operations workflow", "scope": "NJIT University Advancement � Windows Python application",
+    "role": "Application development and operations workflow", "scope": "NJIT University Advancement · Windows Python application",
     "verifiedContribution": "Built a drag-and-drop workflow with signature-file checks, payment-history formatting, and unique output folders.",
     "overview": "The application converts donor CSV input into personalized reminder PDFs and a merged print batch. TODO [VERIFY METRIC]: confirm the reported test-batch counts with source output.",
     "sections": [
@@ -16,7 +16,7 @@
   {
     "slug": "registration-reconciliation", "label": "Registration Reconciliation",
     "summary": "Find event registrations missing from the donor system and prepare an exception report.",
-    "role": "Data matching and exception review", "scope": "NJIT University Advancement � internal event registrations",
+    "role": "Data matching and exception review", "scope": "NJIT University Advancement · internal event registrations",
     "verifiedContribution": "Compared registration IDs, event names, and dates. TODO [VERIFY METRIC]: confirm reviewed, matched, and missing counts against a redacted report.",
     "overview": "The reconciliation compared GiveCampus registrations with Raiser's Edge records and produced a missing-registration sheet and a highlighted review sheet.",
     "sections": [
