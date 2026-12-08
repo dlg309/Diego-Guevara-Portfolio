@@ -214,7 +214,7 @@ test('dedicated project pages navigate on desktop and mobile', async ({ page }) 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(page.locator('.case-study-section h2')).toHaveText(['Overview', 'Problem', 'Solution', 'Architecture', 'Development', 'Results', 'Evidence']);
     await expect(page.locator('.case-decision dt')).toHaveText(['Problem encountered', 'Investigation and research', 'Alternatives considered', 'Implementation decision', 'Verification and results', 'Lessons learned']);
-    await expect(page.getByRole('heading', { name: 'AI collaboration' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'AI collaboration' })).toHaveCount(0);
   }
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
@@ -521,6 +521,8 @@ test('project process navigation stays reachable beside long case studies', asyn
     await page.goto('./work/echo-mountain/');
     await page.evaluate(() => window.scrollTo({ top: 1100, behavior: 'instant' }));
     const sidebar = page.locator('.project-page__nav');
+    await expect(sidebar.getByRole('navigation', { name: 'Other projects' })).toHaveCount(0);
+    await expect(page.locator('.project-page__switcher').getByRole('navigation', { name: 'Other projects' }).getByRole('link')).toHaveCount(6);
     await expect(sidebar).toHaveCSS('position', 'sticky');
     await expect.poll(() => sidebar.evaluate(node => {
       const rect = node.getBoundingClientRect();
