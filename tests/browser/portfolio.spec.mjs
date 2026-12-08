@@ -359,3 +359,22 @@ test('experience timeline and background stay usable at mobile and desktop sizes
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+
+test('Work jump links keep headings below the sticky index across breakpoints', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for (const width of [1440,768,390]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto('./work/?project=tempo-ai');
+    const link = page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Results',exact:true});
+    await link.click();
+    await expect(link).toHaveAttribute('aria-current','location');
+    const clearance = await page.evaluate(() => {
+      const heading = document.querySelector('#results h3').getBoundingClientRect();
+      const header = document.querySelector('.site-header').getBoundingClientRect();
+      const toc = document.querySelector('.workspace-toc').getBoundingClientRect();
+      return heading.top - (innerWidth <= 1000 ? toc.bottom : header.bottom);
+    });
+    expect(clearance, 'heading clearance at ' + width).toBeGreaterThanOrEqual(0);
+    expect(await noOverflow(page)).toBe(true);
+  }
+});
