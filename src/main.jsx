@@ -23,4 +23,4 @@ if (page === 'home' && window.location.hash) {
 }
 
 if (destination) window.location.replace(siteHref(destination));
-else createRoot(document.getElementById('root')).render(<App page={page} />);
+else createRoot(document.getElementById('root')).render(<App page={page} projectSlug={document.documentElement.dataset.project} />);

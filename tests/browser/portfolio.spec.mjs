@@ -70,7 +70,7 @@ test('silver controls and editorial contact stay consistent at mobile, tablet, a
         await expect(page.locator('#work .section-header__widget')).toHaveCount(0);
       }
       if (route === 'contact/') {
-        await expect(page.locator('#contact .contact-hero h1')).toHaveText('Let’s make something useful.');
+        await expect(page.locator('#contact .contact-hero h1')).toHaveText('Let's make something useful.');
         await expect(page.getByRole('link', { name: 'Email Diego' })).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       }
     }
@@ -152,6 +152,11 @@ test('pages, assets, project navigation, and accessibility', async ({ page, requ
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Diego Guevara');
+  await expect(page.locator('#hero-title .hero-tagline')).toHaveText(site.headline);
+  await expect(page.locator('.hero-eyebrow')).toHaveText(site.eyebrow);
+  await expect(page.locator('.capability h2')).toHaveText(site.capabilities.map(item => item.title));
+  await expect(page.locator('.capability p')).toHaveText(site.capabilities.map(item => item.description));
+  await expect(page.locator('#flagship-title')).toHaveText('Echo Mountain V3');
   await expect(page.locator('.featured-card')).toHaveCount(3);
   await expect(page.locator('.featured-card').first()).toContainText('ZipHeatMap');
   await expect(page.locator('.project-card')).toHaveCount(0);
@@ -200,6 +205,33 @@ test('pages, assets, project navigation, and accessibility', async ({ page, requ
   await expect(page).toHaveURL(/\/work\/#alpfa$/);
   await expect(page.locator('#alpfa .case-trigger')).toHaveAttribute('aria-expanded', 'true');
   expect(errors).toEqual([]);
+});
+
+test('dedicated project pages navigate on desktop and mobile', async ({ page }) => {
+  for (const [slug, title] of [['echo-mountain', 'Echo Mountain V3'], ['pledge-reminders', 'Pledge Reminder Automation'], ['registration-reconciliation', 'Registration Reconciliation'], ['tempo-ai', 'Tempo AI'], ['customer-studio', 'Group Customer Studio'], ['alpfa-points', 'ALPFA Points System']]) {
+    await page.goto(`./work/${slug}/`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await expect(page.locator('.case-study-section h2')).toHaveText(['Overview', 'Problem', 'Solution', 'Architecture', 'Development', 'Results', 'Evidence']);
+    await expect(page.locator('.case-decision dt')).toHaveText(['Problem encountered', 'Investigation and research', 'Alternatives considered', 'Implementation decision', 'Verification and results', 'Lessons learned']);
+    await expect(page.getByRole('heading', { name: 'AI collaboration' })).toBeVisible();
+  }
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('./work/echo-mountain/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Echo Mountain V3');
+    await expect(page.locator('.case-study-section h2')).toHaveText(['Overview', 'Problem', 'Solution', 'Architecture', 'Development', 'Results', 'Evidence']);
+    await expect(page.locator('.case-section-nav a')).toHaveCount(7);
+    await expect(page.getByText('TODO [MEDIA]: no verified V2 screenshots were found in public/visuals.')).toBeVisible();
+    await expect(page.locator('.nav-link[aria-current="page"]')).toHaveText('Work');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    if (width < 760) {
+      await page.locator('#project-picker').selectOption('pledge-reminders');
+    } else {
+      await page.getByRole('navigation', { name: 'Other projects' }).getByRole('link', { name: 'Pledge Reminder Automation' }).click();
+    }
+    await expect(page).toHaveURL(/\/work\/pledge-reminders\/$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pledge Reminder Automation');
+  }
 });
 
 for (const reducedMotion of ['no-preference', 'reduce']) {
@@ -277,14 +309,14 @@ test('contact cards and copy control work by keyboard and report clipboard failu
     await expect(page.locator('.contact-action-card__profiles li')).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
-  const resumeLink = page.getByRole('link', { name: 'Download résumé' });
+  const resumeLink = page.getByRole('link', { name: 'Download r�sum�' });
   const resumeResponse = await page.request.get(new URL(await resumeLink.getAttribute('href'), page.url()).href);
   expect(resumeResponse.ok()).toBe(true);
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const copy = page.locator('.contact-action-card__copy');
   await copy.focus();
   await page.keyboard.press('Enter');
-  await expect(copy).toContainText('Copied ✓');
+  await expect(copy).toContainText('Copied �');
   await expect(page.locator('.contact-action-card__status')).toHaveText('Email address copied.');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(site.email);
   await expect(copy).toContainText('Copy', { timeout: 4000 });
@@ -353,7 +385,7 @@ test('layout options reorder the same content and keep required links', async ({
   await expect(page.getByRole('link', { name: 'GitHub profile' })).toHaveAttribute('href', site.github);
   await expect(page.getByRole('link', { name: 'LinkedIn profile' })).toHaveAttribute('href', site.linkedin);
   await expect(page.getByRole('link', { name: 'Portfolio repository' })).toHaveAttribute('href', site.portfolioRepo);
-  const resume = page.getByRole('link', { name: 'Open résumé (PDF)' });
+  const resume = page.getByRole('link', { name: 'Open r�sum� (PDF)' });
   const response = await request.get(new URL(await resume.getAttribute('href'), page.url()).href);
   expect(response.ok()).toBe(true);
   const projectLinks = await page.locator('#projects .project-links a').evaluateAll(links => links.map(link => [link.textContent, link.href]));
@@ -431,6 +463,8 @@ test('experience timeline and background stay usable at mobile and desktop sizes
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
     await page.goto('./background/');
+    await expect(page.getByRole('heading', { name: 'Engineering Approach' })).toBeVisible();
+    await expect(page.locator('.approach-content .principles h3')).toHaveText(['Business discovery', 'Research', 'Specification', 'Implementation', 'Verification', 'Delivery']);
     await expect(page.locator('.hobby-list li')).toHaveCount(site.hobbies.length);
     await expect(page.locator('.skill-group')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
