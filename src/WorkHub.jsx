@@ -26,7 +26,7 @@ function ArchitectureDiagram({ steps }) {
 }
 
 function AtAGlanceHeader({ project, study }) {
-  return <section id="glance" className="workspace-glance"><div><h3>At a Glance Info</h3><dl>{[['Role',project.role],['Timeline',project.timeline || 'No separate timeline published'],['Scope',project.scope],['Tech Stack',(project.tags || []).join(' · ') || 'See documented approach below'],['Impact',study.results.split(/(?<=\\.)\\s/)[0]]].map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></div><ArchitectureDiagram key={project.id || project.label} steps={study.architecture} /></section>;
+  return <section id="glance" className="workspace-glance"><div><h3>At a Glance Info</h3><dl>{[['Role',project.role],['Timeline',project.timeline || 'No separate timeline published'],['Scope',project.scope],['Tech Stack',(project.tags || []).join(' · ') || 'See documented approach below'],['Impact',study.results.split(/(?<=\.)\s/)[0]]].map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></div><ArchitectureDiagram key={project.id || project.label} steps={study.architecture} /></section>;
 }
 
 function MetricCardRow({ slug }) {
