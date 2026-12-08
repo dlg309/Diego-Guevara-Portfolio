@@ -621,7 +621,7 @@
       "Operations"
     ],
     "kind": "Group project · IS218 customer studio",
-    "status": "Local demonstration · Usability review pending",
+    "status": "Live browser demo · Local Flask app",
     "title": "Harbor Helpers",
     "summary": "A volunteer shift request system with coordinator approval and limited capacity.",
     "role": "Part B: coordinator workflow and integration",
@@ -632,7 +632,8 @@
     "tags": [
       "Python / Flask",
       "SQLite",
-      "pytest / Playwright"
+      "pytest / Playwright",
+      "JavaScript / GitHub Pages"
     ],
     "overview": "Harbor Helpers collects shift requests for a fictional volunteer organization. Requesting a shift does not reserve a place: a coordinator must confirm or decline it. The receipt shows the saved decision and history.",
     "sections": [
@@ -650,18 +651,27 @@
       },
       {
         "title": "Evidence and checks",
-        "text": "The supplied record reports 73 passing pytest and Playwright tests: competing approvals, rollback after history-write failure, repeated decisions, and database persistence. That suite was not rerun for this portfolio update."
+        "text": "The team record reports 73 passing pytest and Playwright checks for the local Flask app, including competing approvals, rollback, repeated decisions, and persistence. The separate GitHub Pages demo passed four JavaScript rule tests in its publishing workflow. I also completed a live customer → admin → customer walkthrough, confirmed the receipt and capacity change, and reset the browser demo."
       },
       {
         "title": "Status and limitations",
-        "text": "A local demo with fictional data, three shifts, two places each, and final decisions. Public access needs coordinator authentication and authorization. Cancellation, notifications, and calendars are outside scope. Human usability review and simulated acceptance remain pending. Next: disable Confirm on full shifts and keep feedback near the action."
+        "text": "The public GitHub Pages walkthrough is a browser-only simulation with fictional data. Customer and admin are selectable views, not password-protected accounts; data stays in one browser tab and resets on Start fresh, tab close, or 30 minutes of inactivity. The original Flask/SQLite app runs locally and retains its transaction and persistence checks. Human usability review and simulated acceptance remain pending."
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "Try the live demo",
+        "url": "https://dlg309.github.io/Group-Customer-Studio/"
+      },
+      {
+        "label": "View repository",
+        "url": "https://github.com/dlg309/Group-Customer-Studio"
+      }
+    ],
     "cardFacts": [
       "Requests stay pending until a coordinator confirms or declines them.",
       "SQLite transactions protect the last place and save decisions with their history.",
-      "Recorded tests cover races, rollback, and persistence."
+      "Live browser demo resets per tab; the local app has transaction and persistence tests."
     ],
     "image": {
       "src": "./assets/visuals/harbor-helpers-coordinator.png",
@@ -681,7 +691,7 @@
         "height": 975
       }
     ],
-    "cardCaption": "Coordinator dashboard · local app",
+    "cardCaption": "Coordinator dashboard · local Flask app",
     "previewFit": "natural"
   },
   {
