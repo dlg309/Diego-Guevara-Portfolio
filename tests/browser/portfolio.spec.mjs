@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 const site = JSON.parse(readFileSync('src/content/site.json', 'utf8'));
 const assetPath = path => path.replace('./assets/', './');
 const projects = JSON.parse(readFileSync('src/content/projects.json', 'utf8'));
+const projectPages = JSON.parse(readFileSync('src/content/project-pages.json', 'utf8'));
 
 test('legacy links, V1/V3 evidence, and every disclosure remain accessible', async ({ page, request }) => {
   const errors = [];
@@ -232,6 +233,43 @@ test('dedicated project pages navigate on desktop and mobile', async ({ page }) 
     await expect(page).toHaveURL(/\/work\/pledge-reminders\/$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pledge Reminder Automation');
   }
+});
+
+test('all dedicated routes reload directly and section/media links resolve', async ({ page, request }) => {
+  for (const entry of projectPages) {
+    const response = await page.goto(`./work/${entry.slug}/`);
+    expect(response.ok(), entry.slug).toBe(true);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(entry.label);
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(entry.label);
+    await expect(page.locator('.nav-link[aria-current="page"]')).toHaveText('Work');
+  }
+  await page.goto('./work/echo-mountain/#architecture');
+  await page.reload();
+  await expect(page.locator('#architecture h2')).toHaveText('Architecture');
+  const anchors = await page.locator('.case-section-nav a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+  const ids = await page.locator('.case-study-section').evaluateAll(sections => sections.map(section => `#${section.id}`));
+  expect(anchors).toEqual(ids);
+  const images = page.locator('.case-media-grid img');
+  for (const image of await images.all()) {
+    expect(await image.getAttribute('alt')).toBeTruthy();
+    expect(await image.getAttribute('loading')).toBe('lazy');
+    const source = await image.getAttribute('src');
+    expect((await request.get(new URL(source, page.url()).href)).ok(), source).toBe(true);
+  }
+  const external = await page.locator('#evidence a[href^="https://"]').evaluateAll(links => links.map(link => link.href));
+  expect(external.length).toBeGreaterThan(0);
+  expect(external.every(href => new URL(href).protocol === 'https:')).toBe(true);
+});
+
+test('tablet project sidebar and media remain readable without overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto('./work/echo-mountain/');
+  await expect(page.locator('.project-page__nav')).toHaveCSS('position', 'sticky');
+  await expect(page.locator('#project-picker')).toBeHidden();
+  await expect(page.getByRole('navigation', { name: 'Other projects' }).getByRole('link')).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(await page.locator('.case-flow li').evaluateAll(items => items.every(item => item.getBoundingClientRect().right <= innerWidth))).toBe(true);
 });
 
 for (const reducedMotion of ['no-preference', 'reduce']) {
