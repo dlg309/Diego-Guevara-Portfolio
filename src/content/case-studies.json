@@ -1,22 +1,22 @@
 {
   "echo-mountain": {
     "capability": "Software engineering and iterative development",
-    "overview": "Echo Mountain explores what makes a snowboard run worth repeating and how to build and verify the mechanics behind it. The research connects riding feel, line choice, landing feedback, and replay to bounded experiments. V3 screenshots show the current visual direction; the linked EchoMountainGame main-branch documentation describes an earlier Glacier Pass build.",
-    "problem": "A snowboarding prototype needs readable movement and feedback that give players a reason to retry. The research treats responsive riding, line choice, landings, and replay as questions to test rather than assuming that more features create a better experience.",
-    "solution": "Use a bounded Unity prototype to connect snowboard-game research with implementation, play review, and focused verification. The V3 reuse plan evaluates earlier code and tests before adopting them into the newer project.",
+    "overview": "Echo Mountain explores what makes a snowboard run worth repeating and how to build and verify the mechanics behind it. The documented V3 direction is Sunset Basin Free Roam: High Traverse, West Ridge, and Switchyard connect within one mountain, with jumps, rail/box riding, trick feedback, and customization. The research frames riding feel, readable landings, and repeatable practice as goals to test.",
+    "problem": "A snowboard sandbox needs responsive movement, readable takeoffs and landings, and useful feedback that helps a player try another line. The research asks how to make that practice loop repeatable and how to verify the mechanics without treating a passing fixture as proof of good riding feel.",
+    "solution": "Build the connected Sunset Basin Free Roam loop around selectable drop-ins, jumps and rails, landing-based trick feedback, reset/retry, and local customization. Use bounded Unity tests and play review to guide iterations, drawing purpose and experiment design from the research site.",
     "architecture": [
-      "Earlier source: input → Rigidbody rider and ground contact",
-      "Earlier source: run state + landing/score rules → HUD/results",
-      "Earlier source: motion snapshots → in-memory replay; local records → JSON"
+      "Keyboard/gamepad → Input System controls → Rigidbody rider/contact",
+      "Sunset Basin terrain + rail/box contact → Free Roam state, trick score and HUD",
+      "Rider/board choices → local preferences; historical completed-run replay/account paths remain separate"
     ],
-    "development": "Diego set riding and feedback goals, reviewed builds, and directed iterations with coding-agent assistance. The published research and source records distinguish planned experiments, earlier implementation, and hands-on checks. V2 was an earlier stage of V3 with fewer features and the pre-revamp map; it did not become a separate final project.",
-    "results": "V3 screenshots support the visible riding/menu/customization direction. They are not a current gameplay or performance test. Historical Glacier Pass tests and features belong to their recorded source version. TODO [VERIFY METRIC]: attach current V3 test output before describing a current acceptance count.",
-    "measurement": "Purpose verified against the live research homepage and its source pages; implementation history checked against the linked game README and STATUS. Current V3 source/build mapping remains unconfirmed.",
+    "development": "Diego sets riding/feedback goals and directs coding-agent-assisted iterations, reviewing the resulting build behavior and interface. The V3 branch documents ergonomic controls, landing recovery, speed/jump tuning, HUD and roster/customization changes. V2 was an earlier stage of V3 with fewer features and the pre-revamp map; it did not become a separate final project.",
+    "results": "The V3 branch records automated physics/control checks and a Windows UI/build inspection, while physical feel and manual jump review remain open. These source-reported results are not a fresh test of the game during this portfolio update.",
+    "measurement": "V3 README, QA, STATUS, editor version and package manifest inspected at source snapshot 35534c7b2eb139bf445cd687baa27ed8ad554651. QA reports 124/124 graphical PlayMode tests on December 5 and describes its virtual-input measurements. TODO [VERIFY METRIC]: reproduce against a named current build before presenting it as a new acceptance run.",
     "attribution": {
-      "diego": "Project direction, play review, feature priorities, and iteration decisions; coding-agent-assisted development.",
+      "diego": "Riding and feedback direction, requested iterations, build/interface review, and coding-agent-assisted development.",
       "teammates": "No teammate contribution is documented for this Unity project.",
       "ai": "Coding agents assisted implementation and tests; Diego reviewed the requested behavior and documented limitations.",
-      "thirdParty": "Unity and earlier documented packages. TODO [VERIFY]: confirm the exact V3 dependencies and source/license of integrated snowboard and art assets before release."
+      "thirdParty": "Unity, Input System, URP, Cinemachine and the Quaternius rider pack are documented in the V3 manifest/character guide. TODO [VERIFY]: check the complete integrated asset/license register before release."
     },
     "media": [
       {

@@ -464,24 +464,24 @@
       "Software"
     ],
     "kind": "Individual project · Unity / Windows",
-    "status": "V3 prototype · Source/version verification open",
+    "status": "V3 Windows prototype · Physical feel review pending",
     "title": "Echo Mountain V3",
-    "summary": "A research-led Unity snowboarding project exploring responsive riding, player feedback, and replayable runs.",
+    "summary": "A Unity snowboarding sandbox with connected Sunset Basin drop-ins, trick and rail riding, and rider/board customization.",
     "role": "Project direction (coding-agent-assisted development)",
-    "scope": "Unity Windows project · V3 captures and historical source evidence",
-    "verifiedContribution": "Set riding and feedback goals, reviewed iterations, and directed coding-agent-assisted development. The earlier source documents tests and fixes; mapping it to the latest V3 build remains open.",
-    "cardContribution": "I connect snowboard-game research with iterative Unity development, play review, and documented verification.",
+    "scope": "Unity 6000.3.28f1 · V3 asset-and-riding-refresh branch",
+    "verifiedContribution": "Set riding and feedback goals, reviewed iterations, and directed coding-agent-assisted development. The V3 branch documents movement, landings, HUD, customization, and verification work; implementation and play-review boundaries remain explicit.",
+    "cardContribution": "I direct research-led Unity iterations, review riding and interface behavior, and track engineering checks with coding-agent assistance.",
     "tags": [
       "Unity",
       "C#",
-      "Iterative development",
-      "Game research"
+      "Rigidbody physics",
+      "Iterative development"
     ],
-    "overview": "Echo Mountain explores what makes a snowboard run worth repeating and how to build and verify the mechanics behind it. The research connects riding feel, line choice, landing feedback, and replay to bounded experiments. V3 screenshots show the current visual direction; the linked EchoMountainGame main-branch documentation describes an earlier Glacier Pass build.",
+    "overview": "Echo Mountain explores what makes a snowboard run worth repeating and how to build and verify the mechanics behind it. The documented V3 direction is Sunset Basin Free Roam: High Traverse, West Ridge, and Switchyard connect within one mountain, with jumps, rail/box riding, trick feedback, and customization. The research frames riding feel, readable landings, and repeatable practice as goals to test.",
     "sections": [
       {
         "title": "Research purpose",
-        "text": "The AI Game Dev Research site asks which snowboard-game patterns make runs worth repeating and how the resulting Unity mechanics can be tested. The project uses a bounded prototype to connect research, implementation decisions, iteration, and evidence. Riding feel and replayability are design goals, not measured outcomes.",
+        "text": "The AI Game Dev Research site asks which snowboard-game patterns make runs worth repeating and how the resulting Unity mechanics can be tested. Echo Mountain uses research, small implementation steps, AI-assisted iteration, play review, and evidence to investigate that question. Riding feel and replayability are design goals, not measured user outcomes.",
         "links": [
           {
             "label": "Read the research purpose",
@@ -499,55 +499,65 @@
       },
       {
         "title": "Version history",
-        "text": "V1 is the separate browser prototype. Diego clarified that V2 was an earlier stage of V3 with fewer features and the pre-revamp map, rather than a separate final project. The public EchoMountainGame main README still describes Glacier Pass; the research site's V3 plan distinguishes that older source from a fresh V3 project."
+        "text": "V1 is the separate browser prototype. Diego clarified that V2 was an earlier stage of V3 with fewer features and the pre-revamp map, rather than a separate final project. The main Unity branch describes the older Glacier Pass/Pine/Summit course; the V3 asset-and-riding-refresh branch documents Sunset Basin Free Roam."
       },
       {
-        "title": "What the V3 captures show",
-        "text": "The supplied screenshots show riding views, a main menu, rider selection, a board customizer, and display settings. They establish visible interface states only; they do not confirm a complete current control, persistence, replay, or gameplay acceptance pass."
-      },
-      {
-        "title": "Historical Unity implementation",
-        "text": "The earlier source documents Unity/C#, Rigidbody riding and contact probes, input mapping, landing and scoring rules, run state/HUD, bounded in-memory replay, and local JSON records. Its Pine/Summit course and pinned editor/package details describe that older build; they must not be presented as independently verified V3 architecture.",
+        "title": "The documented V3 loop",
+        "text": "Choose a Sunset Basin drop-in, build speed, jump or ride a rail/box, inspect trick feedback, reset to the drop-in, and try another line. High Traverse, West Ridge, and Switchyard share the same mountain. Free Roam has no race clock or finish line, and banked points last until quitting. Rider-gallery and board choices save locally.",
         "links": [
           {
-            "label": "Read the earlier Unity README",
-            "url": "https://github.com/dlg309/EchoMountainGame/blob/main/README.md"
+            "label": "Read the V3 player guide",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/README.md"
           },
           {
-            "label": "Read the version-qualified engineering plan",
-            "url": "https://dlg309.github.io/ai-game-dev-research/spec/tech-spec.html"
+            "label": "Read the character/customization guide",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/docs/CHARACTER_GALLERY.md"
           }
         ]
       },
       {
-        "title": "Historical engineering challenge",
-        "text": "Riding feel and verification were the hardest parts. Basic tests initially passed while the Windows rider barely moved; correcting contact detection and friction required a real build and new slope, braking and jump checks. Later feedback showed steering and landing rules could feel harsh even when scores were technically correct, so handling and recoverable landings were tuned. A menu input configuration also blocked runtime OnGUI controls until the project enabled both input backends. These cases taught me to compare automated results with actual gameplay.",
+        "title": "Technology and system boundaries",
+        "text": "The source pins Unity 6000.3.28f1 and documents C#, Rigidbody/contact-driven riding, the Unity Input System, URP, camera options, and PlayMode tests. Rider/board preferences save locally. The older Glacier Pass completed-run records/replay and optional local account prototype are distinct from Free Roam; the README says Free Roam has no completed-run account save and remote scores are unverified.",
         "links": [
           {
-            "label": "Read the failure and repair record",
-            "url": "https://github.com/dlg309/EchoMountainGame/blob/main/docs/QA.md"
+            "label": "Inspect V3 dependencies",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/Packages/manifest.json"
+          },
+          {
+            "label": "Inspect the pinned Unity version",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/ProjectSettings/ProjectVersion.txt"
           }
         ]
       },
       {
-        "title": "Evidence and current limits",
-        "text": "The earlier Unity STATUS record reports a historical 41/41 PlayMode run and Windows build. Those results were not rerun for V3. TODO [VERIFY EVIDENCE]: confirm the current V3 source repository and build identity. TODO [VERIFY METRIC]: confirm current tests before publishing a V3 acceptance count. Physical controls, riding feel, persistence, replay, and performance need evidence from that build.",
+        "title": "Technical challenge: stronger jumps and rail approaches",
+        "text": "The V3 QA record describes a stronger pop causing an existing short-rail test approach to overshoot. The fixture's takeoff was moved earlier while keeping physical contact, wrong-way approach rejection, and single-bank checks. The runtime was retained after the target-speed flip measurements. This is documented test work; it does not establish physical keyboard/gamepad feel.",
         "links": [
           {
-            "label": "Read the historical build status",
+            "label": "Read V3 QA and measurement notes",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/docs/QA.md"
+          }
+        ]
+      },
+      {
+        "title": "Recorded results and limits",
+        "text": "The December 5 V3 QA/STATUS entries report 124/124 graphical Unity PlayMode tests, a successful Windows build, and menu/Ride/Pause/HUD inspection. These are source-reported results, not a new portfolio rerun. Physical feel and manual jump review remain pending. The supplied screenshots show interface states, while a current gameplay recording and broader performance/device acceptance still need evidence.",
+        "links": [
+          {
+            "label": "Read the V3 status and open checks",
+            "url": "https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/docs/STATUS.md"
+          },
+          {
+            "label": "Read the historical main-branch status",
             "url": "https://github.com/dlg309/EchoMountainGame/blob/94b91e6f5dd8ca03df4e81e8b7260da89bf5f810/docs/STATUS.md"
-          },
-          {
-            "label": "Read the gated research roadmap",
-            "url": "https://dlg309.github.io/ai-game-dev-research/roadmap.html"
           }
         ]
       }
     ],
     "links": [
       {
-        "label": "Earlier Unity source and QA",
-        "url": "https://github.com/dlg309/EchoMountainGame"
+        "label": "View the V3 source branch",
+        "url": "https://github.com/dlg309/EchoMountainGame/tree/v3/asset-and-riding-refresh"
       },
       {
         "label": "Research and project purpose",
@@ -616,9 +626,9 @@
     "previewFit": "natural",
     "thumbnailOnly": true,
     "cardFacts": [
-      "Research asks what makes a run worth repeating and how its mechanics can be tested.",
-      "V3 captures show riding, menus, rider selection, board customization, and settings.",
-      "Linked Glacier Pass source and test counts are historical; current V3 build verification remains open."
+      "High Traverse, West Ridge, and Switchyard are drop-ins within Sunset Basin Free Roam.",
+      "V3 documents trick/rail riding, local rider and board choices, and camera/HUD iterations.",
+      "The branch reports a dated PlayMode/build check; physical feel and broader player acceptance remain open."
     ]
   },
   {

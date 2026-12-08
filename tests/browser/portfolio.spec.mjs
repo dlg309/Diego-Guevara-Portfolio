@@ -94,8 +94,9 @@ test('case deep links, V1/V3 distinctions and missing-media notes stay honest', 
   await expect(page.getByRole('heading', { name: 'V2 development captures' })).toHaveCount(0);
   await expect(page.locator('#development')).toContainText('V2 was an earlier stage of V3');
   await expect(page.locator('#evidence')).toContainText('TODO [MEDIA]: add a verified gameplay recording');
-  await expect(page.locator('#evidence a[href="https://github.com/dlg309/EchoMountainGame"]')).toHaveCount(1);
+  await expect(page.locator('#evidence a[href="https://github.com/dlg309/EchoMountainGame/tree/v3/asset-and-riding-refresh"]')).toHaveCount(1);
   await expect(page.locator('#evidence a[href="https://dlg309.github.io/ai-game-dev-research/"]')).toHaveCount(1);
+  await expect(page.locator('.project-page__heading')).toContainText('Sunset Basin');
   await expect(page.locator('.project-page__heading')).not.toContainText('two routes');
   await page.goto('./work/echo-mountain-v1/');
   await expect(page.locator('#evidence a[href="https://dlg309.github.io/Echo-Mountain/"]')).toHaveCount(1);

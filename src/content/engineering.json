@@ -1,12 +1,12 @@
 {
   "echo-mountain": {
     "decision": {
-      "problem": "In the earlier Unity prototype, a Windows build barely moved although basic checks passed.",
-      "investigation": "The documented play review compared board contact, slope motion, and friction with the test results.",
-      "alternatives": "TODO [VERIFY]: record the other contact or friction approaches considered.",
-      "implementation": "Ground probes and friction were corrected; handling was iterated after further play review.",
-      "verification": "Historical QA records describe contact/friction fixes and subsequent PlayMode/build checks. TODO [VERIFY EVIDENCE]: do not transfer those results to the current V3 build without matching source and output.",
-      "lesson": "A passing automated check does not establish believable riding feel."
+      "problem": "After a stronger jump preset, the existing short-rail approach fixture overshot the box.",
+      "investigation": "The QA record measured actual Free Roam rider flips and airtime and traced the failure to the older takeoff position.",
+      "alternatives": "TODO [VERIFY]: record any alternatives actually considered beyond the documented fixture correction.",
+      "implementation": "Keep the measured runtime tuning and move the fixture takeoff earlier, retaining contact, wrong-way approach rejection, and single-bank assertions.",
+      "verification": "The December 5 QA record reports a final 124/124 graphical PlayMode run, Windows build success and UI inspection. It was not rerun for this portfolio edit; physical feel remains pending.",
+      "lesson": "Recheck approach geometry after physics changes while preserving the acceptance checks that protect real contact and scoring."
     },
     "ai": {
       "delegated": "Coding-agent-assisted movement and interface iterations are documented in the portfolio entry.",
@@ -14,8 +14,7 @@
       "correction": "TODO [AI COLLABORATION]: link the corresponding redirect or correction.",
       "validation": "The rider-motion defect was found in a real Windows build; attribution of that defect to AI output is unverified."
     },
-    "evidenceNote": "The research establishes project purpose and a reuse plan, while the linked main source describes the earlier Glacier Pass build. TODO [VERIFY EVIDENCE]: identify current V3 source, build, gameplay capture, and acceptance output.",
-    "architectureNote": "TODO [VERIFY ARCH]: confirm the current V3 source and map its components; the blocks above describe the earlier documented Unity implementation."
+    "evidenceNote": "V3 implementation/QA links point to the inspected asset-and-riding-refresh snapshot; the research site establishes purpose and planning context. TODO [VERIFY EVIDENCE]: supply gameplay capture and physical-feel/performance evidence for the current build."
   },
   "pledge-reminders": {
     "decision": {
