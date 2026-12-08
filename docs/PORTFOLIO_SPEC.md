@@ -33,3 +33,7 @@ On desktop, the hub and case studies share a persistent project directory, with 
 ## Design and content constraints
 
 Use the navy/silver variables and system typography in `src/style.css`, existing spacing/button patterns, legible contrast, and mobile layouts without horizontal overflow. Respect `prefers-reduced-motion`. Preserve résumé, social, contact, and existing Work links. Content data is centralized in `site.json`, `projects.json`, `project-pages.json`, `case-studies.json`, and `engineering.json`; do not claim unverified outcomes or invent media. Use [the case study standard](CASE_STUDY_TEMPLATE.md) and [acceptance criteria](ACCEPTANCE_TESTS.md) for revisions.
+
+## Reference-inspired Work workspace
+
+The Work index uses a scoped light slate canvas, white cards, indigo controls and dark shared header. `src/content/workspace.json` configures the four inline project choices, KPI labels/verification notes and twelve-section index. `src/WorkHub.jsx` composes the project switcher, scrollspy table of contents, metadata, interactive structured architecture blocks and editorial body from existing case-study data. The query parameter `project` preserves selection across refresh/back; dedicated static project URLs and legacy redirects remain available. Desktop uses a sticky section index; tablet/mobile use a horizontal sticky jump bar. The other pages retain the existing design tokens. Reference-only project names and unverified metrics are not published as portfolio claims.
