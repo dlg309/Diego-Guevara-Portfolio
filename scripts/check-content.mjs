@@ -4,6 +4,9 @@ import { resolve, relative, isAbsolute, sep } from 'node:path';
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const site = readJson('src/content/site.json');
 const projects = readJson('src/content/projects.json');
+const projectPages = readJson('src/content/project-pages.json');
+const caseStudies = readJson('src/content/case-studies.json');
+const engineering = readJson('src/content/engineering.json');
 const publicRoot = resolve('public');
 const failures = [];
 
@@ -53,6 +56,30 @@ check(Array.isArray(site.credentialsAndInvolvement) && site.credentialsAndInvolv
 for (const item of site.credentialsAndInvolvement || []) if (item.url) checkExternalUrl(item.url, `${item.title} link`);
 check(Array.isArray(projects) && projects.length > 0, 'projects must be a nonempty array');
 const projectIds = projects.map((project) => project.id);
+check(projects.some(project => project.id === site.flagshipProjectId && project.image), 'site.flagshipProjectId must select a project with an image');
+check(projectPages.length === new Set(projectPages.map(page => page.slug)).size, 'project page slugs must be unique');
+check(projectIds.every(id => projectPages.some(page => page.projectId === id)), 'Every listed project needs a dedicated page');
+check(projectPages.slice(0, 6).every(page => caseStudies[page.slug]), 'The six primary projects need structured case studies');
+check(projectPages.slice(0, 6).every(page => engineering[page.slug]), 'The six primary projects need engineering records');
+for (const [slug, details] of Object.entries(engineering)) {
+  check(Boolean(caseStudies[slug]), `${slug} engineering record needs a case study`);
+  for (const key of ['problem', 'investigation', 'alternatives', 'implementation', 'verification', 'lesson']) check(typeof details.decision?.[key] === 'string' && details.decision[key].trim(), `${slug} needs decision.${key}`);
+  for (const key of ['delegated', 'failure', 'correction', 'validation']) check(typeof details.ai?.[key] === 'string' && details.ai[key].trim(), `${slug} needs ai.${key}`);
+  check(typeof details.evidenceNote === 'string' && details.evidenceNote.trim(), `${slug} needs an evidence note`);
+}
+for (const [slug, study] of Object.entries(caseStudies)) {
+  check(projectPages.some(page => page.slug === slug), `${slug} needs a project page`);
+  for (const field of ['capability', 'overview', 'problem', 'solution', 'development', 'results', 'measurement']) check(typeof study[field] === 'string' && study[field].trim(), `${slug} needs ${field}`);
+  check(Array.isArray(study.architecture) && study.architecture.length > 0, `${slug} needs architecture steps`);
+  for (const field of ['diego', 'teammates', 'ai', 'thirdParty']) check(typeof study.attribution?.[field] === 'string' && study.attribution[field].trim(), `${slug} needs attribution.${field}`);
+  check(Array.isArray(study.media) && study.media.length > 0, `${slug} needs media or a placeholder`);
+  for (const group of study.media || []) check(!group.projectId || projectIds.includes(group.projectId), `${slug} media references an unknown project`);
+}
+for (const page of projectPages) {
+  check(/^[a-z0-9-]+$/.test(page.slug), `Invalid project page slug: ${page.slug}`);
+  check(!page.projectId || projectIds.includes(page.projectId), `${page.slug} references an unknown project`);
+  check(lstatSync(resolve('work', page.slug, 'index.html')).isFile(), `${page.slug} needs a static HTML entry`);
+}
 check(Array.isArray(site.projectOrder) && site.projectOrder.length === projectIds.length && new Set(site.projectOrder).size === projectIds.length && projectIds.every((id) => site.projectOrder.includes(id)), 'site.projectOrder must list every project exactly once');
 check(Number.isInteger(site.featuredProjectCount) && site.featuredProjectCount > 0 && site.featuredProjectCount <= projectIds.length, 'site.featuredProjectCount must select a populated prefix of projectOrder');
 check(site.projectOrder.slice(0, site.featuredProjectCount).every(id => projects.find(project => project.id === id)?.image), 'Featured projects require an image');

@@ -1,5 +1,8 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+
+const projectPages = JSON.parse(readFileSync(new URL('./src/content/project-pages.json', import.meta.url), 'utf8'));
 
 const productionPolicy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
 
@@ -58,7 +61,10 @@ export default defineConfig({
   preview: { host: '127.0.0.1' },
   build: {
     rolldownOptions: {
-      input: Object.fromEntries(['', 'work', 'case-studies', 'background', 'experience', 'contact', 'layout-options'].map(page => [page || 'home', resolve(import.meta.dirname, page, 'index.html')])),
+      input: {
+        ...Object.fromEntries(['', 'work', 'case-studies', 'background', 'experience', 'contact', 'layout-options'].map(page => [page || 'home', resolve(import.meta.dirname, page, 'index.html')])),
+        ...Object.fromEntries(projectPages.map(page => [`project-${page.slug}`, resolve(import.meta.dirname, 'work', page.slug, 'index.html')])),
+      },
     },
   },
 });

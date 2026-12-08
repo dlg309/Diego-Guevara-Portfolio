@@ -1,8 +1,14 @@
 {
   "name": "Diego Guevara",
-  "eyebrow": "Business + information systems · NJIT",
-  "headline": "Business thinking.",
-  "intro": "I study business and information systems at NJIT and build software for useful work.",
+  "eyebrow": "NJIT · BUSINESS & INFORMATION SYSTEMS",
+  "headline": "Building technology that solves real problems.",
+  "intro": "I'm a Business & Information Systems student at NJIT focused on software engineering, business process automation, and applied AI. I build practical technology solutions that connect organizational needs with reliable systems and measurable results.",
+  "capabilities": [
+    { "title": "Business Understanding", "description": "Identify operational problems." },
+    { "title": "Software Engineering", "description": "Develop reliable solutions." },
+    { "title": "Applied AI", "description": "Research, implement and validate." },
+    { "title": "Measurable Impact", "description": "Demonstrate meaningful results." }
+  ],
   "availability": "Exploring internships in business and technology.",
   "about": "I study Business and Information Systems at NJIT and work in University Advancement. Handling donor records and department workflows showed me how much a useful tool depends on understanding the people and process behind the data.",
   "aboutDetail": "That is why I build as well as analyze. ZipHeatMap grew out of a need to see donor locations clearly for presentations; my other work connects record checks, reporting, and software to everyday operations. I like asking what a team needs, making a first version, and checking whether it actually helps.",
@@ -169,9 +175,8 @@
     "personal-portfolio",
     "rps"
   ],
-  "headlineEmphasis": "Practical software.",
-  "professionalFocus": "I’m exploring forward-deployed AI, UI/UX, and technical product roles.",
   "featuredProjectCount": 3,
+  "flagshipProjectId": "echo-mountain-v3",
   "hobbies": [
     "Soccer",
     "Snowboarding",

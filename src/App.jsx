@@ -7,6 +7,8 @@ import site from './content/site.json';
 import projects from './content/projects.json';
 import { setupScrollReveals } from './scrollReveals';
 import SectionHeader from './SectionHeader';
+import ProjectPage from './ProjectPage';
+import projectPages from './content/project-pages.json';
 
 let loadedCaseDetails;
 let caseDetailsRequest;
@@ -68,12 +70,14 @@ function MobileNavigation({ currentPage }) {
 
 function ProjectCard({ project, eager = false, hidden = false }) {
   const panel = useRef(null);
+  const detailPage = projectPages.find(item => item.projectId === project.id);
   return (
     <Accordion.Item asChild value={project.id}>
     <article id={project.id} className="project-card case-study" aria-labelledby={`card-${project.id}`} hidden={hidden}>
       <div className="project-card__intro">
         <div className="project-meta"><span>{project.number} / {project.kind}</span><span className="status">{project.status}</span></div>
         <h2 id={`card-${project.id}`}>{project.title}</h2>
+        {detailPage && <a className="text-link" href={siteHref(`work/${detailPage.slug}/`)}>Read project details<Arrow /></a>}
         <p>{project.summary}</p>
         <p className="contribution"><strong>My contribution</strong>{project.cardContribution}</p>
         <div className="project-card__facts"><h3>At a glance</h3><ul>{project.cardFacts.map(fact => <li key={fact}>{fact}</li>)}</ul></div>
@@ -93,9 +97,11 @@ function ProjectCard({ project, eager = false, hidden = false }) {
 }
 
 function FeaturedCard({ project }) {
+  const detailPage = projectPages.find(item => item.projectId === project.id);
+  const destination = detailPage ? `work/${detailPage.slug}/` : `work/#${project.id}`;
   return (
     <article className="featured-card">
-      <a className="featured-card__image" href={siteHref(`work/#${project.id}`)} aria-label={`Read ${project.title} case study`}>
+      <a className="featured-card__image" href={siteHref(destination)} aria-label={`Read ${project.title} case study`}>
         <img src={assetHref(project.image.src)} alt={project.image.alt} loading="lazy" width={project.image.width} height={project.image.height} />
       </a>
       <div className="featured-card__body">
@@ -103,7 +109,7 @@ function FeaturedCard({ project }) {
         <h3>{project.title}</h3>
         <p>{project.summary}</p>
         <ul className="tags" aria-label={`Technologies and topics for ${project.title}`}>{project.tags.slice(0, 3).map(tag => <li key={tag}>{tag}</li>)}</ul>
-        <a className="featured-card__link" href={siteHref(`work/#${project.id}`)}>Explore project<span className="sr-only">: {project.title}</span></a>
+        <a className="featured-card__link" href={siteHref(destination)}>Explore project<span className="sr-only">: {project.title}</span></a>
       </div>
     </article>
   );
@@ -232,14 +238,15 @@ function useCaseStudyAnchors(currentPage) {
 const orderedProjects = site.projectOrder.map(id => projects.find(project => project.id === id))
     .filter(Boolean)
     .map((project, index) => ({ ...project, number: String(index + 1).padStart(2, '0') }));
+const flagshipProject = orderedProjects.find(project => project.id === site.flagshipProjectId);
 
 const focusOptions = [
   { value: 'about-story', label: 'Business Context', meta: 'The why', controls: 'about-story', description: 'How operations work informs the tools I build.' },
-  { value: 'approach', label: 'Hands-On Building', meta: 'The process', controls: 'approach', description: 'Understand the need, build something tangible, and check the work.' },
+  { value: 'approach', label: 'Engineering Approach', meta: 'The process', controls: 'approach', description: 'Discover, research, specify, implement, verify, and deliver.' },
   { value: 'hobbies', label: 'Curious Interests', meta: 'Outside work', controls: 'hobbies', description: 'The interests and hobbies that keep me curious.' },
 ];
 
-export default function App({ page = 'home' }) {
+export default function App({ page = 'home', projectSlug }) {
   const [selectedRoleIndex, setSelectedRoleIndex] = useState(0);
   const [backgroundFocus, setBackgroundFocus] = useState('about-story');
   useCaseStudyAnchors(page);
@@ -291,16 +298,17 @@ export default function App({ page = 'home' }) {
       <a className="skip" href="#main">Skip to content</a>
       <header className={`site-header${isScrolled ? ' site-header--scrolled' : ''}`}><div className="wrap header-inner">
         <a className="brand" href={siteHref()}><span className="brand-mark" aria-hidden="true">DG.</span><span>{site.name}<small>BUSINESS + TECHNOLOGY</small></span></a>
-        <SiteNavigation currentPage={page} />
+        <SiteNavigation currentPage={page === 'project' ? 'work' : page} />
         <a className="header-resume" href={assetHref(site.resume)}>Résumé <Arrow /></a>
-        <MobileNavigation currentPage={page} />
+        <MobileNavigation currentPage={page === 'project' ? 'work' : page} />
       </div></header>
       <main id="main" tabIndex={-1}>
+        {page === 'project' && <ProjectPage slug={projectSlug} />}
         {page === 'home' && <section className="hero wrap" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow">NJIT BUSINESS & INFORMATION SYSTEMS · OPEN TO INTERNSHIPS</p>
-            <h1 id="hero-title"><span className="hero-tagline">{site.headline} {site.headlineEmphasis}</span><span className="hero-name">{site.name}</span></h1>
-            <p className="hero-intro">{site.intro} {site.professionalFocus}</p>
+            <p className="eyebrow hero-eyebrow">{site.eyebrow}</p>
+            <h1 id="hero-title"><span className="hero-name">{site.name}</span><span className="hero-tagline">{site.headline}</span></h1>
+            <p className="hero-intro">{site.intro}</p>
             <div className="hero-actions">
               <a className="button button--primary" href={siteHref('work/')}>Explore my work<Arrow /></a>
               <a className="button button--secondary" href={assetHref(site.resume)} download>Download résumé<Arrow /></a>
@@ -309,6 +317,24 @@ export default function App({ page = 'home' }) {
             <div className="hero-links"><a className="button button--secondary" href={siteHref("contact/")}>Contact me</a><a className="button button--secondary" href={site.linkedin}>LinkedIn</a><a className="button button--secondary" href={site.github}>GitHub</a></div>
           </div>
           {showLandscape && <Suspense fallback={null}><ProjectLandscape projects={orderedProjects} /></Suspense>}
+        </section>}
+        {page === 'home' && <section className="capabilities wrap" aria-label="Professional capabilities">
+          {site.capabilities.map(capability => <div className="capability" key={capability.title}>
+            <h2>{capability.title}</h2><p>{capability.description}</p>
+          </div>)}
+        </section>}
+        {page === 'home' && flagshipProject && <section className="flagship wrap" aria-labelledby="flagship-title">
+          <div className="flagship__copy">
+            <p className="eyebrow">Featured project</p>
+            <h2 id="flagship-title">{flagshipProject.title}</h2>
+            <p>{flagshipProject.summary}</p>
+            <p className="flagship__role">{flagshipProject.cardContribution}</p>
+            <a className="button button--secondary" href={siteHref(`work/${projectPages.find(item => item.projectId === flagshipProject.id)?.slug}/`)}>Explore the project<Arrow /></a>
+          </div>
+          <div className="flagship__media">
+            <img src={assetHref(flagshipProject.image.src)} alt={flagshipProject.image.alt} width={flagshipProject.image.width} height={flagshipProject.image.height} loading="lazy" />
+            <div className="flagship__gallery">{(flagshipProject.gallery || []).slice(0, 3).map(image => <a key={image.src} href={assetHref(image.src)} aria-label={`Open ${image.alt}`}><img src={assetHref(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" /></a>)}</div>
+          </div>
         </section>}
         {page === 'home' && <section className="home-featured wrap" aria-labelledby="featured-title">
           <div className="home-featured__heading">
@@ -327,12 +353,13 @@ export default function App({ page = 'home' }) {
           <Accordion.Root className="project-grid" id="project-grid" type="multiple">
             {orderedProjects.map((project, index) => <ProjectCard key={project.id} project={project} eager={index === 0} />)}
           </Accordion.Root>
+          <div className="operations-links"><h2>More operations work</h2><a href={siteHref('work/pledge-reminders/')}>Pledge Reminder Automation<Arrow /></a><a href={siteHref('work/registration-reconciliation/')}>Registration Reconciliation<Arrow /></a></div>
         </section>}
         {page === 'background' && <section className="section wrap" id="about" aria-labelledby="about-title">
           <SectionHeader label="BACKGROUND & APPROACH" visual="background" title="The person behind the projects." id="about-title" description="Business context, hands-on building, and the interests that keep me curious." widgetLabel="Approach focus" options={focusOptions} selected={backgroundFocus} onSelect={selectFocus} />
           <div className="background-grid">
             <article id="about-story" className={`about-copy${backgroundFocus === 'about-story' ? ' background-card--selected' : ''}`}><p className="eyebrow">My story</p><h2>From the workflow to the build.</h2><p className="lead">{site.about}</p><p>{site.aboutDetail}</p><h3 className="small-heading">What I’m exploring</h3><ul className="interest-list">{site.interests.map(interest => <li key={interest}>{interest}</li>)}</ul></article>
-            <div className={`approach-content${backgroundFocus === 'approach' ? ' background-card--selected' : ''}`} id="approach"><p className="eyebrow">My approach</p><h2>How I work</h2><div className="principles"><div><span aria-hidden="true">01</span><h3>Understand the need</h3><p>Ask how the work gets done and where people encounter friction.</p></div><div><span aria-hidden="true">02</span><h3>Make it tangible</h3><p>Build something specific enough to try, discuss, and improve.</p></div><div><span aria-hidden="true">03</span><h3>Check the work</h3><p>Use tests, evidence, and honest limitations to guide the next step.</p></div></div></div>
+            <div className={`approach-content${backgroundFocus === 'approach' ? ' background-card--selected' : ''}`} id="approach"><p className="eyebrow">My approach</p><h2>Engineering Approach</h2><div className="principles">{[['Business discovery', 'Understand the problem and its organizational impact.'], ['Research', 'Investigate reliable technical approaches.'], ['Specification', 'Define requirements and acceptance criteria.'], ['Implementation', 'Develop solutions using appropriate tools and AI agents.'], ['Verification', 'Review, test, and validate system behavior.'], ['Delivery', 'Document outcomes and preserve knowledge.']].map(([title, description], index) => <div key={title}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{description}</p></div>)}</div><p className="approach-summary">Across projects, I compare trade-offs against the workflow, then check results with available tests and evidence before describing their impact.</p></div>
           </div>
           <section className={`hobbies-block${backgroundFocus === 'hobbies' ? ' background-card--selected' : ''}`} id="hobbies" aria-labelledby="hobbies-title"><p className="eyebrow">Outside work</p><h2 id="hobbies-title">What keeps me curious</h2><ul className="hobby-list">{site.hobbies.map(hobby => <li key={hobby}>{hobby}</li>)}</ul></section>
         </section>}

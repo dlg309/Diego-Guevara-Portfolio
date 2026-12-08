@@ -1,4 +1,4 @@
 [
-  { "name": "All JavaScript chunks", "path": "dist/assets/*.js", "limit": "107 kB", "gzip": true, "brotli": false },
-  { "name": "Styles", "path": "dist/assets/*.css", "limit": "10.5 kB", "gzip": true, "brotli": false }
+  { "name": "All JavaScript chunks", "path": "dist/assets/*.js", "limit": "120 kB", "gzip": true, "brotli": false },
+  { "name": "Styles", "path": "dist/assets/*.css", "limit": "12 kB", "gzip": true, "brotli": false }
 ]

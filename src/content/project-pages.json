@@ -1,0 +1,35 @@
+[
+  { "slug": "echo-mountain", "projectId": "echo-mountain-v3", "label": "Echo Mountain V3" },
+  {
+    "slug": "pledge-reminders", "label": "Pledge Reminder Automation",
+    "summary": "Generate individual pledge reminders and a print-ready batch from donor CSV data.",
+    "role": "Application development and operations workflow", "scope": "NJIT University Advancement · Windows Python application",
+    "verifiedContribution": "Built a drag-and-drop workflow with signature-file checks, payment-history formatting, and unique output folders.",
+    "overview": "The application converts donor CSV input into personalized reminder PDFs and a merged print batch. TODO [VERIFY METRIC]: confirm the reported test-batch counts with source output.",
+    "sections": [
+      { "title": "Problem", "text": "Preparing reminders by hand takes time and creates opportunities for formatting and file mix-ups." },
+      { "title": "Solution", "text": "The Windows application validates inputs, formats payment histories, and writes each reminder to a unique output folder alongside the batch PDF." },
+      { "title": "Evidence and next step", "text": "TODO [VERIFY METRIC]: attach a redacted test output inventory. Wider staff acceptance and additional input cases remain to be reviewed." }
+    ],
+    "links": [{ "label": "View repository", "url": "https://github.com/dlg309/Generate-Pledge-Reminders" }]
+  },
+  {
+    "slug": "registration-reconciliation", "label": "Registration Reconciliation",
+    "summary": "Find event registrations missing from the donor system and prepare an exception report.",
+    "role": "Data matching and exception review", "scope": "NJIT University Advancement · internal event registrations",
+    "verifiedContribution": "Compared registration IDs, event names, and dates. TODO [VERIFY METRIC]: confirm reviewed, matched, and missing counts against a redacted report.",
+    "overview": "The reconciliation compared GiveCampus registrations with Raiser's Edge records and produced a missing-registration sheet and a highlighted review sheet.",
+    "sections": [
+      { "title": "Problem", "text": "Event records in two systems needed a reliable way to expose gaps without losing source details." },
+      { "title": "Method", "text": "Matched registration IDs against gift attributes, then cross-checked event names and registration and gift dates." },
+      { "title": "Result and limitation", "text": "TODO [VERIFY METRIC]: confirm the counts and completion-rate calculation. This was an internal operational analysis; donor-level data is not published." }
+    ]
+  },
+  { "slug": "tempo-ai", "projectId": "tempo", "label": "Tempo AI" },
+  { "slug": "customer-studio", "projectId": "harbor-helpers", "label": "Group Customer Studio" },
+  { "slug": "alpfa-points", "projectId": "alpfa", "label": "ALPFA Points System" },
+  { "slug": "zipheatmap", "projectId": "zipheatmap", "label": "ZipHeatMap" },
+  { "slug": "echo-mountain-v1", "projectId": "echo-mountain", "label": "Echo Mountain V1" },
+  { "slug": "personal-portfolio", "projectId": "personal-portfolio", "label": "Personal Portfolio" },
+  { "slug": "rps", "projectId": "rps", "label": "Rock, Paper, Scissors" }
+]
