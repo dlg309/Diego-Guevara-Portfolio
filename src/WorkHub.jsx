@@ -9,11 +9,11 @@ import { ProjectImage, siteHref } from './ProjectMedia';
 
 function initialProject() {
   const requested = new URLSearchParams(window.location.search).get('project');
-  return config.projects.some(item => item.slug === requested) ? requested : config.projects[0].slug;
+  return pages.some(item => item.slug === requested) ? requested : pages[0].slug;
 }
 
 function ProjectSwitcher({ selected, onSelect }) {
-  return <section className="workspace-switcher" aria-label="Explore projects"><p className="workspace-label">Explore Projects</p><div className="workspace-tabs">{config.projects.map((item, index) => <button key={item.slug} type="button" aria-pressed={selected === item.slug} onClick={() => onSelect(item.slug)}><span className="workspace-tab-icon" aria-hidden="true">{item.icon}</span><span><strong>{pages.find(page => page.slug === item.slug).label}</strong><small>{studies[item.slug].capability}</small></span>{selected === item.slug && <span className="workspace-active">{index === 0 ? 'ACTIVE • FEATURED' : 'ACTIVE'}</span>}</button>)}</div></section>;
+  return <section className="workspace-switcher" aria-label="Explore projects"><p className="workspace-label">Explore Projects</p><div className="workspace-tabs">{pages.map((entry, index) => <button key={entry.slug} type="button" aria-pressed={selected === entry.slug} onClick={() => onSelect(entry.slug)}><span className="workspace-tab-icon" aria-hidden="true">{config.projects.find(item => item.slug === entry.slug)?.icon || String(index + 1).padStart(2, '0')}</span><span><strong>{entry.label}</strong><small>{studies[entry.slug].capability}</small></span>{selected === entry.slug && <span className="workspace-active">{index === 0 ? 'ACTIVE • FEATURED' : 'ACTIVE'}</span>}</button>)}</div></section>;
 }
 
 function TableOfContentsSidebar({ active }) {
@@ -26,7 +26,7 @@ function ArchitectureDiagram({ steps }) {
 }
 
 function AtAGlanceHeader({ project, study }) {
-  return <section id="glance" className="workspace-glance"><div><h3>At a Glance Info</h3><dl>{[['Role',project.role],['Timeline',project.timeline || 'No separate timeline published'],['Scope',project.scope],['Tech Stack',(project.tags || []).join(' · ') || 'See documented approach below'],['Impact',study.results.split(/(?<=\.)\s/)[0]]].map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></div><ArchitectureDiagram key={project.id || project.label} steps={study.architecture} /></section>;
+  return <section id="glance" className="workspace-glance"><div><h3>At a Glance Info</h3><dl>{[['My role',project.role],['Timeline',project.timeline || 'No separate timeline published'],['Scope',project.scope],['Primary capability',study.capability],['Tech Stack',(project.tags || []).join(' · ') || 'See documented approach below'],['Impact',study.results]].map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></div><ArchitectureDiagram key={project.id || project.label} steps={study.architecture} /></section>;
 }
 
 function MetricCardRow({ slug }) {
@@ -85,7 +85,8 @@ export default function WorkHub() {
         const visible = config.sections.map(item => ({ ...item, top: document.getElementById(item.id)?.getBoundingClientRect().top })).filter(item => item.top <= threshold);
         const rowTop = Math.max(...visible.map(item => item.top));
         const row = visible.filter(item => Math.abs(item.top - rowTop) < 2);
-        const current = row.find(item => item.id === window.location.hash.slice(1)) || row[0];
+        const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+        const current = atBottom ? config.sections.at(-1) : (row.find(item => item.id === window.location.hash.slice(1)) || row[0]);
         setActive(current?.id || 'glance');
       });
     };
@@ -99,7 +100,7 @@ export default function WorkHub() {
     setSelected(slug); setActive('glance');
     const url = new URL(window.location.href); url.searchParams.set('project',slug); url.hash = '';
     window.history.pushState({},'',url);
-    requestAnimationFrame(() => content.current?.querySelector('h2')?.focus({preventScroll:true}));
+    requestAnimationFrame(() => { content.current?.scrollIntoView({block:'start'}); content.current?.querySelector('h2')?.focus({preventScroll:true}); });
   };
-  return <div className="work-reference"><header className="workspace-hero"><div className="workspace-width"><span className="workspace-wire" aria-hidden="true"><svg viewBox="0 0 64 64" width="58" height="58" fill="none" stroke="currentColor" strokeWidth="1"><path d="M32 5 55 18v28L32 59 9 46V18ZM9 18l23 14 23-14M32 32v27M32 5v15L20 27v14l12 7 12-7V27L32 20M20 27l12 7 12-7M32 34v14"/><circle cx="32" cy="5" r="3"/><circle cx="55" cy="18" r="3"/><circle cx="55" cy="46" r="3"/><circle cx="32" cy="59" r="3"/><circle cx="9" cy="46" r="3"/><circle cx="9" cy="18" r="3"/></svg></span><div><h1>Projects with Purpose</h1><p>Engineering practical solutions through research, implementation, and verified evidence.</p></div></div></header><div className="workspace-width"><ProjectSwitcher selected={selected} onSelect={select} /><div className="workspace-layout"><TableOfContentsSidebar active={active} /><article className="workspace-card" ref={content}><header className="workspace-project-heading"><p className="workspace-label">{study.capability}</p><h2 tabIndex={-1}>{entry.label}</h2><p>{project.summary}</p><a href={siteHref('work/' + selected + '/')}>Open dedicated case study ↗</a></header><AtAGlanceHeader project={project} study={study} /><CaseStudyBody slug={selected} project={project} study={study} /></article></div><nav className="workspace-more" aria-label="All case studies"><h2>More case studies</h2>{pages.filter(item => !config.projects.some(project => project.slug === item.slug)).map(item => <a key={item.slug} href={siteHref('work/' + item.slug + '/')}>{item.label} ↗</a>)}</nav></div></div>;
+  return <div className="work-reference"><header className="workspace-hero"><div className="workspace-width"><span className="workspace-wire" aria-hidden="true"><svg viewBox="0 0 64 64" width="58" height="58" fill="none" stroke="currentColor" strokeWidth="1"><path d="M32 5 55 18v28L32 59 9 46V18ZM9 18l23 14 23-14M32 32v27M32 5v15L20 27v14l12 7 12-7V27L32 20M20 27l12 7 12-7M32 34v14"/><circle cx="32" cy="5" r="3"/><circle cx="55" cy="18" r="3"/><circle cx="55" cy="46" r="3"/><circle cx="32" cy="59" r="3"/><circle cx="9" cy="46" r="3"/><circle cx="9" cy="18" r="3"/></svg></span><div><h1>Projects with Purpose</h1><p>Engineering practical solutions through research, implementation, and verified evidence.</p></div></div></header><div className="workspace-width"><ProjectSwitcher selected={selected} onSelect={select} /><div className="workspace-layout"><TableOfContentsSidebar active={active} /><article className="workspace-card" ref={content}><header className="workspace-project-heading"><p className="workspace-label">{study.capability}</p><h2 tabIndex={-1}>{entry.label}</h2><p>{project.summary}</p><a href={siteHref('work/' + selected + '/')}>Open dedicated case study ↗</a></header><AtAGlanceHeader project={project} study={study} /><CaseStudyBody slug={selected} project={project} study={study} /></article></div></div></div>;
 }

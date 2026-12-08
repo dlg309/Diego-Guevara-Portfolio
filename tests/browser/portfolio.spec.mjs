@@ -10,7 +10,10 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
 test('Work reference workspace switches project data and keeps direct routes', async ({ page }) => {
   await page.goto('./work/');
   await expect(page.getByRole('heading',{level:1})).toHaveText('Projects with Purpose');
-  await expect(page.locator('.workspace-tabs button')).toHaveCount(4);
+  await expect(page.locator('.workspace-tabs button')).toHaveCount(projectPages.length);
+  await expect(page.locator('.workspace-tabs button strong')).toHaveText(projectPages.map(item => item.label));
+  await expect(page.locator('.nav-link')).toHaveText(['Home','Work','Experience','Background','Contact']);
+  await expect(page.locator('.brand small')).toHaveText('BUSINESS + TECHNOLOGY');
   await expect(page.locator('.workspace-project-heading h2')).toHaveText('Echo Mountain V3');
   await page.locator('.workspace-tabs button').filter({hasText:'Tempo AI'}).click();
   await expect(page.locator('.workspace-project-heading h2')).toHaveText('Tempo AI');
@@ -274,7 +277,7 @@ test('header transition stays stable around the scroll threshold', async ({ page
   await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeVisible();
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
-  await page.getByRole('dialog').getByRole('link', { name: 'About' }).click();
+  await page.getByRole('dialog').getByRole('link', { name: 'Background' }).click();
   await expect(page).toHaveURL(/\/background\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('The person behind the projects.');
 });
@@ -375,6 +378,21 @@ test('Work jump links keep headings below the sticky index across breakpoints', 
       return heading.top - (innerWidth <= 1000 ? toc.bottom : header.bottom);
     });
     expect(clearance, 'heading clearance at ' + width).toBeGreaterThanOrEqual(0);
+    expect(await noOverflow(page)).toBe(true);
+  }
+});
+
+test('Work selector includes secondary projects and bottom scrollspy reaches final section', async ({page}) => {
+  await page.goto('./work/');
+  await page.locator('.workspace-tabs button').filter({hasText:'ZipHeatMap'}).click();
+  await expect(page.locator('.workspace-project-heading h2')).toHaveText('ZipHeatMap');
+  await expect(page).toHaveURL(/project=zipheatmap/);
+  await page.reload();
+  await expect(page.locator('.workspace-project-heading h2')).toHaveText('ZipHeatMap');
+  for (const width of [1440,768,390]) {
+    await page.setViewportSize({width,height:900});
+    await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight,behavior:'instant'}));
+    await expect(page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Status & Limitations'})).toHaveAttribute('aria-current','location');
     expect(await noOverflow(page)).toBe(true);
   }
 });
