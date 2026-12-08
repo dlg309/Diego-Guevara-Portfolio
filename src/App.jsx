@@ -12,6 +12,7 @@ import projectPages from './content/project-pages.json';
 
 const ProjectLandscape = lazy(() => import('./ProjectLandscape'));
 
+const workNavigationItems = [{label:'Work',path:'work/',page:'work'},{label:'About',path:'background/',page:'background'},{label:'Research',url:'https://dlg309.github.io/ai-game-dev-research/',page:'research'},{label:'Contact',path:'contact/',page:'contact'}];
 const navigationItems = [
   { label: 'Home', path: '', page: 'home' },
   { label: 'Work', path: 'work/', page: 'work' },
@@ -24,7 +25,7 @@ function SiteNavigation({ currentPage }) {
   return (
     <nav className="nav" aria-label="Main navigation">
       <ul className="nav-list">
-        {navigationItems.map(item => <li key={item.page}><a className="nav-link" href={siteHref(item.path)} aria-current={currentPage === item.page ? 'page' : undefined}>{item.label}</a></li>)}
+        {(currentPage === 'work' ? workNavigationItems : navigationItems).map(item => <li key={item.page}><a className="nav-link" href={item.url || siteHref(item.path)} aria-current={currentPage === item.page ? 'page' : undefined}>{item.label}</a></li>)}
       </ul>
     </nav>
   );
@@ -52,7 +53,7 @@ function MobileNavigation({ currentPage }) {
           </div>
           <Dialog.Description className="sr-only">Choose a page of the portfolio.</Dialog.Description>
           <nav className="mobile-nav" aria-label="Mobile navigation">
-            {navigationItems.map(item => <a className="mobile-nav-link" key={item.page} href={siteHref(item.path)} aria-current={currentPage === item.page ? 'page' : undefined}>{item.label}<span aria-hidden="true">↗</span></a>)}
+            {(currentPage === 'work' ? workNavigationItems : navigationItems).map(item => <a className="mobile-nav-link" key={item.page} href={item.url || siteHref(item.path)} aria-current={currentPage === item.page ? 'page' : undefined}>{item.label}<span aria-hidden="true">↗</span></a>)}
             <a className="mobile-nav-link" href={assetHref(site.resume)}>View résumé<span aria-hidden="true">↗</span></a>
           </nav>
         </Dialog.Content>

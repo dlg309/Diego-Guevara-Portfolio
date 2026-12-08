@@ -7,21 +7,23 @@ const projectPages = JSON.parse(readFileSync('src/content/project-pages.json', '
 const headings = ['Overview', 'Problem', 'Solution', 'Architecture', 'Development', 'Results', 'Evidence'];
 const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
-test('Work is a focused case study hub and legacy links open dedicated pages', async ({ page }) => {
+test('Work reference workspace switches project data and keeps direct routes', async ({ page }) => {
   await page.goto('./work/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects with a purpose.');
-  await expect(page.locator('.case-trigger, .case-panel, .project-card')).toHaveCount(0);
-  await expect(page.locator('.work-hub__featured h2')).toHaveText('Echo Mountain V3');
-  await expect(page.locator('.work-hub__card')).toHaveCount(5);
-  await expect(page.locator('.work-hub__earlier a')).toHaveCount(4);
-  await page.locator('.work-hub__featured').getByRole('link', { name: 'Read the case study' }).click();
-  await expect(page).toHaveURL(/\/work\/echo-mountain\/$/);
-  for (const [legacy, slug] of [['case-studies/#alpfa', 'alpfa-points'], ['work/#tempo', 'tempo-ai'], ['#echo-mountain', 'echo-mountain-v1'], ['work/#echo-mountain-v3', 'echo-mountain']]) {
-    await page.goto('./' + legacy);
-    await expect(page).toHaveURL(new RegExp('/work/' + slug + '/$'));
-  }
-  await page.goto('./#work');
-  await expect(page).toHaveURL(/\/work\/$/);
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Projects with Purpose');
+  await expect(page.locator('.workspace-tabs button')).toHaveCount(4);
+  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Echo Mountain V3');
+  await page.locator('.workspace-tabs button').filter({hasText:'Tempo AI'}).click();
+  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Tempo AI');
+  await expect(page).toHaveURL(/project=tempo-ai/);
+  await page.reload();
+  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Tempo AI');
+  await page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Results',exact:true}).click();
+  await expect(page).toHaveURL(/#results$/);
+  await expect.poll(() => page.getByRole('navigation',{name:'On this page'}).locator('a[aria-current="location"]').textContent()).toContain('Results');
+  await page.locator('.workspace-project-heading').getByRole('link').click();
+  await expect(page).toHaveURL(/\/work\/tempo-ai\/$/);
+  await page.goto('./work/#alpfa');
+  await expect(page).toHaveURL(/\/work\/alpfa-points\/$/);
 });
 
 test('all project routes refresh into the same seven-part case study structure', async ({ page, request }) => {
