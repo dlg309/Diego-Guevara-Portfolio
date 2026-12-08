@@ -15,3 +15,5 @@ This is the release checklist. Automated coverage lives in `tests/browser/portfo
 | Recruiter review | In 60–90 seconds, a reviewer finds the professional direction, one case's problem/contribution/outcome/evidence, résumé, and contact without hints. | Observe and record path, hesitation, completion and retest in `docs/USER_RESEARCH.md`; `TODO [VERIFY]`: no completed peer session is documented. |
 
 Do not label a checklist as passed without the matching run or observation. For claim-specific release gates, use [the evidence register](EVIDENCE_REGISTER.md).
+
+Release follow-up: `TODO [VERIFY RELEASE]` for the timed recruiter session, manual screen-reader and zoom review, upstream external-link destinations not independently opened, and a final live route/media check after the release push. See the short script in [the research plan](USER_RESEARCH.md).

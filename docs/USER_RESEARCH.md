@@ -2,6 +2,18 @@
 
 **Status: pending.** No participant sessions, findings, preference claims, or retests have been recorded. Browser and accessibility checks do not replace observing people use the site.
 
+## 60–90 second recruiter walkthrough
+
+`TODO [VERIFY RELEASE]`: run this with a real reviewer and record the outcome; the script alone is not a completed session.
+
+1. Start a 60–90 second timer on the published Home page. After ten seconds, ask: "What kind of work does Diego do, and what problem could he help solve?"
+2. Ask the reviewer to identify the featured project and open its case study without hints.
+3. Ask them to find the problem, Diego's contribution, result and limitation, then follow one code/spec/test or demo link. Record whether an unverified TODO was understood as pending evidence.
+4. Ask them to find the résumé and a way to contact Diego. Stop the timer and note the path, hesitation, elapsed time, and any help.
+5. Record the reviewer/device/date and one change to make. Have the reviewer repeat the confusing task after the change; leave the retest blank until it happens.
+
+For release, separately open the live homepage, `/work/echo-mountain/`, another primary project, and `/background/` directly, refresh a project URL with a section hash, and check a mobile width and a tablet width. `TODO [VERIFY RELEASE]`: repeat these checks after the Phase 5 deployment, including a manual screen-reader/zoom pass and external destination spot-check. Automated CI does not establish human usability.
+
 ## Purpose and setup
 
 Learn whether an internship reviewer can quickly understand Diego’s interests, identify his contribution, inspect evidence, and find a way to contact him. A second perspective is a potential collaborator looking for a practical explanation of a project. These are hypotheses to test, not conclusions.
