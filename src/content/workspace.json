@@ -43,6 +43,10 @@
       ]
     },
     {
+      "slug": "registration-reconciliation",
+      "icon": "⇄"
+    },
+    {
       "slug": "tempo-ai",
       "icon": "≋",
       "metrics": [
@@ -83,6 +87,26 @@
           "See limitations before interpreting results"
         ]
       ]
+    },
+    {
+      "slug": "alpfa-points",
+      "icon": "☆"
+    },
+    {
+      "slug": "zipheatmap",
+      "icon": "◎"
+    },
+    {
+      "slug": "echo-mountain-v1",
+      "icon": "◇"
+    },
+    {
+      "slug": "personal-portfolio",
+      "icon": "❖"
+    },
+    {
+      "slug": "rps",
+      "icon": "✂︎"
     }
   ],
   "sections": [
