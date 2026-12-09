@@ -12,6 +12,7 @@ test('Work reference workspace switches project data and keeps direct routes', a
   await expect(page.getByRole('heading',{level:1})).toHaveText('Projects with Purpose');
   await expect(page.locator('.workspace-tabs button')).toHaveCount(projectPages.length);
   await expect(page.locator('.workspace-tabs button strong')).toHaveText(projectPages.map(item => item.label));
+  await expect(page.locator('.workspace-tab-icon')).toHaveText(['◇', '⌘', '⇄', '≋', '▦', '☆', '◎', '◇', '❖', '✂︎']);
   await expect(page.locator('.nav-link')).toHaveText(['Home','Work','Experience','Background','Contact']);
   await expect(page.locator('.brand small')).toHaveText('BUSINESS + TECHNOLOGY');
   await expect(page.locator('.workspace-project-heading h2')).toHaveText('Echo Mountain V3');
