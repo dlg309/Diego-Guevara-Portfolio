@@ -109,7 +109,7 @@ test('case deep links, V1/V3 distinctions and missing-media notes stay honest', 
   await expect(page.locator('#results')).toContainText('TODO [VERIFY METRIC]');
   await page.goto('./work/zipheatmap/');
   await expect(page.locator('.case-media-grid img')).toHaveCount(8);
-  await expect(page.locator('#results')).toContainText('no measured time-savings');
+  await expect(page.locator('#results')).toContainText('no measured time savings');
 });
 
 test('home, hub and case studies retain links, assets, headings and accessibility', async ({ page, request }, testInfo) => {
