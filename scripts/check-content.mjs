@@ -71,6 +71,13 @@ for (const [slug, study] of Object.entries(caseStudies)) {
   check(projectPages.some(page => page.slug === slug), `${slug} needs a project page`);
   for (const field of ['capability', 'overview', 'problem', 'solution', 'development', 'results', 'measurement']) check(typeof study[field] === 'string' && study[field].trim(), `${slug} needs ${field}`);
   check(Array.isArray(study.architecture) && study.architecture.length > 0, `${slug} needs architecture steps`);
+  for (const field of ['did', 'result']) check(typeof study.quick?.[field] === 'string' && study.quick[field].trim(), `${slug} needs a concise quick.${field}`);
+  check(Array.isArray(study.quick?.proof) && study.quick.proof.length <= 2, `${slug} needs at most two quick proof links`);
+  for (const link of study.quick?.proof || []) {
+    check(typeof link.label === 'string' && link.label.trim(), `${slug} quick proof needs a label`);
+    if (link.url !== '#evidence') checkExternalUrl(link.url, `${slug} quick proof`);
+  }
+  if (!study.quick?.proof?.length) check(typeof study.quick?.proofNote === 'string' && study.quick.proofNote.trim(), `${slug} needs an honest proof note`);
   for (const field of ['diego', 'teammates', 'ai', 'thirdParty']) check(typeof study.attribution?.[field] === 'string' && study.attribution[field].trim(), `${slug} needs attribution.${field}`);
   check(Array.isArray(study.media) && study.media.length > 0, `${slug} needs media or a placeholder`);
   for (const [section, indices] of Object.entries(study.sourceSections || {})) {

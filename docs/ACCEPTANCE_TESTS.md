@@ -17,3 +17,11 @@ This is the release checklist. Automated coverage lives in `tests/browser/portfo
 Do not label a checklist as passed without the matching run or observation. For claim-specific release gates, use [the evidence register](EVIDENCE_REGISTER.md).
 
 Release follow-up: `TODO [VERIFY RELEASE]` for the timed recruiter session, manual screen-reader and zoom review, upstream external-link destinations not independently opened, and a final live route/media check after the release push. See the short script in [the research plan](USER_RESEARCH.md).
+
+## Proof-first content pass
+
+- Every dedicated project route opens directly and shows I did / Result / Proof before Overview, with honest evidence limits and no new unsupported metric.
+- Work project selection preserves the query value on refresh/back and presents the concise preview plus a direct case link; keyboard focus remains visible.
+- Home links directly to Pledge Reminder Automation and Registration Reconciliation while Echo Mountain V3 remains featured.
+- Background's dated QA example links to its pinned source and does not assign the fixture correction to a named agent.
+- The ALPFA route and canonical URL stay stable while the visible label and metadata read ALPFA NJIT App.

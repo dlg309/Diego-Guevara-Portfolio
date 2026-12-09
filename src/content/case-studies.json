@@ -1,5 +1,6 @@
 {
   "echo-mountain": {
+    "quick": {"did":"Set riding and feedback goals, then reviewed AI-assisted Unity iterations and the Windows interface.","result":"December 5, 2026 QA reports 124/124 PlayMode checks and a Windows build; physical riding feel remains open.","proof":[{"label":"Read the dated V3 QA record","url":"https://github.com/dlg309/EchoMountainGame/blob/35534c7b2eb139bf445cd687baa27ed8ad554651/docs/QA.md"}]},
     "capability": "Software engineering and iterative development",
     "overview": "Echo Mountain explores what makes a snowboard run worth repeating and how to build and verify the mechanics behind it. The documented V3 direction is Sunset Basin Free Roam: High Traverse, West Ridge, and Switchyard connect within one mountain, with jumps, rail/box riding, trick feedback, and customization. The research frames riding feel, readable landings, and repeatable practice as goals to test.",
     "problem": "A snowboard sandbox needs responsive movement, readable takeoffs and landings, and useful feedback that helps a player try another line. The research asks how to make that practice loop repeatable and how to verify the mechanics without treating a passing fixture as proof of good riding feel.",
@@ -55,6 +56,7 @@
     }
   },
   "pledge-reminders": {
+    "quick": {"did":"Developed the donor CSV to individual reminder and merged PDF workflow.","result":"The application prepares files for staff review; the reported 30-record batch still needs a redacted output record.","proof":[{"label":"View application source","url":"https://github.com/dlg309/Generate-Pledge-Reminders"}]},
     "capability": "Business process automation",
     "overview": "A Windows Python tool that prepares personalized donor pledge reminders from CSV input for staff review and printing.",
     "problem": "Preparing separate letters and a print batch by hand creates repetitive formatting and file-handling work.",
@@ -81,6 +83,7 @@
     ]
   },
   "registration-reconciliation": {
+    "quick": {"did":"Matched registration IDs, then checked event names and dates and prepared exception sheets.","result":"An internal review identified records for follow-up; published counts await a redacted source report.","proof":[],"proofNote":"No approved public report is available; donor-level records remain private."},
     "capability": "Data analysis and integrity",
     "overview": "An internal cross-system review of event registrations to identify missing entries and prepare staff exception sheets.",
     "problem": "GiveCampus and Raiser's Edge records need consistent IDs, event names, and dates for accurate follow-up.",
@@ -107,6 +110,7 @@
     ]
   },
   "tempo-ai": {
+    "quick": {"did":"Set up database connectivity, checked API operations, and reviewed an AI-assisted planner rebuild.","result":"A November 12, 2026 branch record reports mocked planning checks; live integrations remain unverified.","proof":[{"label":"Read the dated rebuild checks","url":"https://github.com/dlg309/Tempo-AI-Assistant/blob/44377e92b0eeefce607d8ce2a76adc93b22e7dde/docs/PROGRESS.md"}]},
     "capability": "Applied AI and full-stack development",
     "overview": "A task and calendar planning assistant from a collaborative hackathon, with a separate rebuild that keeps the user in control of proposed changes.",
     "problem": "Tasks, commitments, and deadlines are difficult to reconcile into a usable plan without obscuring what the system will change.",
@@ -145,6 +149,7 @@
     }
   },
   "customer-studio": {
+    "quick": {"did":"Worked on coordinator decisions, capacity rules, and transaction/history integration with AI assistance.","result":"A fictional-data browser walkthrough is live; the Flask/SQLite app and its dated checks are separate.","proof":[{"label":"Try the browser simulation","url":"https://dlg309.github.io/Group-Customer-Studio/"},{"label":"View the team source","url":"https://github.com/dlg309/Group-Customer-Studio"}]},
     "capability": "Customer-driven engineering",
     "overview": "Harbor Helpers is a fictional volunteer shift workflow with request receipts, coordinator decisions, and capacity rules.",
     "problem": "Pending requests must not consume places, and two decisions must not overbook the last place or leave inconsistent history.",
@@ -183,6 +188,7 @@
     }
   },
   "alpfa-points": {
+    "quick": {"did":"Updated E-Board content, headshots, loading-screen layout, and dependencies in a partner-owned app.","result":"App screens and commits show partial implementation; points tracking and production QA remain unverified.","proof":[{"label":"See my E-Board change","url":"https://github.com/AnabhayanA/alpfa-njit-app/commit/768aa0d"}]},
     "capability": "Information systems and collaboration",
     "overview": "A chapter app with member and event information. The proposed points-system scope needs separate evidence from the current app screenshots and commits.",
     "problem": "Chapter members need accessible event and E-Board information; points tracking requirements and production behavior are not established by the current portfolio record.",
@@ -222,6 +228,7 @@
     }
   },
   "zipheatmap": {
+    "quick": {"did":"Built MATLAB ZIP-code validation, filtering, and heat-map export for department presentations.","result":"Sample/public-data screenshots show the workflow; there is no measured time-savings claim.","proof":[{"label":"View sample app screenshots","url":"#evidence"}]},
     "capability": "Data validation and geographic analysis",
     "overview": "I developed ZipHeatMap for my University Advancement operations work. It turns donor ZIP-code data into geographic heat maps so staff can see where most donors are concentrated. The maps made the geographic pattern easier to see and present to department leadership.",
     "problem": "The department needed a clear geographic view of donor concentration by ZIP code that could be used to communicate the distribution at a high level.",
@@ -232,7 +239,7 @@
       "Filtered view → exported map image or plotted data"
     ],
     "development": "I developed a MATLAB application that checks ZIP-code data, matches it to reference coordinates, summarizes and filters the results, and generates heat maps.",
-    "results": "The maps made the geographic pattern easier to see and present to department leadership. The screenshots below show the MATLAB app using sample or public data, as confirmed by Diego; they do not verify the packaged Windows app, which was unavailable to rerun during this review. The app was packaged for Windows, but it was not available to rerun during this review. I have no measured time-savings figure or documented leadership decision to report. The published screenshots use sample or public data; real donor records, input spreadsheets, and maps based on private donor data remain unpublished.",
+    "results": "The maps made donor geography easier to see and present to department leadership. Published screenshots show the MATLAB app using sample or public data; private donor records and maps remain unpublished. The packaged Windows app was unavailable for a fresh run, and no measured time savings or specific leadership decision is claimed.",
     "measurement": "Diego-confirmed qualitative use in department presentations; the app was unavailable for rerun. No measured time savings or leadership decision is claimed.",
     "attribution": {
       "diego": "MATLAB validation, filtering, mapping, and export workflow for department presentations, as described by Diego.",
@@ -248,6 +255,7 @@
     ]
   },
   "echo-mountain-v1": {
+    "quick": {"did":"Added the browser prototype and iterated on modes, controls, and tests.","result":"The playable prototype is public; 57 Node checks were recorded locally on November 12, 2026.","proof":[{"label":"Play the browser prototype","url":"https://dlg309.github.io/Echo-Mountain/"}]},
     "capability": "Software prototyping and gameplay iteration",
     "overview": "Echo Mountain V1 is the browser snowboarding prototype, with multiple riding modes, aerial tricks, and local records. Its browser screenshots and historical checks are separate from the Unity V3 project.",
     "problem": "Explore the feel of a snowboard run through movement, jumps, and tricks in a browser, using a keyboard or touch controls.",
@@ -274,6 +282,7 @@
     ]
   },
   "rps": {
+    "quick": {"did":"Directed game rules and checks and reviewed a browser round with AI-assisted implementation.","result":"The project record describes historical 38 non-browser and 10 Chromium passes; refresh replay remains a follow-up.","proof":[{"label":"Read the project specification and checks","url":"https://github.com/dlg309/RPS_Game218/blob/main/SPEC.md"}]},
     "capability": "Verification and dependable interaction",
     "overview": "A browser-based game for playing a round against the computer, with recent history and session streaks.",
     "problem": "Make each round understandable and dependable: show both moves, return the right outcome, and let someone play again.",
@@ -300,6 +309,7 @@
     ]
   },
   "personal-portfolio": {
+    "quick": {"did":"Built shared React pages, responsive navigation, and project evidence with coding-agent assistance.","result":"The published site links source and checks; human usability and screen-reader review remain open.","proof":[{"label":"View portfolio source","url":"https://github.com/dlg309/Diego-Guevara-Portfolio"},{"label":"View the live site","url":"https://dlg309.github.io/Diego-Guevara-Portfolio/"}]},
     "capability": "Frontend engineering and static delivery",
     "overview": "I built this portfolio to make my work, individual contributions, and supporting evidence easy to inspect. It grew from an initial site into separate Home, Work, Experience, Background, and Contact pages with shared components, responsive navigation, and automated verification.",
     "problem": "Recruiters and collaborators need more than a list of repository links: they need to understand the problem each project addresses, my contribution, the available evidence, and the remaining limitations. The portfolio brings that context together with my coursework, experience, technical skills, résumé, and contact information.",
