@@ -13,7 +13,7 @@ function initialProject() {
 }
 
 function ProjectSwitcher({ selected, onSelect }) {
-  return <section className="workspace-switcher" aria-label="Explore projects"><p className="workspace-label">Explore Projects</p><div className="workspace-tabs">{pages.map((entry, index) => <button key={entry.slug} type="button" aria-pressed={selected === entry.slug} onClick={() => onSelect(entry.slug)}><span className="workspace-tab-icon" aria-hidden="true">{config.projects.find(item => item.slug === entry.slug)?.icon || String(index + 1).padStart(2, '0')}</span><span><strong>{entry.label}</strong><small>{studies[entry.slug].capability}</small></span>{selected === entry.slug && <span className="workspace-active">{index === 0 ? 'ACTIVE • FEATURED' : 'ACTIVE'}</span>}</button>)}</div></section>;
+  return <section className="workspace-switcher" aria-label="Explore projects"><p className="workspace-label">Explore Projects</p><div className="workspace-tabs">{pages.map((entry, index) => <button key={entry.slug} type="button" aria-pressed={selected === entry.slug} onClick={() => onSelect(entry.slug)}><span className="workspace-tab-icon" aria-hidden="true">{config.projects.find(item => item.slug === entry.slug)?.icon || '◇'}</span><span><strong>{entry.label}</strong><small>{studies[entry.slug].capability}</small></span>{selected === entry.slug && <span className="workspace-active">{index === 0 ? 'ACTIVE • FEATURED' : 'ACTIVE'}</span>}</button>)}</div></section>;
 }
 
 function TableOfContentsSidebar({ active }) {
