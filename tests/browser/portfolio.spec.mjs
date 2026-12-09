@@ -4,27 +4,24 @@ import { readFileSync } from 'node:fs';
 
 const site = JSON.parse(readFileSync('src/content/site.json', 'utf8'));
 const projectPages = JSON.parse(readFileSync('src/content/project-pages.json', 'utf8'));
+const caseStudies = JSON.parse(readFileSync('src/content/case-studies.json', 'utf8'));
 const headings = ['Overview', 'Problem', 'Solution', 'Architecture', 'Development', 'Results', 'Evidence'];
 const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
-test('Work reference workspace switches project data and keeps direct routes', async ({ page }) => {
+test('Work previews switch projects, preserve URL state, and lead to the full case study', async ({ page }) => {
   await page.goto('./work/');
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Projects with Purpose');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects with Purpose');
   await expect(page.locator('.workspace-tabs button')).toHaveCount(projectPages.length);
   await expect(page.locator('.workspace-tabs button strong')).toHaveText(projectPages.map(item => item.label));
   await expect(page.locator('.workspace-tab-icon')).toHaveText(['◇', '⌘', '⇄', '≋', '▦', '☆', '◎', '◇', '❖', '✂︎']);
-  await expect(page.locator('.nav-link')).toHaveText(['Home','Work','Experience','Background','Contact']);
-  await expect(page.locator('.brand small')).toHaveText('BUSINESS + TECHNOLOGY');
-  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Echo Mountain V3');
-  await page.locator('.workspace-tabs button').filter({hasText:'Tempo AI'}).click();
-  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Tempo AI');
+  await expect(page.locator('.workspace-preview h2')).toHaveText('Echo Mountain V3');
+  await page.locator('.workspace-tabs button').filter({ hasText: 'Tempo AI' }).click();
+  await expect(page.locator('.workspace-preview h2')).toHaveText('Tempo AI');
+  await expect(page.locator('.workspace-preview__facts dt')).toHaveText(['My role', 'Result / status', 'Proof']);
   await expect(page).toHaveURL(/project=tempo-ai/);
   await page.reload();
-  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Tempo AI');
-  await page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Results',exact:true}).click();
-  await expect(page).toHaveURL(/#results$/);
-  await expect.poll(() => page.getByRole('navigation',{name:'On this page'}).locator('a[aria-current="location"]').textContent()).toContain('Results');
-  await page.locator('.workspace-project-heading').getByRole('link').click();
+  await expect(page.locator('.workspace-preview h2')).toHaveText('Tempo AI');
+  await page.getByRole('link', { name: /Read the full case study/ }).click();
   await expect(page).toHaveURL(/\/work\/tempo-ai\/$/);
   await page.goto('./work/#alpfa');
   await expect(page).toHaveURL(/\/work\/alpfa-points\/$/);
@@ -38,6 +35,8 @@ test('all project routes refresh into the same seven-part case study structure',
     expect(response.ok(), entry.slug).toBe(true);
     await page.reload();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(entry.label);
+    await expect(page.locator('.project-quick dt')).toHaveText(['I did', 'Result', 'Proof']);
+    await expect(page.locator('.project-quick')).toContainText(caseStudies[entry.slug].quick.did);
     await expect(page.locator('.case-study-section > h2')).toHaveText(headings);
     await expect(page.locator('.case-section-nav a')).toHaveText(headings);
     await expect(page.locator('.case-decision dt')).toHaveText(['Problem encountered', 'Investigation and research', 'Alternatives considered', 'Implementation decision', 'Verification and results', 'Lessons learned']);
@@ -121,6 +120,7 @@ test('home, hub and case studies retain links, assets, headings and accessibilit
   await expect(page.locator('.capability h2')).toHaveText(site.capabilities.map(item => item.title));
   await expect(page.locator('#flagship-title')).toHaveText('Echo Mountain V3');
   await expect(page.locator('.featured-card')).toHaveCount(3);
+  await expect(page.locator('.home-operations h3')).toHaveText(['Pledge Reminder Automation', 'Registration Reconciliation']);
   if (testInfo.project.name === 'desktop') {
     await page.locator('.landscape-project[href="./work/tempo-ai/"]').click();
     await expect(page).toHaveURL(/\/work\/tempo-ai\/$/);
@@ -182,6 +182,9 @@ test('editorial headers show all work and sync role and background focus', async
   await focus.nth(1).click();
   await expect(focus.nth(1)).toHaveAttribute('aria-pressed', 'true');
   await expect(background.locator('#approach')).toHaveClass(/background-card--selected/);
+  await expect(background.locator('.section-header__active')).toHaveCount(0);
+  await expect(background.locator('.approach-example')).toContainText('123/124');
+  await expect(background.locator('.approach-example a')).toHaveAttribute('href', /35534c7b.*\/docs\/QA.md$/);
   await focus.nth(2).click();
   await expect(background.locator('#hobbies')).toHaveClass(/background-card--selected/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -364,36 +367,26 @@ test('experience timeline and background stay usable at mobile and desktop sizes
   }
 });
 
-test('Work jump links keep headings below the sticky index across breakpoints', async ({page}) => {
-  await page.emulateMedia({reducedMotion:'reduce'});
-  for (const width of [1440,768,390]) {
-    await page.setViewportSize({width,height:900});
-    await page.goto('./work/?project=tempo-ai');
-    const link = page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Results',exact:true});
-    await link.click();
-    await expect(link).toHaveAttribute('aria-current','location');
-    const clearance = await page.evaluate(() => {
-      const heading = document.querySelector('#results h3').getBoundingClientRect();
-      const header = document.querySelector('.site-header').getBoundingClientRect();
-      const toc = document.querySelector('.workspace-toc').getBoundingClientRect();
-      return heading.top - (innerWidth <= 1000 ? toc.bottom : header.bottom);
-    });
-    expect(clearance, 'heading clearance at ' + width).toBeGreaterThanOrEqual(0);
+test('Work preview stays compact and links to evidence on desktop and mobile', async ({ page }) => {
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('./work/?project=registration-reconciliation');
+    await expect(page.locator('.workspace-preview h2')).toHaveText('Registration Reconciliation');
+    await expect(page.locator('.workspace-preview')).toContainText('No approved public report');
+    await expect(page.locator('.workspace-preview__facts > div')).toHaveCount(3);
+    await expect(page.getByRole('navigation', { name: 'On this page' })).toHaveCount(0);
     expect(await noOverflow(page)).toBe(true);
   }
 });
 
-test('Work selector includes secondary projects and bottom scrollspy reaches final section', async ({page}) => {
+test('Work selector retains secondary projects and direct links', async ({ page }) => {
   await page.goto('./work/');
-  await page.locator('.workspace-tabs button').filter({hasText:'ZipHeatMap'}).click();
-  await expect(page.locator('.workspace-project-heading h2')).toHaveText('ZipHeatMap');
+  await page.locator('.workspace-tabs button').filter({ hasText: 'ZipHeatMap' }).click();
+  await expect(page.locator('.workspace-preview h2')).toHaveText('ZipHeatMap');
   await expect(page).toHaveURL(/project=zipheatmap/);
   await page.reload();
-  await expect(page.locator('.workspace-project-heading h2')).toHaveText('ZipHeatMap');
-  for (const width of [1440,768,390]) {
-    await page.setViewportSize({width,height:900});
-    await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight,behavior:'instant'}));
-    await expect(page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Status & Limitations'})).toHaveAttribute('aria-current','location');
-    expect(await noOverflow(page)).toBe(true);
-  }
+  await expect(page.locator('.workspace-preview h2')).toHaveText('ZipHeatMap');
+  await expect(page.locator('.workspace-preview__facts a')).toHaveAttribute('href', /\/work\/zipheatmap\/#evidence$/);
+  await page.getByRole('link', { name: /Read the full case study/ }).click();
+  await expect(page).toHaveURL(/\/work\/zipheatmap\/$/);
 });

@@ -4,103 +4,57 @@ import config from './content/workspace.json';
 import pages from './content/project-pages.json';
 import projects from './content/projects.json';
 import studies from './content/case-studies.json';
-import engineering from './content/engineering.json';
-import { ProjectImage, siteHref } from './ProjectMedia';
+import { siteHref } from './ProjectMedia';
 
 function initialProject() {
   const requested = new URLSearchParams(window.location.search).get('project');
   return pages.some(item => item.slug === requested) ? requested : pages[0].slug;
 }
 
-function ProjectSwitcher({ selected, onSelect }) {
-  return <section className="workspace-switcher" aria-label="Explore projects"><p className="workspace-label">Explore Projects</p><div className="workspace-tabs">{pages.map((entry, index) => <button key={entry.slug} type="button" aria-pressed={selected === entry.slug} onClick={() => onSelect(entry.slug)}><span className="workspace-tab-icon" aria-hidden="true">{config.projects.find(item => item.slug === entry.slug)?.icon || '◇'}</span><span><strong>{entry.label}</strong><small>{studies[entry.slug].capability}</small></span>{selected === entry.slug && <span className="workspace-active">{index === 0 ? 'ACTIVE • FEATURED' : 'ACTIVE'}</span>}</button>)}</div></section>;
-}
-
-function TableOfContentsSidebar({ active }) {
-  return <nav className="workspace-toc" aria-label="On this page"><p className="workspace-label">◎ ON THIS PAGE</p><ul>{config.sections.map(item => <li key={item.id}><a href={'#' + item.id} aria-current={active === item.id ? 'location' : undefined}><span aria-hidden="true" />{item.label}</a></li>)}</ul></nav>;
-}
-
-function ArchitectureDiagram({ steps }) {
-  const [selected, setSelected] = useState(0);
-  return <figure className="workspace-diagram"><figcaption>SYSTEM ARCHITECTURE / DOCUMENTED FLOW</figcaption><ol>{steps.map((step, index) => <li key={step}><button type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}><span>{String(index + 1).padStart(2, '0')}</span>{step}</button>{index < steps.length - 1 && <span className="workspace-connector" aria-hidden="true">↓</span>}</li>)}</ol><p aria-live="polite">{steps[selected]}</p></figure>;
-}
-
-function AtAGlanceHeader({ project, study }) {
-  return <section id="glance" className="workspace-glance"><div><h3>At a Glance Info</h3><dl>{[['My role',project.role],['Timeline',project.timeline || 'No separate timeline published'],['Scope',project.scope],['Primary capability',study.capability],['Tech Stack',(project.tags || []).join(' · ') || 'See documented approach below'],['Impact',study.results]].map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></div><ArchitectureDiagram key={project.id || project.label} steps={study.architecture} /></section>;
-}
-
-function MetricCardRow({ slug }) {
-  const metrics = config.projects.find(project => project.slug === slug)?.metrics || [];
-  return <div className="workspace-metrics">{metrics.map(([value,label,note]) => <article key={label}><strong>{value}</strong><span>{label}</span><small>{note}</small></article>)}</div>;
-}
-
-function EvidenceLinks({ project }) {
-  const links = [...new Map([...(project.links || []),...(project.sections || []).flatMap(section => section.links || [])].map(link => [link.url,link])).values()];
-  return links.length ? <ul className="workspace-evidence">{links.map(link => <li key={link.url}><a href={link.url}>{link.label} ↗</a></li>)}</ul> : <p>TODO [VERIFY EVIDENCE]: add an approved public or redacted source.</p>;
-}
-
-function CaseStudyBody({ slug, project, study }) {
-  const details = engineering[slug];
-  const values = {
-    role: project.role,
-    problem: study.problem,
-    solution: study.solution,
-    development: study.development,
-    results: study.results,
-    context: project.scope,
-    contribution: study.attribution.diego,
-    built: study.overview,
-    checks: study.measurement,
-    limitations: details.evidenceNote
-  };
-  return <div className="workspace-sections">{config.sections.slice(1).map((section,index) => <section id={section.id} key={section.id} className={'workspace-section workspace-section--' + section.id}><h3><span>{String(index + 1).padStart(2,'0')}.</span> {section.id === 'problem' ? 'The Problem' : section.id === 'solution' ? 'The Solution' : section.label}</h3>{values[section.id] && <p>{values[section.id]}</p>}
-    {section.id === 'solution' && <ul className="workspace-bullets">{study.architecture.map(step => <li key={step}>{step}</li>)}</ul>}
-    {section.id === 'architecture' && <><p>{study.architecture.join(' · ')}</p>{details.architectureNote && <p>{details.architectureNote}</p>}</>}
-    {section.id === 'development' && <details><summary>Technical decisions and attribution</summary><dl>{Object.entries(details.decision).map(([key,value]) => <div key={key}><dt>{({problem:'Problem encountered',investigation:'Investigation and research',alternatives:'Alternatives considered',implementation:'Implementation decision',verification:'Verification and results',lesson:'Lessons learned'})[key]}</dt><dd>{value}</dd></div>)}{Object.entries(study.attribution).map(([key,value]) => <div key={key}><dt>{({diego:'Diego',teammates:'Teammates',ai:'AI assistance',thirdParty:'Third-party components'})[key]}</dt><dd>{value}</dd></div>)}</dl></details>}
-    {section.id === 'results' && <MetricCardRow slug={slug} />}
-    {section.id === 'evidence' && <EvidenceLinks project={project} />}
-    {section.id === 'built' && project.image && <div className="workspace-media">{[project.image,...(project.gallery || [])].map(image => <figure key={image.src}><ProjectImage image={image} /><figcaption>{image.caption}</figcaption></figure>)}</div>}
-    {section.id === 'checks' && <EvidenceLinks project={project} />}
-  </section>)}</div>;
-}
-
 export default function WorkHub() {
-  const [selected,setSelected] = useState(initialProject);
-  const [active,setActive] = useState('glance');
-  const content = useRef(null);
+  const [selected, setSelected] = useState(initialProject);
+  const heading = useRef(null);
   const entry = pages.find(item => item.slug === selected);
   const project = projects.find(item => item.id === entry.projectId) || entry;
   const study = studies[selected];
   useEffect(() => {
-    const pop = () => setSelected(initialProject());
-    window.addEventListener('popstate',pop);
-    return () => window.removeEventListener('popstate',pop);
-  },[]);
-  useEffect(() => {
-    let frame;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const threshold = parseFloat(getComputedStyle(document.getElementById('glance')).scrollMarginTop) + 8;
-        const visible = config.sections.map(item => ({ ...item, top: document.getElementById(item.id)?.getBoundingClientRect().top })).filter(item => item.top <= threshold);
-        const rowTop = Math.max(...visible.map(item => item.top));
-        const row = visible.filter(item => Math.abs(item.top - rowTop) < 2);
-        const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-        const current = atBottom ? config.sections.at(-1) : (row.find(item => item.id === window.location.hash.slice(1)) || row[0]);
-        setActive(current?.id || 'glance');
-      });
-    };
-    window.addEventListener('scroll',update,{passive:true});
-    window.addEventListener('resize',update);
-    window.addEventListener('hashchange',update);
-    update();
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll',update); window.removeEventListener('resize',update); window.removeEventListener('hashchange',update); };
-  },[selected]);
+    const onPopState = () => setSelected(initialProject());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
   const select = slug => {
-    setSelected(slug); setActive('glance');
-    const url = new URL(window.location.href); url.searchParams.set('project',slug); url.hash = '';
-    window.history.pushState({},'',url);
-    requestAnimationFrame(() => { content.current?.scrollIntoView({block:'start'}); content.current?.querySelector('h2')?.focus({preventScroll:true}); });
+    setSelected(slug);
+    const url = new URL(window.location.href);
+    url.searchParams.set('project', slug);
+    url.hash = '';
+    window.history.pushState({}, '', url);
+    requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
   };
-  return <div className="work-reference"><header className="workspace-hero"><div className="workspace-width"><span className="workspace-wire" aria-hidden="true"><svg viewBox="0 0 64 64" width="58" height="58" fill="none" stroke="currentColor" strokeWidth="1"><path d="M32 5 55 18v28L32 59 9 46V18ZM9 18l23 14 23-14M32 32v27M32 5v15L20 27v14l12 7 12-7V27L32 20M20 27l12 7 12-7M32 34v14"/><circle cx="32" cy="5" r="3"/><circle cx="55" cy="18" r="3"/><circle cx="55" cy="46" r="3"/><circle cx="32" cy="59" r="3"/><circle cx="9" cy="46" r="3"/><circle cx="9" cy="18" r="3"/></svg></span><div><h1>Projects with Purpose</h1><p>Engineering practical solutions through research, implementation, and verified evidence.</p></div></div></header><div className="workspace-width"><ProjectSwitcher selected={selected} onSelect={select} /><div className="workspace-layout"><TableOfContentsSidebar active={active} /><article className="workspace-card" ref={content}><header className="workspace-project-heading"><p className="workspace-label">{study.capability}</p><h2 tabIndex={-1}>{entry.label}</h2><p>{project.summary}</p><a href={siteHref('work/' + selected + '/')}>Open dedicated case study ↗</a></header><AtAGlanceHeader project={project} study={study} /><CaseStudyBody slug={selected} project={project} study={study} /></article></div></div></div>;
+  return <div className="work-reference">
+    <header className="workspace-hero"><div className="workspace-width">
+      <span className="workspace-wire" aria-hidden="true"><svg viewBox="0 0 64 64" width="58" height="58" fill="none" stroke="currentColor" strokeWidth="1"><path d="M32 5 55 18v28L32 59 9 46V18ZM9 18l23 14 23-14M32 32v27M32 5v15L20 27v14l12 7 12-7V27L32 20M20 27l12 7 12-7M32 34v14"/><circle cx="32" cy="5" r="3"/><circle cx="55" cy="18" r="3"/><circle cx="55" cy="46" r="3"/><circle cx="32" cy="59" r="3"/><circle cx="9" cy="46" r="3"/><circle cx="9" cy="18" r="3"/></svg></span>
+      <div><h1>Projects with Purpose</h1><p>Choose a project for a quick summary, then open its case study for the full process and evidence.</p></div>
+    </div></header>
+    <div className="workspace-width">
+      <section className="workspace-switcher" aria-label="Explore projects"><p className="workspace-label">Explore Projects</p>
+        <div className="workspace-tabs">{pages.map(item => <button key={item.slug} type="button" aria-pressed={selected === item.slug} onClick={() => select(item.slug)}>
+          <span className="workspace-tab-icon" aria-hidden="true">{config.projects.find(icon => icon.slug === item.slug)?.icon || '◇'}</span>
+          <span><strong>{item.label}</strong><small>{studies[item.slug].capability}</small></span>
+        </button>)}</div>
+      </section>
+      <article className="workspace-card workspace-preview" aria-labelledby="workspace-project-title">
+        <p className="workspace-label">{study.capability}</p>
+        <h2 id="workspace-project-title" ref={heading} tabIndex={-1}>{entry.label}</h2>
+        <p>{project.summary}</p>
+        <dl className="workspace-preview__facts">
+          <div><dt>My role</dt><dd>{study.quick.did}</dd></div>
+          <div><dt>Result / status</dt><dd>{study.quick.result}</dd></div>
+          <div><dt>Proof</dt><dd>{study.quick.proof.length ? study.quick.proof.slice(0, 1).map(link =>
+            link.url.startsWith('#') ? <a key={link.url} href={siteHref(`work/${selected}/`) + link.url}>{link.label} ↗</a> : <a key={link.url} href={link.url}>{link.label} ↗</a>
+          ) : study.quick.proofNote}</dd></div>
+        </dl>
+        <a className="workspace-preview__cta" href={siteHref(`work/${selected}/`)}>Read the full case study ↗</a>
+      </article>
+    </div>
+  </div>;
 }

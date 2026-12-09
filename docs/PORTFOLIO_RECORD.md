@@ -1,5 +1,10 @@
 # Portfolio project record
 
+## Proof-first presentation follow-up — December 8, 2026
+
+All ten dedicated cases now lead with a short I did / Result / Proof summary using the existing case content and evidence links. Registration Reconciliation states that no public source report is available. The Work selector shows one role, one qualified status, one proof link or an evidence limit, and a link to the full case; it no longer repeats its sections. The homepage pairs Echo Mountain V3 with direct Pledge and Registration entries. ALPFA's display name is now ALPFA NJIT App while its URL remains stable. Background includes a dated Echo Mountain higher-pop QA example, with agent authorship and physical-feel limits stated explicitly. ZipHeatMap's repeated result sentence was consolidated. Verification and release status belong to the PR checks; no upstream project tests were rerun for this portfolio change.
+
+
 ## Dedicated Work case study follow-up
 
 Work now presents a concise hub and dedicated case studies instead of the stacked project disclosures. Every existing project route uses the seven-section layout, including earlier work and coursework. The desktop directory and in-page index are separate panels in one persistent rail; mobile/tablet use a native project selector. Original screenshots, source links, historical checks and candid limitations remain. The retired disclosure renderer is removed; the shared image/link helpers and secondary-project disclosure remain in use. Detailed AI notes stay in maintenance data with concise public attribution. Diego clarified V2 as an earlier, less-featured stage of Echo Mountain V3 before the map revamp, so its separate screenshot placeholder is removed.

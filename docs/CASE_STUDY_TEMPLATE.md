@@ -2,6 +2,10 @@
 
 Use this standard for every dedicated project page. The rendered implementation is `src/ProjectPage.jsx`; the content lives in `src/content/case-studies.json`, `src/content/engineering.json`, and the matching `projects.json` or `project-pages.json` entry. This document defines presentation and claim quality, not game mechanics.
 
+## Recruiter summary
+
+Before Overview, every dedicated project page presents **I did / Result / Proof** using `case-studies.json` `quick`. The result is dated when it cites historical checks. Proof links point only to what they actually establish; when no approved public evidence exists, show an explicit note rather than implying a source. The Work preview reuses this short content and links to the full case study.
+
 ## Required hierarchy
 
 1. **Overview:** concise summary, Diego's role, primary capability, and context.
