@@ -503,8 +503,13 @@
         ]
       },
       {
-        "title": "Technology and system design",
-        "text": "Unity 6000.3.28f1 and C# run the Windows game. Rigidbody physics updates the rider at a 60 Hz fixed step; the Unity Input System maps keyboard and gamepad actions; URP renders the mountain, rider and effects. Separate components own riding and contact, run phases, landing and scoring rules, versioned JSON records, and bounded snapshot replay. Unity PlayMode tests exercise those systems. The VitePress research site, deployed with GitHub Actions to GitHub Pages, documents decisions and evidence; it does not host the Windows game.",
+        "title": "Architecture",
+        "flowLabel": "SYSTEM ARCHITECTURE / DOCUMENTED FLOW",
+        "flow": [
+          "Keyboard/gamepad → Input System controls → Rigidbody rider/contact",
+          "Sunset Basin terrain + rail/box contact → Free Roam state, trick score and HUD",
+          "Rider/board choices → local preferences; historical completed-run replay/account paths remain separate"
+        ],
         "links": [
           {
             "label": "Read the technical specification",
@@ -554,6 +559,11 @@
       "fullSize": true,
       "width": 1917,
       "height": 1020
+    },
+    "demoVideo": {
+      "src": "./assets/visuals/echo mt demo video.mp4",
+      "poster": "./assets/visuals/echo-v3-high-traverse.jpg",
+      "caption": "Echo Mountain V3 gameplay demo."
     },
     "gallery": [
       {

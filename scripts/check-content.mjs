@@ -67,6 +67,12 @@ for (const project of projects) {
   check(typeof project.verifiedContribution === 'string' && project.verifiedContribution.trim().length > 0, `${name} needs a verified contribution or evidence limitation`);
   if (project.demoUrl) checkExternalUrl(project.demoUrl, `${name} demo`);
   if (project.image) checkImage(project.image, name);
+  if (project.demoVideo?.src) {
+    check(Boolean(project.image), `${name} demo video needs a poster image`);
+    checkAsset(project.demoVideo.src, `${name} demo video`);
+    check(/\.mp4$/i.test(project.demoVideo.src), `${name} demo video must be an MP4`);
+    if (project.demoVideo.captions) checkAsset(project.demoVideo.captions, `${name} video captions`);
+  }
   for (const image of project.gallery || []) checkImage(image, `${name} gallery`);
   for (const link of [...(project.links || []), ...(project.sections || []).flatMap((section) => section.links || [])]) {
     checkExternalUrl(link.url, `${name} link`);

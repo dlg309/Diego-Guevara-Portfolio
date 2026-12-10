@@ -23,7 +23,8 @@ export default function CaseDetails({ project }) {
           <div className="case-sections">{stages.map((sectionIndex, index) => {
             const section = project.sections[sectionIndex];
             const isAlpfaEvidence = project.id === 'alpfa' && sectionIndex === null;
-            return <section key={stageNames[index]}><h3>{stageNames[index]}</h3>{isAlpfaEvidence ? <><p>The linked commits document my E-Board, headshot, and loading-screen work. Cross-device QA and production builds remain pending.</p>{project.sections[1].links?.map(link => <TextLink key={link.url} href={link.url}>{link.label}</TextLink>)}</> : <><p>{section.text}</p>{!(project.id === 'alpfa' && sectionIndex === 1) && section.links?.map(link => <TextLink key={link.url} href={link.url}>{link.label}</TextLink>)}</>}</section>;
+            const isEchoV3Architecture = project.id === 'echo-mountain-v3' && sectionIndex === 3;
+            return <section key={stageNames[index]}><h3>{isEchoV3Architecture ? '04. Architecture' : stageNames[index]}</h3>{isAlpfaEvidence ? <><p>The linked commits document my E-Board, headshot, and loading-screen work. Cross-device QA and production builds remain pending.</p>{project.sections[1].links?.map(link => <TextLink key={link.url} href={link.url}>{link.label}</TextLink>)}</> : <>{isEchoV3Architecture ? <><p className="case-flow-label">{section.flowLabel}</p><ol className="case-flow">{section.flow.map(step => <li key={step}>{step}</li>)}</ol></> : <p>{section.text}</p>}{!(project.id === 'alpfa' && sectionIndex === 1) && section.links?.map(link => <TextLink key={link.url} href={link.url}>{link.label}</TextLink>)}</>}</section>;
           })}</div>
         </div>
         {remainingLinks.length > 0 && <div className="case-links">{remainingLinks.map(link => <TextLink key={link.url} href={link.url}>{link.label}</TextLink>)}</div>}

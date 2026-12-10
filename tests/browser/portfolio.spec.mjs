@@ -35,7 +35,11 @@ test('legacy links, V1/V3 evidence, and every disclosure remain accessible', asy
   const v3 = page.locator('#echo-mountain-v3');
   await v3.locator('.case-trigger').click();
   await expect(v3).toContainText('standalone save/restart checks remain open');
-  await expect(v3.locator('.project-media img')).toHaveCount(1);
+  await expect(v3.locator('.case-sections h3').nth(3)).toHaveText('04. Architecture');
+  await expect(v3.locator('.case-flow li')).toHaveCount(3);
+  await expect(v3.locator('.case-flow')).toContainText('historical completed-run replay/account paths remain separate');
+  await expect(v3.locator('.case-media video')).toHaveCount(1);
+  await expect(v3.locator('.project-media video')).toHaveCount(1);
   await expect(v3.locator('.case-media img')).toHaveCount(6);
   await expect(v3.locator('.more-screens')).toHaveCount(1);
   expect(await v3.locator('.case-media img').evaluateAll(images => images.map(image => image.getAttribute('src').split('/').pop()))).toEqual([
@@ -46,12 +50,46 @@ test('legacy links, V1/V3 evidence, and every disclosure remain accessible', asy
     'echo-v3-board-customizer.jpg',
     'echo-v3-settings.jpg',
   ]);
-  const thumbnailGap = await v3.locator('.media-viewport').evaluate(frame => Math.abs(frame.getBoundingClientRect().height - frame.querySelector('img').getBoundingClientRect().height));
+  const thumbnailGap = await v3.locator('.media-viewport').evaluate(frame => Math.abs(frame.getBoundingClientRect().height - frame.querySelector('video').getBoundingClientRect().height));
   expect(thumbnailGap).toBeLessThan(2);
   await expect(v3.getByRole('link', { name: 'Play Echo Mountain V3' })).toHaveCount(0);
   await expect(v3.locator('.case-body')).toContainText('coding-agent assistance');
   await expect(page.locator('#echo-mountain').getByRole('link', { name: 'Play Echo Mountain V1' })).toHaveAttribute('href', 'https://dlg309.github.io/Echo-Mountain/');
   expect(errors).toEqual([]);
+});
+
+test('V3 video loads inline in card and expanded case study; screenshot fallback remains', async ({ page, request }) => {
+  const v3 = projects.find(project => project.id === 'echo-mountain-v3');
+  const workPath = path => assetPath(path).replace('./', '../');
+  const response = await request.head(assetPath(v3.demoVideo.src));
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('video/mp4');
+
+  await page.goto('./work/');
+  const card = page.locator('#echo-mountain-v3');
+  const preview = card.locator('.project-media video');
+  await expect(preview).toHaveAttribute('poster', workPath(v3.image.src));
+  await expect(preview).toHaveAttribute('src', workPath(v3.demoVideo.src));
+  await expect(preview).toHaveAttribute('aria-label', 'Echo Mountain V3 gameplay demo');
+  await expect(preview.locator('track')).toHaveCount(0);
+  expect(await preview.evaluate(node => ({ controls: node.controls, playsInline: node.playsInline, autoplay: node.autoplay }))).toEqual({ controls: true, playsInline: true, autoplay: false });
+  await preview.evaluate(node => node.load());
+  await expect.poll(() => preview.evaluate(node => node.readyState), { timeout: 10000 }).toBeGreaterThanOrEqual(1);
+
+  await card.locator('.case-trigger').click();
+  const expanded = card.locator('.case-media video');
+  await expect(expanded).toBeVisible();
+  await expect(expanded).toHaveAttribute('poster', workPath(v3.image.src));
+  await expect(expanded).toHaveAttribute('src', workPath(v3.demoVideo.src));
+  await expect(expanded.locator('track')).toHaveCount(0);
+  expect(await expanded.evaluate(node => node.controls && node.playsInline && !node.autoplay)).toBe(true);
+
+  const v1 = page.locator('#echo-mountain');
+  await expect(v1.locator('.project-media img')).toHaveCount(1);
+  await expect(v1.locator('.project-media video')).toHaveCount(0);
+  await v1.locator('.case-trigger').click();
+  await expect(v1.locator('.case-media img')).toHaveCount(4);
+  await expect(v1.locator('.case-media video')).toHaveCount(0);
 });
 
 test('silver controls and editorial contact stay consistent at mobile, tablet, and desktop sizes', async ({ page }) => {
