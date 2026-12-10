@@ -140,6 +140,21 @@ test('V3 gameplay plays inline in the card and case study, with image fallback e
   await expect(page.locator('#evidence .case-media-grid img')).not.toHaveCount(0);
 });
 
+test('Work selector shows the V3 video beside its summary and an image fallback for other projects', async ({ page }) => {
+  await page.goto('./work/?project=echo-mountain');
+  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Echo Mountain V3');
+  const preview = page.locator('.workspace-project-preview');
+  await expect(preview.locator('video')).toHaveAttribute('controls', '');
+  await expect(preview.locator('video')).toHaveAttribute('playsinline', '');
+  await expect(preview.locator('video')).toHaveAttribute('poster', /echo-v3-high-traverse\.jpg$/);
+  await expect(preview.locator('video')).toHaveAttribute('src', /echo mt demo video\.mp4$/);
+  await expect(preview.locator('video track')).toHaveCount(0);
+  await expect(preview.locator('img')).toHaveCount(0);
+  await page.locator('.workspace-tabs button').filter({ hasText: 'ZipHeatMap' }).click();
+  await expect(preview.locator('video')).toHaveCount(0);
+  await expect(preview.locator('img')).toBeVisible();
+});
+
 test('home, hub and case studies retain links, assets, headings and accessibility', async ({ page, request }, testInfo) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
