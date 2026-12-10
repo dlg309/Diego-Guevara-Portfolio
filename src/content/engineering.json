@@ -1,0 +1,175 @@
+{
+  "echo-mountain": {
+    "decision": {
+      "problem": "After a stronger jump preset, the existing short-rail approach fixture overshot the box.",
+      "investigation": "The QA record measured actual Free Roam rider flips and airtime and traced the failure to the older takeoff position.",
+      "alternatives": "TODO [VERIFY]: record any alternatives actually considered beyond the documented fixture correction.",
+      "implementation": "Keep the measured runtime tuning and move the fixture takeoff earlier, retaining contact, wrong-way approach rejection, and single-bank assertions.",
+      "verification": "The December 5 QA record reports a final 124/124 graphical PlayMode run, Windows build success and UI inspection. It was not rerun for this portfolio edit; physical feel remains pending.",
+      "lesson": "Recheck approach geometry after physics changes while preserving the acceptance checks that protect real contact and scoring."
+    },
+    "ai": {
+      "delegated": "Coding-agent-assisted movement and interface iterations are documented in the portfolio entry.",
+      "failure": "TODO [AI COLLABORATION]: identify a specific agent output that failed a stated requirement.",
+      "correction": "TODO [AI COLLABORATION]: link the corresponding redirect or correction.",
+      "validation": "The rider-motion defect was found in a real Windows build; attribution of that defect to AI output is unverified."
+    },
+    "evidenceNote": "V3 implementation/QA links point to the inspected asset-and-riding-refresh snapshot; the research site establishes purpose and planning context. TODO [VERIFY EVIDENCE]: supply gameplay capture and physical-feel/performance evidence for the current build."
+  },
+  "pledge-reminders": {
+    "decision": {
+      "problem": "Staff needed individual reminder files and a merged print batch from donor CSV input.",
+      "investigation": "TODO [VERIFY]: add the documented input and document-format review.",
+      "alternatives": "TODO [VERIFY]: record alternatives to the selected Windows workflow.",
+      "implementation": "The existing portfolio describes validation, signature checks, payment-history formatting, and unique output folders.",
+      "verification": "TODO [VERIFY EVIDENCE]: attach a redacted test output inventory and input checks.",
+      "lesson": "Generated documents need input validation and review before printing."
+    },
+    "ai": {
+      "delegated": "TODO [AI COLLABORATION]: confirm any delegated task.",
+      "failure": "TODO [AI COLLABORATION]: supply a concrete output issue.",
+      "correction": "TODO [AI COLLABORATION]: document the correction.",
+      "validation": "TODO [AI COLLABORATION]: link the validation result."
+    },
+    "evidenceNote": "TODO [EVIDENCE]: add a redacted sample or test log; the repository link alone does not verify the batch counts."
+  },
+  "registration-reconciliation": {
+    "decision": {
+      "problem": "Records in two systems needed matching and exception review.",
+      "investigation": "The existing experience entry describes ID matching, then event-name and date cross-checks.",
+      "alternatives": "TODO [VERIFY]: document any alternative matching rules considered.",
+      "implementation": "Registration IDs were compared to gift attributes, with secondary name and date checks.",
+      "verification": "TODO [VERIFY EVIDENCE]: add a redacted match and exception audit before publishing counts.",
+      "lesson": "A match rule needs an exception path and a clear denominator for any completion metric."
+    },
+    "ai": {
+      "delegated": "TODO [AI COLLABORATION]: confirm whether AI was used.",
+      "failure": "TODO [AI COLLABORATION]: supply a concrete issue if used.",
+      "correction": "TODO [AI COLLABORATION]: document any correction.",
+      "validation": "TODO [AI COLLABORATION]: link an approved review record if available."
+    },
+    "architectureNote": "TODO [VERIFY ARCH]: confirm the exact report-generation implementation and storage path.",
+    "evidenceNote": "TODO [EVIDENCE]: add a redacted method note, calculation, and approval record; no donor data should be published."
+  },
+  "tempo-ai": {
+    "decision": {
+      "problem": "Planning around tasks and commitments must remain useful without an AI key.",
+      "investigation": "The rebuild record contrasts deterministic planning with optional AI assistance.",
+      "alternatives": "An AI-only proposal would depend on external access; deterministic planning offers a local fallback.",
+      "implementation": "Proposals require user review before application; imported calendars are snapshots.",
+      "verification": "The linked progress record describes mocked browser checks. TODO [VERIFY EVIDENCE]: confirm live integrations and current branch results.",
+      "lesson": "A proposed schedule should not silently become a calendar change."
+    },
+    "ai": {
+      "delegated": "A coding agent assisted planning and calendar work in the rebuild.",
+      "failure": "TODO [AI COLLABORATION]: identify a specific incomplete or incorrect output.",
+      "correction": "TODO [AI COLLABORATION]: document the redirect and change.",
+      "validation": "The existing record distinguishes mocked checks from unverified live services."
+    },
+    "architectureNote": "TODO [VERIFY ARCH]: confirm which optional AI and calendar integrations actually run in the cited branch.",
+    "evidenceNote": "TODO [VERIFY EVIDENCE]: reconcile historical branch checks with the current branch."
+  },
+  "customer-studio": {
+    "decision": {
+      "problem": "Competing coordinator approvals could overbook the last place or separate status from history.",
+      "investigation": "The team record describes capacity checks and competing-decision scenarios.",
+      "alternatives": "TODO [VERIFY]: document the rejected transaction or locking options.",
+      "implementation": "The documented Flask/SQLite app uses BEGIN IMMEDIATE and commits decision and history together.",
+      "verification": "The dated portfolio record reports competing-approval and rollback checks. TODO [VERIFY EVIDENCE]: link the source run for current claims.",
+      "lesson": "Capacity and history must be checked and saved in one transaction."
+    },
+    "ai": {
+      "delegated": "The portfolio records coding-agent assistance for coordinator and integration work.",
+      "failure": "TODO [AI COLLABORATION]: identify a particular output that was wrong or incomplete.",
+      "correction": "TODO [AI COLLABORATION]: link its correction.",
+      "validation": "Transaction and integration checks are described in the team record; current rerun is pending."
+    },
+    "evidenceNote": "TODO [VERIFY EVIDENCE]: attach the exact team test run and teammate-reviewed contribution record."
+  },
+  "alpfa-points": {
+    "decision": {
+      "problem": "The chapter app needs clear member and E-Board content; the points workflow is not evidenced in this checkout.",
+      "investigation": "The existing entry links Diego's E-Board, headshot, loading-screen, and dependency commits.",
+      "alternatives": "TODO [VERIFY]: document points-model and permission alternatives, if that work exists.",
+      "implementation": "The linked commits support app content and loading-screen changes; points persistence is not claimed.",
+      "verification": "TODO [VERIFY EVIDENCE]: provide a points-system specification or tests. Mobile production QA is also open.",
+      "lesson": "Separate verified app contributions from an unverified proposed points-system scope."
+    },
+    "ai": {
+      "delegated": "TODO [AI COLLABORATION]: confirm any delegated work on Diego's commits.",
+      "failure": "TODO [AI COLLABORATION]: supply a concrete issue if applicable.",
+      "correction": "TODO [AI COLLABORATION]: document a correction if applicable.",
+      "validation": "TODO [AI COLLABORATION]: link a review or test result if applicable."
+    },
+    "architectureNote": "TODO [VERIFY ARCH]: confirm points data flow, roles, persistence, and production Worker integration.",
+    "evidenceNote": "TODO [EVIDENCE]: add a points-specific spec, issue, commit, or test; current links establish app contributions only."
+  },
+  "zipheatmap": {
+    "decision": {
+      "problem": "The department needed a usable geographic view of ZIP-code records.",
+      "investigation": "The documented workflow separates invalid ZIP codes from unmatched reference entries.",
+      "alternatives": "TODO [VERIFY]: document map and matching alternatives actually considered.",
+      "implementation": "Validate ZIP codes, match reference coordinates, filter locations, and export a frequency map.",
+      "verification": "Screenshots use sample or public data. The packaged Windows app was not available for a fresh run.",
+      "lesson": "Show unmatched records and distinguish a visual output from independently verified operational impact."
+    },
+    "ai": {
+      "delegated": "TODO [VERIFY]: confirm whether AI assisted this implementation.",
+      "failure": "TODO [AI COLLABORATION]: confirm a specific incorrect or incomplete output if AI was used.",
+      "correction": "TODO [AI COLLABORATION]: document the correction if applicable.",
+      "validation": "TODO [AI COLLABORATION]: link the corresponding review or check."
+    },
+    "evidenceNote": "TODO [VERIFY EVIDENCE]: recheck linked source records against the current project version; historical checks are not current acceptance."
+  },
+  "echo-mountain-v1": {
+    "decision": {
+      "problem": "Keyboard and touch players need understandable riding modes and feedback.",
+      "investigation": "The existing project entry links mode, control, and test changes.",
+      "alternatives": "TODO [VERIFY]: document the alternatives actually explored.",
+      "implementation": "Separate riding modes, add keyboard/touch controls, and keep local records by mode and difficulty.",
+      "verification": "The dated record describes 57 Node tests and short desktop/mobile demo checks; these were not rerun here.",
+      "lesson": "A short demo check does not establish broad gameplay or device readiness."
+    },
+    "ai": {
+      "delegated": "TODO [VERIFY]: the source record does not establish whether development assistance was used.",
+      "failure": "TODO [AI COLLABORATION]: confirm a specific incorrect or incomplete output if AI was used.",
+      "correction": "TODO [AI COLLABORATION]: document the correction if applicable.",
+      "validation": "TODO [AI COLLABORATION]: link the corresponding review or check."
+    },
+    "evidenceNote": "TODO [VERIFY EVIDENCE]: recheck linked source records against the current project version; historical checks are not current acceptance."
+  },
+  "rps": {
+    "decision": {
+      "problem": "Each move pair must produce a clear outcome and support another round.",
+      "investigation": "The linked project record describes checks for move combinations, invalid input, and request behavior.",
+      "alternatives": "The documented choice keeps history in a browser session rather than a database/account.",
+      "implementation": "Keep rounds independent and store recent games/streaks in the session.",
+      "verification": "The record reports 38 non-browser and 10 Chromium checks; TODO [VERIFY METRIC]: confirm the exact source run.",
+      "lesson": "Refreshing a completed submission can replay the last move; redirect-after-submit remains a documented follow-up."
+    },
+    "ai": {
+      "delegated": "A coding agent implemented changes and ran checks; Diego's review is described separately.",
+      "failure": "TODO [AI COLLABORATION]: confirm a specific incorrect or incomplete output if AI was used.",
+      "correction": "TODO [AI COLLABORATION]: document the correction if applicable.",
+      "validation": "TODO [AI COLLABORATION]: link the corresponding review or check."
+    },
+    "evidenceNote": "TODO [VERIFY EVIDENCE]: recheck linked source records against the current project version; historical checks are not current acceptance."
+  },
+  "personal-portfolio": {
+    "decision": {
+      "problem": "Readers need focused case studies and reliable access to contribution evidence.",
+      "investigation": "The site source, content schema, checks, and historical optimization audit document the implementation.",
+      "alternatives": "The repository retains two comparison layouts using the same content; no human preference result is claimed.",
+      "implementation": "Use static project entries and reusable seven-section case studies, with JSON content and responsive navigation.",
+      "verification": "CI covers content, Node tests, browser accessibility, assets, production output and size; human review remains pending.",
+      "lesson": "Build and browser checks support reliable delivery but do not establish recruiter usability."
+    },
+    "ai": {
+      "delegated": "Coding agents assisted implementation and verification; specific failure/correction stories remain in maintenance notes.",
+      "failure": "TODO [AI COLLABORATION]: confirm a specific incorrect or incomplete output if AI was used.",
+      "correction": "TODO [AI COLLABORATION]: document the correction if applicable.",
+      "validation": "TODO [AI COLLABORATION]: link the corresponding review or check."
+    },
+    "evidenceNote": "TODO [VERIFY EVIDENCE]: recheck linked source records against the current project version; historical checks are not current acceptance."
+  }
+}

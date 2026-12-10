@@ -1,0 +1,166 @@
+{
+  "projects": [
+    {
+      "slug": "echo-mountain",
+      "icon": "◇",
+      "metrics": [
+        [
+          "124/124",
+          "Source-reported PlayMode checks",
+          "December 5 QA record; not rerun here"
+        ],
+        [
+          "Windows",
+          "Recorded build and UI check",
+          "See pinned source QA for scope"
+        ],
+        [
+          "Pending",
+          "Physical riding feel review",
+          "Not established by automated fixtures"
+        ]
+      ]
+    },
+    {
+      "slug": "pledge-reminders",
+      "icon": "⌘",
+      "metrics": [
+        [
+          "Recorded",
+          "Evidence and source notes",
+          "Inspect the linked project record"
+        ],
+        [
+          "Pending",
+          "Current metric confirmation",
+          "TODO [VERIFY METRIC]"
+        ],
+        [
+          "Open",
+          "Manual acceptance review",
+          "See limitations before interpreting results"
+        ]
+      ]
+    },
+    {
+      "slug": "registration-reconciliation",
+      "icon": "⇄"
+    },
+    {
+      "slug": "tempo-ai",
+      "icon": "≋",
+      "metrics": [
+        [
+          "Recorded",
+          "Evidence and source notes",
+          "Inspect the linked project record"
+        ],
+        [
+          "Pending",
+          "Current metric confirmation",
+          "TODO [VERIFY METRIC]"
+        ],
+        [
+          "Open",
+          "Manual acceptance review",
+          "See limitations before interpreting results"
+        ]
+      ]
+    },
+    {
+      "slug": "customer-studio",
+      "icon": "▦",
+      "metrics": [
+        [
+          "Recorded",
+          "Evidence and source notes",
+          "Inspect the linked project record"
+        ],
+        [
+          "Pending",
+          "Current metric confirmation",
+          "TODO [VERIFY METRIC]"
+        ],
+        [
+          "Open",
+          "Manual acceptance review",
+          "See limitations before interpreting results"
+        ]
+      ]
+    },
+    {
+      "slug": "alpfa-points",
+      "icon": "☆"
+    },
+    {
+      "slug": "zipheatmap",
+      "icon": "◎"
+    },
+    {
+      "slug": "echo-mountain-v1",
+      "icon": "◇"
+    },
+    {
+      "slug": "personal-portfolio",
+      "icon": "❖"
+    },
+    {
+      "slug": "rps",
+      "icon": "✂︎"
+    }
+  ],
+  "sections": [
+    {
+      "id": "glance",
+      "label": "At a Glance Info"
+    },
+    {
+      "id": "role",
+      "label": "Role"
+    },
+    {
+      "id": "problem",
+      "label": "Problem"
+    },
+    {
+      "id": "solution",
+      "label": "Solution"
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture"
+    },
+    {
+      "id": "development",
+      "label": "Development"
+    },
+    {
+      "id": "results",
+      "label": "Results"
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence"
+    },
+    {
+      "id": "context",
+      "label": "Context"
+    },
+    {
+      "id": "contribution",
+      "label": "My Contribution"
+    },
+    {
+      "id": "built",
+      "label": "What Was Built"
+    },
+    {
+      "id": "checks",
+      "label": "Evidence & Checks"
+    },
+    {
+      "id": "limitations",
+      "label": "Status & Limitations"
+    }
+  ]
+}

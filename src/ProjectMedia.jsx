@@ -11,10 +11,11 @@ export function TextLink({ href, children, className = 'text-link' }) {
   return <a className={className} href={assetHref(href)}>{children}<Arrow /></a>;
 }
 
-function ProjectImage({ image, eager = false, className = '' }) {
+export function ProjectImage({ image, eager = false, className = '' }) {
   return <img className={className} src={assetHref(image.src)} alt={image.alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />;
 }
 
+<<<<<<< HEAD
 function ProjectVideo({ project, className = '' }) {
   const { image, demoVideo } = project;
   return <video className={className} controls playsInline preload="none" poster={assetHref(image.src)}
@@ -65,3 +66,5 @@ export function ProjectMedia({ project, detail = false, eager = false }) {
   );
 }
 
+=======
+>>>>>>> 8063454f597b6117f514de79620a1c018a3f87af

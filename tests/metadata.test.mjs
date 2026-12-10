@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import projectPages from '../src/content/project-pages.json' with { type: 'json' };
 
 const html = readFileSync('index.html', 'utf8');
 const pageUrl = 'https://dlg309.github.io/Diego-Guevara-Portfolio/';
@@ -41,5 +42,14 @@ test('each portfolio page has its own metadata and a build entry', () => {
     assert.match(pageHtml, new RegExp(`<link rel="canonical" href="${pageUrl}${canonicalPage}/"\\s*/>`));
     assert.match(pageHtml, /<meta name="description" content="[^"]+"\s*\/>/);
     assert.match(pageHtml, /src="\.\.\/src\/main\.jsx"/);
+  }
+});
+
+test('project routes have static entries and canonical URLs', () => {
+  for (const project of projectPages) {
+    const pageHtml = readFileSync(`work/${project.slug}/index.html`, 'utf8');
+    assert.match(pageHtml, new RegExp(`data-page="project" data-project="${project.slug}" data-root="\\.\\./\\.\\."`));
+    assert.ok(pageHtml.includes(`<link rel="canonical" href="${pageUrl}work/${project.slug}/" />`));
+    assert.ok(pageHtml.includes('src="../../src/main.jsx"'));
   }
 });
