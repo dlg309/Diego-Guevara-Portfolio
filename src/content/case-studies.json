@@ -34,7 +34,8 @@
       },
       {
         "label": "Gameplay recording",
-        "note": "TODO [MEDIA]: add a verified gameplay recording or demo URL; no video file was found."
+        "projectId": "echo-mountain-v3",
+        "mediaType": "video"
       },
       {
         "label": "Development history",

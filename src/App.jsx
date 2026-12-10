@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Arrow, TextLink, assetHref, siteHref } from './ProjectMedia';
+import { Arrow, ProjectVideo, TextLink, assetHref, siteHref } from './ProjectMedia';
 import ContactActions from './ContactActions';
 import site from './content/site.json';
 import projects from './content/projects.json';
@@ -66,9 +66,9 @@ function FeaturedCard({ project }) {
   const destination = detailPage ? `work/${detailPage.slug}/` : `work/#${project.id}`;
   return (
     <article className="featured-card">
-      <a className="featured-card__image" href={siteHref(destination)} aria-label={`Read ${project.title} case study`}>
+      {project.demoVideo?.src ? <div className="featured-card__image"><ProjectVideo project={project} /></div> : <a className="featured-card__image" href={siteHref(destination)} aria-label={`Read ${project.title} case study`}>
         <img src={assetHref(project.image.src)} alt={project.image.alt} loading="lazy" width={project.image.width} height={project.image.height} />
-      </a>
+      </a>}
       <div className="featured-card__body">
         <p className="featured-card__kind">{project.kind}</p>
         <h3>{project.title}</h3>
@@ -215,7 +215,7 @@ export default function App({ page = 'home', projectSlug }) {
             <a className="button button--secondary" href={siteHref(`work/${projectPages.find(item => item.projectId === flagshipProject.id)?.slug}/`)}>Explore the project<Arrow /></a>
           </div>
           <div className="flagship__media">
-            <img src={assetHref(flagshipProject.image.src)} alt={flagshipProject.image.alt} width={flagshipProject.image.width} height={flagshipProject.image.height} loading="lazy" />
+            {flagshipProject.demoVideo?.src ? <ProjectVideo project={flagshipProject} /> : <img src={assetHref(flagshipProject.image.src)} alt={flagshipProject.image.alt} width={flagshipProject.image.width} height={flagshipProject.image.height} loading="lazy" />}
             <div className="flagship__gallery">{(flagshipProject.gallery || []).slice(0, 3).map(image => <a key={image.src} href={assetHref(image.src)} aria-label={`Open ${image.alt}`}><img src={assetHref(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" /></a>)}</div>
           </div>
         </section>}
@@ -253,4 +253,3 @@ export default function App({ page = 'home', projectSlug }) {
     </>
   );
 }
-

@@ -5,7 +5,7 @@ import pages from './content/project-pages.json';
 import projects from './content/projects.json';
 import studies from './content/case-studies.json';
 import engineering from './content/engineering.json';
-import { ProjectImage, siteHref } from './ProjectMedia';
+import { ProjectImage, ProjectVideo, siteHref } from './ProjectMedia';
 
 function initialProject() {
   const requested = new URLSearchParams(window.location.search).get('project');
@@ -59,7 +59,7 @@ function CaseStudyBody({ slug, project, study }) {
     {section.id === 'development' && <details><summary>Technical decisions and attribution</summary><dl>{Object.entries(details.decision).map(([key,value]) => <div key={key}><dt>{({problem:'Problem encountered',investigation:'Investigation and research',alternatives:'Alternatives considered',implementation:'Implementation decision',verification:'Verification and results',lesson:'Lessons learned'})[key]}</dt><dd>{value}</dd></div>)}{Object.entries(study.attribution).map(([key,value]) => <div key={key}><dt>{({diego:'Diego',teammates:'Teammates',ai:'AI assistance',thirdParty:'Third-party components'})[key]}</dt><dd>{value}</dd></div>)}</dl></details>}
     {section.id === 'results' && <MetricCardRow slug={slug} />}
     {section.id === 'evidence' && <EvidenceLinks project={project} />}
-    {section.id === 'built' && project.image && <div className="workspace-media">{[project.image,...(project.gallery || [])].map(image => <figure key={image.src}><ProjectImage image={image} /><figcaption>{image.caption}</figcaption></figure>)}</div>}
+    {section.id === 'built' && project.image && <div className="workspace-media">{project.demoVideo?.src && <figure><ProjectVideo project={project} /><figcaption>{project.demoVideo.caption}</figcaption></figure>}{[project.image,...(project.gallery || [])].map(image => <figure key={image.src}><ProjectImage image={image} /><figcaption>{image.caption}</figcaption></figure>)}</div>}
     {section.id === 'checks' && <EvidenceLinks project={project} />}
   </section>)}</div>;
 }

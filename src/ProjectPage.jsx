@@ -2,7 +2,7 @@ import projects from './content/projects.json';
 import pages from './content/project-pages.json';
 import caseStudies from './content/case-studies.json';
 import engineering from './content/engineering.json';
-import { ProjectImage, TextLink, assetHref, siteHref } from './ProjectMedia';
+import { ProjectImage, ProjectVideo, TextLink, assetHref, siteHref } from './ProjectMedia';
 import ProjectNavigation from './ProjectNavigation';
 
 const sections = ['Overview', 'Problem', 'Solution', 'Architecture', 'Development', 'Results', 'Evidence'];
@@ -28,7 +28,7 @@ function CaseStudy({ study, project, details }) {
       <div className="case-media-groups">{study.media.map(group => {
         const source = group.projectId && projects.find(item => item.id === group.projectId);
         const images = source ? [...(!source.thumbnailOnly ? [source.image] : []), ...(source.gallery || [])].filter(Boolean).filter(image => !group.contains || image.src.includes(group.contains)) : [];
-        return <section key={group.label}><h3>{group.label}</h3>{images.length ? <div className="case-media-grid">{images.map(image => <figure key={image.src}><a href={assetHref(image.src)}><ProjectImage image={image} /></a><figcaption>{image.caption}</figcaption></figure>)}</div> : <p className="case-placeholder">{group.note || 'TODO [MEDIA]: add a verified media asset.'}</p>}</section>;
+        return <section key={group.label}><h3>{group.label}</h3>{group.mediaType === 'video' ? <div className="case-media-grid"><figure>{source?.demoVideo?.src ? <ProjectVideo project={source} /> : source?.image ? <ProjectImage image={source.image} /> : <p className="case-placeholder">{group.note || 'TODO [MEDIA]: add a verified media asset.'}</p>}<figcaption>{source?.demoVideo?.src ? source.demoVideo.caption : source?.image?.caption}</figcaption></figure></div> : images.length ? <div className="case-media-grid">{images.map(image => <figure key={image.src}><a href={assetHref(image.src)}><ProjectImage image={image} /></a><figcaption>{image.caption}</figcaption></figure>)}</div> : <p className="case-placeholder">{group.note || 'TODO [MEDIA]: add a verified media asset.'}</p>}</section>;
       })}</div>
     </section>
   </>;
