@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Arrow, ProjectVideo, TextLink, assetHref, siteHref } from './ProjectMedia';
+import { Arrow, ProjectImage, ProjectVideo, TextLink, assetHref, siteHref } from './ProjectMedia';
 import ContactActions from './ContactActions';
 import site from './content/site.json';
 import projects from './content/projects.json';
@@ -68,7 +68,7 @@ function FeaturedCard({ project }) {
   return (
     <article className="featured-card">
       {project.demoVideo?.src ? <div className="featured-card__image"><ProjectVideo project={project} /></div> : <a className="featured-card__image" href={siteHref(destination)} aria-label={`Read ${project.title} case study`}>
-        <img src={assetHref(project.image.src)} alt={project.image.alt} loading="lazy" width={project.image.width} height={project.image.height} />
+        <ProjectImage image={project.image} sizes="(max-width: 760px) 100vw, 420px" />
       </a>}
       <div className="featured-card__body">
         <p className="featured-card__kind">{project.kind}</p>
@@ -124,6 +124,11 @@ const orderedProjects = site.projectOrder.map(id => projects.find(project => pro
     .filter(Boolean)
     .map((project, index) => ({ ...project, number: String(index + 1).padStart(2, '0') }));
 const flagshipProject = orderedProjects.find(project => project.id === site.flagshipProjectId);
+// NJIT office work leads the home page for recruiters; donor-level data stays unpublished.
+const operationsWork = ['registration-reconciliation', 'pledge-reminders', 'zipheatmap'].map(slug => projectPages.find(entry => entry.slug === slug)).filter(Boolean)
+  .map(entry => ({ ...entry, ...(entry.projectId ? { summary: projects.find(project => project.id === entry.projectId)?.summary } : {}) }));
+// Selected work skips projects the home page already shows above it.
+const selectedWork = orderedProjects.filter(project => project.id !== site.flagshipProjectId && !operationsWork.some(entry => entry.projectId === project.id)).slice(0, site.featuredProjectCount);
 
 const focusOptions = [
   { value: 'about-story', label: 'Business Context', meta: 'The why', controls: 'about-story', description: 'How operations work informs the tools I build.' },
@@ -195,6 +200,12 @@ export default function App({ page = 'home', projectSlug }) {
       </div></header>
       <main id="main" tabIndex={-1}>
         {page === 'project' && <ProjectPage slug={projectSlug} />}
+        {page === 'notfound' && <section className="not-found wrap" aria-labelledby="not-found-title">
+          <p className="eyebrow">404 · Page not found</p>
+          <h1 id="not-found-title">This page isn’t here.</h1>
+          <p>The link may be old or mistyped. Everything in the portfolio is one click away.</p>
+          <div className="hero-actions"><a className="button button--primary" href={siteHref()}>Go to the home page<Arrow /></a><a className="button button--secondary" href={siteHref('work/')}>See all projects</a></div>
+        </section>}
         {page === 'home' && <section className="hero wrap" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow hero-eyebrow">{site.eyebrow}</p>
@@ -214,17 +225,24 @@ export default function App({ page = 'home', projectSlug }) {
             <h2>{capability.title}</h2><p>{capability.description}</p>
           </div>)}
         </section>}
+        {page === 'home' && <section className="operations wrap" aria-labelledby="operations-title">
+          <div className="operations__heading"><p className="eyebrow">NJIT University Advancement</p><h2 id="operations-title">Tools for real office workflows.</h2><p>Internal tools and analysis for the University Advancement office. Donor-level data is not published, so these case studies describe the method and the checks.</p></div>
+          <div className="operations__grid">{operationsWork.map(entry => <article className="operations__card" key={entry.slug}>
+            <h3>{entry.label}</h3><p>{entry.summary}</p>
+            <a className="featured-card__link" href={siteHref(`work/${entry.slug}/`)}>Read the case study<span className="sr-only">: {entry.label}</span></a>
+          </article>)}</div>
+        </section>}
         {page === 'home' && flagshipProject && <section className="flagship wrap" aria-labelledby="flagship-title">
           <div className="flagship__copy">
-            <p className="eyebrow">Featured project</p>
+            <p className="eyebrow">Visual showcase</p>
             <h2 id="flagship-title">{flagshipProject.title}</h2>
             <p>{flagshipProject.summary}</p>
             <p className="flagship__role">{flagshipProject.cardContribution}</p>
             <a className="button button--secondary" href={siteHref(`work/${projectPages.find(item => item.projectId === flagshipProject.id)?.slug}/`)}>Explore the project<Arrow /></a>
           </div>
           <div className="flagship__media">
-            {flagshipProject.demoVideo?.src ? <ProjectVideo project={flagshipProject} /> : <img src={assetHref(flagshipProject.image.src)} alt={flagshipProject.image.alt} width={flagshipProject.image.width} height={flagshipProject.image.height} loading="lazy" />}
-            <div className="flagship__gallery">{(flagshipProject.gallery || []).slice(0, 3).map(image => <a key={image.src} href={assetHref(image.src)} aria-label={`Open ${image.alt}`}><img src={assetHref(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" /></a>)}</div>
+            {flagshipProject.demoVideo?.src ? <ProjectVideo project={flagshipProject} /> : <ProjectImage image={flagshipProject.image} sizes="(max-width: 760px) 100vw, 640px" />}
+            <div className="flagship__gallery">{(flagshipProject.gallery || []).slice(0, 3).map(image => <a key={image.src} href={assetHref(image.src)} aria-label={`Open ${image.alt}`}><ProjectImage image={image} sizes="(max-width: 760px) 33vw, 220px" /></a>)}</div>
           </div>
         </section>}
         {page === 'home' && <section className="home-featured wrap" aria-labelledby="featured-title">
@@ -232,7 +250,7 @@ export default function App({ page = 'home', projectSlug }) {
             <div><p className="eyebrow">Selected work</p><h2 id="featured-title">Projects in practice.</h2><p>A few ways I’ve connected software, data, and people’s work.</p></div>
             <a href={siteHref('work/')} className="featured-all">See all projects</a>
           </div>
-          <div className="featured-grid">{orderedProjects.slice(0, site.featuredProjectCount).map(project => <FeaturedCard key={project.id} project={project} />)}</div>
+          <div className="featured-grid">{selectedWork.map(project => <FeaturedCard key={project.id} project={project} />)}</div>
         </section>}
         {page === 'home' && <section className="home-next wrap" aria-label="More about Diego">
           <div><p className="eyebrow">The work behind the work</p><h2>Curious about the person behind the projects?</h2></div>

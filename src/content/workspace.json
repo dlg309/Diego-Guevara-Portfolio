@@ -1,25 +1,8 @@
 {
   "projects": [
     {
-      "slug": "echo-mountain",
-      "icon": "◇",
-      "metrics": [
-        [
-          "124/124",
-          "Source-reported PlayMode checks",
-          "December 5 QA record; not rerun here"
-        ],
-        [
-          "Windows",
-          "Recorded build and UI check",
-          "See pinned source QA for scope"
-        ],
-        [
-          "Pending",
-          "Physical riding feel review",
-          "Not established by automated fixtures"
-        ]
-      ]
+      "slug": "registration-reconciliation",
+      "icon": "⇄"
     },
     {
       "slug": "pledge-reminders",
@@ -43,8 +26,29 @@
       ]
     },
     {
-      "slug": "registration-reconciliation",
-      "icon": "⇄"
+      "slug": "zipheatmap",
+      "icon": "◎"
+    },
+    {
+      "slug": "echo-mountain",
+      "icon": "◇",
+      "metrics": [
+        [
+          "124/124",
+          "Source-reported PlayMode checks",
+          "December 5 QA record; not rerun here"
+        ],
+        [
+          "Windows",
+          "Recorded build and UI check",
+          "See pinned source QA for scope"
+        ],
+        [
+          "Pending",
+          "Physical riding feel review",
+          "Not established by automated fixtures"
+        ]
+      ]
     },
     {
       "slug": "tempo-ai",
@@ -91,10 +95,6 @@
     {
       "slug": "alpfa-points",
       "icon": "☆"
-    },
-    {
-      "slug": "zipheatmap",
-      "icon": "◎"
     },
     {
       "slug": "echo-mountain-v1",

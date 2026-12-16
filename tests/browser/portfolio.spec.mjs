@@ -12,10 +12,10 @@ test('Work reference workspace switches project data and keeps direct routes', a
   await expect(page.getByRole('heading',{level:1})).toHaveText('Projects with Purpose');
   await expect(page.locator('.workspace-tabs button')).toHaveCount(projectPages.length);
   await expect(page.locator('.workspace-tabs button strong')).toHaveText(projectPages.map(item => item.label));
-  await expect(page.locator('.workspace-tab-icon')).toHaveText(['◇', '⌘', '⇄', '≋', '▦', '☆', '◎', '◇', '❖', '✂︎']);
+  await expect(page.locator('.workspace-tab-icon')).toHaveText(['⇄', '⌘', '◎', '◇', '≋', '▦', '☆', '◇', '❖', '✂︎']);
   await expect(page.locator('.nav-link')).toHaveText(['Home','Work','Experience','Background','Contact']);
   await expect(page.locator('.brand small')).toHaveText('BUSINESS + TECHNOLOGY');
-  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Echo Mountain V3');
+  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Registration Reconciliation');
   await page.locator('.workspace-tabs button').filter({hasText:'Tempo AI'}).click();
   await expect(page.locator('.workspace-project-heading h2')).toHaveText('Tempo AI');
   await expect(page).toHaveURL(/project=tempo-ai/);
@@ -62,7 +62,7 @@ test('project and process navigation remain separate and reachable while scrolli
     await page.evaluate(() => window.scrollTo({ top: 1100, behavior: 'instant' }));
     const rail = page.locator('.project-page__rail');
     await expect(rail).toHaveCSS('position', 'sticky');
-    await expect(page.getByRole('navigation', { name: 'Core projects' }).getByRole('link')).toHaveCount(6);
+    await expect(page.getByRole('navigation', { name: 'Core projects' }).getByRole('link')).toHaveCount(7);
     await expect.poll(() => rail.evaluate(node => {
       const rect = node.getBoundingClientRect();
       return rect.top >= 0 && rect.bottom <= innerHeight - 15;
@@ -77,8 +77,8 @@ test('project and process navigation remain separate and reachable while scrolli
     await page.getByRole('navigation', { name: 'Core projects' }).getByRole('link', { name: 'Tempo AI' }).click();
     await expect(page).toHaveURL(/\/work\/tempo-ai\/$/);
     await page.getByRole('button', { name: /Earlier work & coursework/ }).click();
-    await page.getByRole('navigation', { name: 'Earlier work and coursework' }).getByRole('link', { name: 'ZipHeatMap' }).click();
-    await expect(page).toHaveURL(/\/work\/zipheatmap\/$/);
+    await page.getByRole('navigation', { name: 'Earlier work and coursework' }).getByRole('link', { name: 'Echo Mountain V1' }).click();
+    await expect(page).toHaveURL(/\/work\/echo-mountain-v1\/$/);
     expect(await noOverflow(page)).toBe(true);
   }
   for (const width of [390, 768]) {
@@ -115,16 +115,16 @@ test('case deep links and V1/V3 distinctions stay honest', async ({ page }) => {
 
 test('V3 gameplay plays inline in the card and case study, with image fallback elsewhere', async ({ page, request }) => {
   await page.goto('./');
-  const videoCard = page.locator('.featured-card').filter({ hasText: 'Echo Mountain V3' });
+  const videoCard = page.locator('.flagship');
   const cardVideo = videoCard.locator('video');
   await expect(cardVideo).toHaveAttribute('controls', '');
   await expect(cardVideo).toHaveAttribute('playsinline', '');
   await expect(cardVideo).toHaveAttribute('aria-label', 'Echo Mountain V3 gameplay demo');
-  await expect(cardVideo).toHaveAttribute('src', /echo%20mt%20demo%20video\.mp4$|echo mt demo video\.mp4$/);
+  await expect(cardVideo).toHaveAttribute('src', /echo-v3-demo\.mp4$/);
   await expect(cardVideo).toHaveAttribute('poster', /echo-v3-high-traverse\.jpg$/);
   await expect(cardVideo.locator('track')).toHaveCount(0);
   expect((await request.get(new URL(await cardVideo.getAttribute('src'), page.url()).href)).ok()).toBe(true);
-  const imageCard = page.locator('.featured-card').filter({ hasText: 'ZipHeatMap' });
+  const imageCard = page.locator('.featured-card').filter({ hasText: 'Tempo' });
   await expect(imageCard.locator('video')).toHaveCount(0);
   await expect(imageCard.locator('.featured-card__image img')).toBeVisible();
 
@@ -147,7 +147,7 @@ test('Work selector shows the V3 video beside its summary and an image fallback 
   await expect(preview.locator('video')).toHaveAttribute('controls', '');
   await expect(preview.locator('video')).toHaveAttribute('playsinline', '');
   await expect(preview.locator('video')).toHaveAttribute('poster', /echo-v3-high-traverse\.jpg$/);
-  await expect(preview.locator('video')).toHaveAttribute('src', /echo mt demo video\.mp4$/);
+  await expect(preview.locator('video')).toHaveAttribute('src', /echo-v3-demo\.mp4$/);
   await expect(preview.locator('video track')).toHaveCount(0);
   await expect(preview.locator('img')).toHaveCount(0);
   await page.locator('.workspace-tabs button').filter({ hasText: 'ZipHeatMap' }).click();
@@ -482,7 +482,7 @@ test('Back to top returns to the top and leaves no hash behind', async ({ page }
 });
 
 test('small links meet the 24px target size and role changes announce once', async ({ page }) => {
-  await page.goto('./work/');
+  await page.goto('./work/?project=tempo-ai');
   for (const selector of ['.workspace-evidence a', '.workspace-project-links a', '.brand']) {
     const box = await page.locator(selector).first().boundingBox();
     expect(box.height, selector).toBeGreaterThanOrEqual(24);
@@ -530,4 +530,42 @@ test('Group Customer Studio links its live demo from the project description', a
   const images = page.locator('#evidence .case-media-grid img');
   await expect(images).toHaveCount(4);
   for (const image of await images.all()) await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
+});
+
+test('the first painted frame already shows the page and motion respects reduced motion', async ({ page }) => {
+  await page.addInitScript(() => requestAnimationFrame(() => { window.firstFrameHasMain = !!document.getElementById('main'); }));
+  await page.goto('./work/');
+  expect(await page.evaluate(() => window.firstFrameHasMain)).toBe(true);
+  expect(await page.locator('script[type="module"]').evaluateAll(scripts => scripts.every(script => script.getAttribute('blocking') === 'render'))).toBe(true);
+  const motion = () => page.evaluate(() => ({
+    progress: getComputedStyle(document.querySelector('.site-header'), '::after').animationName,
+    transitionName: getComputedStyle(document.querySelector('.site-header')).viewTransitionName,
+  }));
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  expect(await motion()).toEqual({ progress: 'scroll-progress', transitionName: 'site-header' });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await motion()).toEqual({ progress: 'none', transitionName: 'none' });
+});
+
+test('home leads with NJIT office work and keeps Echo Mountain as the visual showcase', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('.operations__card h3')).toHaveText(['Registration Reconciliation', 'Pledge Reminder Automation', 'ZipHeatMap']);
+  await expect(page.locator('.flagship .eyebrow')).toHaveText('Visual showcase');
+  const order = await page.locator('#main > section').evaluateAll(sections => sections.map(section => section.className.split(' ')[0]));
+  expect(order.indexOf('operations')).toBeLessThan(order.indexOf('flagship'));
+  const featured = await page.locator('.featured-card h3').allTextContents();
+  expect(featured).toHaveLength(3);
+  expect(featured).not.toContain('ZipHeatMap');
+  expect(featured).not.toContain('Echo Mountain V3');
+  await page.locator('.operations__card').first().getByRole('link').click();
+  await expect(page).toHaveURL(/\/work\/registration-reconciliation\/$/);
+  await expect(page.locator('.project-directory nav[aria-label="Core projects"] a').first()).toHaveText('Registration Reconciliation');
+});
+
+test('the branded 404 page links back into the portfolio', async ({ page }) => {
+  await page.goto('./404.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page isn’t here.');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await page.getByRole('link', { name: 'See all projects' }).click();
+  await expect(page).toHaveURL(/\/work\/$/);
 });

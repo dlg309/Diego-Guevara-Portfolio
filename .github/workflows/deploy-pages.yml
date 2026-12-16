@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,6 +27,8 @@ jobs:
         run: npm ci
       - name: Check content and assets
         run: npm run check
+      - name: Lint JavaScript and CSS
+        run: npm run lint
       - name: Run tests
         run: |
           jq --version
@@ -41,6 +43,11 @@ jobs:
         run: npm run build
       - name: Enforce bundle size budgets
         run: npm run size
+      # A browser bug must not reach the live site.
+      - name: Install browser for end-to-end tests
+        run: npx playwright install --with-deps chromium
+      - name: Run browser and accessibility tests
+        run: npm run test:browser
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload site

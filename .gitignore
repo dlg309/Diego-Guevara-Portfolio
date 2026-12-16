@@ -28,3 +28,5 @@ docs/echo-mountain/
 # Generated browser test output.
 playwright-report/
 test-results/
+lighthouse-report/
+.lighthouseci/
