@@ -124,6 +124,11 @@ const orderedProjects = site.projectOrder.map(id => projects.find(project => pro
     .filter(Boolean)
     .map((project, index) => ({ ...project, number: String(index + 1).padStart(2, '0') }));
 const flagshipProject = orderedProjects.find(project => project.id === site.flagshipProjectId);
+// NJIT office work leads the home page for recruiters; donor-level data stays unpublished.
+const operationsWork = ['registration-reconciliation', 'pledge-reminders', 'zipheatmap'].map(slug => projectPages.find(entry => entry.slug === slug)).filter(Boolean)
+  .map(entry => ({ ...entry, ...(entry.projectId ? { summary: projects.find(project => project.id === entry.projectId)?.summary } : {}) }));
+// Selected work skips projects the home page already shows above it.
+const selectedWork = orderedProjects.filter(project => project.id !== site.flagshipProjectId && !operationsWork.some(entry => entry.projectId === project.id)).slice(0, site.featuredProjectCount);
 
 const focusOptions = [
   { value: 'about-story', label: 'Business Context', meta: 'The why', controls: 'about-story', description: 'How operations work informs the tools I build.' },
@@ -214,9 +219,16 @@ export default function App({ page = 'home', projectSlug }) {
             <h2>{capability.title}</h2><p>{capability.description}</p>
           </div>)}
         </section>}
+        {page === 'home' && <section className="operations wrap" aria-labelledby="operations-title">
+          <div className="operations__heading"><p className="eyebrow">NJIT University Advancement</p><h2 id="operations-title">Tools for real office workflows.</h2><p>Internal tools and analysis for the University Advancement office. Donor-level data is not published, so these case studies describe the method and the checks.</p></div>
+          <div className="operations__grid">{operationsWork.map(entry => <article className="operations__card" key={entry.slug}>
+            <h3>{entry.label}</h3><p>{entry.summary}</p>
+            <a className="featured-card__link" href={siteHref(`work/${entry.slug}/`)}>Read the case study<span className="sr-only">: {entry.label}</span></a>
+          </article>)}</div>
+        </section>}
         {page === 'home' && flagshipProject && <section className="flagship wrap" aria-labelledby="flagship-title">
           <div className="flagship__copy">
-            <p className="eyebrow">Featured project</p>
+            <p className="eyebrow">Visual showcase</p>
             <h2 id="flagship-title">{flagshipProject.title}</h2>
             <p>{flagshipProject.summary}</p>
             <p className="flagship__role">{flagshipProject.cardContribution}</p>
@@ -232,7 +244,7 @@ export default function App({ page = 'home', projectSlug }) {
             <div><p className="eyebrow">Selected work</p><h2 id="featured-title">Projects in practice.</h2><p>A few ways I’ve connected software, data, and people’s work.</p></div>
             <a href={siteHref('work/')} className="featured-all">See all projects</a>
           </div>
-          <div className="featured-grid">{orderedProjects.slice(0, site.featuredProjectCount).map(project => <FeaturedCard key={project.id} project={project} />)}</div>
+          <div className="featured-grid">{selectedWork.map(project => <FeaturedCard key={project.id} project={project} />)}</div>
         </section>}
         {page === 'home' && <section className="home-next wrap" aria-label="More about Diego">
           <div><p className="eyebrow">The work behind the work</p><h2>Curious about the person behind the projects?</h2></div>
