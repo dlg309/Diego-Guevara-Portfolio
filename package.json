@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "node scripts/check-content.mjs",
-    "lint": "eslint . && stylelint \"src/**/*.css\" \"layout-options/*.css\"",
+    "lint": "eslint . && stylelint \"src/**/*.css\"",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "playwright test",
     "assets:generate": "node scripts/generate-public-assets.mjs",

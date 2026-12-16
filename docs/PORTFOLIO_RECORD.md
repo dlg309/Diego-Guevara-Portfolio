@@ -174,3 +174,12 @@ Diego's roadmap from the review: keep the stack and the navy look, CSS-only moti
 - **Checks:** `npm run lint` (ESLint with react-hooks and jsx-a11y; Stylelint with correctness rules only), Lighthouse CI on pull requests and `main` (`lighthouserc.json`: performance 85+, other categories 95+), and the Pages deploy now runs lint and the Playwright suite before publishing.
 
 Follow-ups: the V3 demo has no captions track (the lint rule is disabled on that one line with a note); the hero headline, the Harbor Helpers wording and the conflicting facts listed earlier still need Diego's decision. Hosting stays on GitHub Pages; the video is now under Cloudflare Pages' 25 MiB file limit if that move happens later.
+
+## 2026-12-16: theme, shared page headers, cleanup (Diego's second round)
+
+- Removed the "Layout experiments" home section and the `/layout-options/` page at Diego's request.
+- Work, Experience and Background share one page header (`src/PageHero.jsx`): a small line icon beside the title. Experience and Background lost the old boxed serif header and its diagram; Experience's duplicate role-chip selector is gone (the role rail does the same job), Background keeps its focus selector.
+- Theme (Diego chose "navy + teal, lighter sections"): one teal accent (`--page-accent: #5eead4`) for eyebrows, links, active states, icons and the progress bar; lighter slate panels for the NJIT section, skills, hobbies and At a Glance.
+- Hero headline is now "I build practical software for real business workflows." (Diego's pick); the intro's second sentence that repeated it was folded into the first, and the home share description matches.
+- Project renamed "ALPFA NJIT Chapter App" (was "ALPFA Points System" / "ALPFA NJIT App"); the URL stays `/work/alpfa-points/`. Résumé files were not changed.
+- Harbor Helpers wording now matches the public demo (simulated authentication, demo accounts, planner, weekly calendar, data kept in the browser until reset), per the Group-Customer-Studio README and `docs/index.html`.

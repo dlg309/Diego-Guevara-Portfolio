@@ -1,8 +1,8 @@
 {
   "name": "Diego Guevara",
   "eyebrow": "NJIT · BUSINESS & INFORMATION SYSTEMS",
-  "headline": "Building technology that solves real problems.",
-  "intro": "I'm a Business & Information Systems student at NJIT focused on software engineering, business process automation, and applied AI. I build practical technology solutions that connect organizational needs with reliable systems and measurable results.",
+  "headline": "I build practical software for real business workflows.",
+  "intro": "I'm a Business & Information Systems student at NJIT focused on software engineering, business process automation, and applied AI, connecting organizational needs with reliable systems and measurable results.",
   "capabilities": [
     { "title": "Business Understanding", "description": "Identify operational problems." },
     { "title": "Software Engineering", "description": "Develop reliable solutions." },
