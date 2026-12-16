@@ -183,3 +183,7 @@ Follow-ups: the V3 demo has no captions track (the lint rule is disabled on that
 - Hero headline is now "I build practical software for real business workflows." (Diego's pick); the intro's second sentence that repeated it was folded into the first, and the home share description matches.
 - Project renamed "ALPFA NJIT Chapter App" (was "ALPFA Points System" / "ALPFA NJIT App"); the URL stays `/work/alpfa-points/`. Résumé files were not changed.
 - Harbor Helpers wording now matches the public demo (simulated authentication, demo accounts, planner, weekly calendar, data kept in the browser until reset), per the Group-Customer-Studio README and `docs/index.html`.
+
+## 2026-12-16: Graphite + Ice Blue palette (Diego's spec)
+
+Colour-only change; layout, content, typography and behaviour are unchanged. Tokens: `--bg` #17181B (page and header, both states, faint divider kept), `--surface` #222831, `--surface-raised` #2B323D, `--text` #F5F7FA, `--muted` #CBD5E1, `--accent` #93C5FD (links, active nav, focus outlines, labels, primary buttons), `--accent-strong` #BCDFFF (primary hover), `--ink` #061933 (primary button text), `--line-soft` rgba(255,255,255,.145) for decorative dividers and `--line`/`--silver-border` #767F8C for interactive boundaries (3.75:1 on the page, 3.13:1 on cards). The home hero and page headers use a localized #0C2649 glow from the upper right. Teal accents and the navy panel colours were replaced; the Contact availability greens, images, videos and the hero landscape artwork were kept. Theme-color meta is #17181B.
