@@ -83,7 +83,7 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         notfound: resolve(import.meta.dirname, '404.html'),
-        ...Object.fromEntries(['', 'work', 'case-studies', 'background', 'experience', 'contact', 'layout-options'].map(page => [page || 'home', resolve(import.meta.dirname, page, 'index.html')])),
+        ...Object.fromEntries(['', 'work', 'case-studies', 'background', 'experience', 'contact'].map(page => [page || 'home', resolve(import.meta.dirname, page, 'index.html')])),
         ...Object.fromEntries(projectPages.map(page => [`project-${page.slug}`, resolve(import.meta.dirname, 'work', page.slug, 'index.html')])),
       },
     },

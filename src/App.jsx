@@ -7,6 +7,7 @@ import projects from './content/projects.json';
 import { setupScrollReveals } from './scrollReveals';
 import { reducedMotion, setupPageScroll } from './pageScroll';
 import SectionHeader from './SectionHeader';
+import PageHero from './PageHero';
 import ProjectPage from './ProjectPage';
 import WorkHub from './WorkHub';
 import projectPages from './content/project-pages.json';
@@ -145,7 +146,6 @@ function backToTop(event) {
 export default function App({ page = 'home', projectSlug }) {
   const [selectedRoleIndex, setSelectedRoleIndex] = useState(0);
   const [backgroundFocus, setBackgroundFocus] = useState('about-story');
-  const roleOptions = site.experience.map((item, index) => ({ value: index, label: item.title, meta: item.dates, controls: 'role-detail', description: `${item.organization} · ${item.dates}` }));
   const selectFocus = value => {
     setBackgroundFocus(value);
     document.getElementById(value)?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
@@ -253,20 +253,21 @@ export default function App({ page = 'home', projectSlug }) {
           <div className="featured-grid">{selectedWork.map(project => <FeaturedCard key={project.id} project={project} />)}</div>
         </section>}
         {page === 'home' && <section className="home-next wrap" aria-label="More about Diego">
-          <div><p className="eyebrow">The work behind the work</p><h2>Curious about the person behind the projects?</h2></div>
+          <div><p className="eyebrow">The work behind the work</p><h2>Want the fuller picture?</h2></div>
           <div><p>I support University Advancement operations at NJIT and build tools that help make information easier to use.</p><div className="home-next__links"><a className="button button--secondary" href={siteHref('background/')}>About me</a><a className="button button--secondary" href={siteHref('experience/')}>Experience</a></div></div>
         </section>}
-        {page === 'home' && <section className="layout-preview wrap" aria-labelledby="layout-preview-title"><div><p className="eyebrow">Layout experiments</p><h2 id="layout-preview-title">Two ways to explore.</h2><p>The same work and experience, with a different starting point.</p></div><div className="layout-preview-links"><a className="button button--secondary" href={siteHref('layout-options/?view=cards')}>Projects first<Arrow /></a><a className="button button--secondary" href={siteHref('layout-options/?view=index')}>Experience first<Arrow /></a></div></section>}
         {page === 'work' && <WorkHub />}
+        {page === 'background' && <PageHero icon="background" id="about-title" title="The person behind the projects." description="Business context, hands-on building, and the interests that keep me curious." />}
         {page === 'background' && <section className="section wrap" id="about" aria-labelledby="about-title">
-          <SectionHeader label="BACKGROUND & APPROACH" visual="background" title="The person behind the projects." id="about-title" description="Business context, hands-on building, and the interests that keep me curious." widgetLabel="Approach focus" options={focusOptions} selected={backgroundFocus} onSelect={selectFocus} />
+          <SectionHeader widgetLabel="Approach focus" options={focusOptions} selected={backgroundFocus} onSelect={selectFocus} />
           <div className="background-grid">
             <article id="about-story" className={`about-copy${backgroundFocus === 'about-story' ? ' background-card--selected' : ''}`}><p className="eyebrow">My story</p><h2>From the workflow to the build.</h2><p className="lead">{site.about}</p><p>{site.aboutDetail}</p><h3 className="small-heading">What I’m exploring</h3><ul className="interest-list">{site.interests.map(interest => <li key={interest}>{interest}</li>)}</ul></article>
             <div className={`approach-content${backgroundFocus === 'approach' ? ' background-card--selected' : ''}`} id="approach"><p className="eyebrow">My approach</p><h2>Engineering Approach</h2><div className="principles">{[['Business discovery', 'Understand the problem and its organizational impact.'], ['Research', 'Investigate reliable technical approaches.'], ['Specification', 'Define requirements and acceptance criteria.'], ['Implementation', 'Develop solutions using appropriate tools and AI agents.'], ['Verification', 'Review, test, and validate system behavior.'], ['Delivery', 'Document outcomes and preserve knowledge.']].map(([title, description], index) => <div key={title}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{description}</p></div>)}</div><p className="approach-summary">Across projects, I compare trade-offs against the workflow, then check results with available tests and evidence before describing their impact.</p></div>
           </div>
           <section className={`hobbies-block${backgroundFocus === 'hobbies' ? ' background-card--selected' : ''}`} id="hobbies" aria-labelledby="hobbies-title"><p className="eyebrow">Outside work</p><h2 id="hobbies-title">What keeps me curious</h2><ul className="hobby-list">{site.hobbies.map(hobby => <li key={hobby}>{hobby}</li>)}</ul></section>
         </section>}
-        {page === 'experience' && <section className="section wrap" id="experience" aria-labelledby="experience-title"><SectionHeader label="EXPERIENCE & INVOLVEMENT" visual="experience" title="Where I’ve put the work to use." id="experience-title" description="Choose a role to see the responsibilities, deliverables, and documented results." widgetLabel="Role selector" options={roleOptions} selected={selectedRoleIndex} onSelect={setSelectedRoleIndex} /><ExperienceTimeline items={site.experience} selectedIndex={selectedRoleIndex} onSelect={setSelectedRoleIndex} /><div className="skills-area"><h2>Skills used in projects and coursework</h2><SkillGroups groups={site.skillGroups} /></div><CredentialsAndInvolvement items={site.credentialsAndInvolvement} /></section>}
+        {page === 'experience' && <PageHero icon="experience" id="experience-title" title="Where I’ve put the work to use." description="Roles in operations, service and civic work, with the responsibilities, deliverables and documented results for each." />}
+        {page === 'experience' && <section className="section wrap" id="experience" aria-labelledby="experience-title"><ExperienceTimeline items={site.experience} selectedIndex={selectedRoleIndex} onSelect={setSelectedRoleIndex} /><div className="skills-area"><h2>Skills used in projects and coursework</h2><SkillGroups groups={site.skillGroups} /></div><CredentialsAndInvolvement items={site.credentialsAndInvolvement} /></section>}
         {page === 'contact' && <section className="section contact wrap" id="contact" aria-labelledby="contact-title">
           <header className="contact-hero">
             <div className="contact-hero__meta"><span className="contact-hero__label"><span aria-hidden="true">●</span> CONTACT</span><span className="contact-hero__availability"><span aria-hidden="true">●</span> Available for opportunities · EST</span></div>

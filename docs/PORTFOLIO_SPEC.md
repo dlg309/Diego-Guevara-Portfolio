@@ -4,7 +4,7 @@ Current implementation contract. Historical decisions and checks are in [the pro
 
 ## Pages and routes
 
-The top navigation order is Home `/`, Work `/work/`, Experience `/experience/`, Background `/background/`, Contact `/contact/`. The site also provides `/layout-options/` and the legacy `/case-studies/` redirect. `src/main.jsx` redirects old homepage fragments and the old case-study fragment to Work. The site deploys beneath `/Diego-Guevara-Portfolio/` on GitHub Pages; `siteHref` generates relative site URLs.
+The top navigation order is Home `/`, Work `/work/`, Experience `/experience/`, Background `/background/`, Contact `/contact/`. The site also provides the legacy `/case-studies/` redirect. The `/layout-options/` comparison page was removed on 2026-12-16 at Diego's request. `src/main.jsx` redirects old homepage fragments and the old case-study fragment to Work. The site deploys beneath `/Diego-Guevara-Portfolio/` on GitHub Pages; `siteHref` generates relative site URLs.
 
 Dedicated routes are defined in `src/content/project-pages.json`, rendered by `src/ProjectPage.jsx`, and emitted through `vite.config.js` plus each `work/{slug}/index.html`:
 

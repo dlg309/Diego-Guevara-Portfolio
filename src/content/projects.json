@@ -122,7 +122,7 @@
     ],
     "kind": "Collaborative · Mobile app",
     "status": "In development",
-    "title": "ALPFA NJIT App",
+    "title": "ALPFA NJIT Chapter App",
     "summary": "A chapter mobile app for finding events, meeting the E-Board, and sharing photos.",
     "role": "E-Board content updates and app support",
     "scope": "Collaborative chapter app",
@@ -676,7 +676,7 @@
       },
       {
         "title": "Status and limitations",
-        "text": "The public GitHub Pages walkthrough is a browser-only simulation with fictional data. Customer and admin are selectable views, not password-protected accounts; data stays in one browser tab and resets on Start fresh, tab close, or 30 minutes of inactivity. The original Flask/SQLite app runs locally and retains its transaction and persistence checks. Human usability review and simulated acceptance remain pending."
+        "text": "The public GitHub Pages demo is a browser-only simulation with fictional data and simulated authentication. Visitors sign in with a public demo account or register a fictional volunteer account. Volunteers plan shifts and follow decisions in My Requests; coordinators work from a weekly calendar and request queue. Demo data stays in that browser until Reset demo or the browser data is cleared. The original Flask/SQLite app runs locally and retains its transaction and persistence checks. Human usability review and simulated acceptance remain pending."
       }
     ],
     "links": [

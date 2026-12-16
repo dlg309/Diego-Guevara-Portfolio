@@ -205,17 +205,24 @@ test('silver controls and editorial contact stay consistent at mobile, tablet, a
   }
 });
 
-test('editorial headers show all work and sync role and background focus', async ({ page }) => {
+test('page headers share one style and the role rail and background focus work', async ({ page }) => {
+  for (const [path, icon] of [['./work/', 'work'], ['./experience/', 'experience'], ['./background/', 'background']]) {
+    await page.goto(path);
+    await expect(page.locator('.page-hero h1'), icon).toHaveCount(1);
+    await expect(page.locator('.page-hero__icon svg'), icon).toBeVisible();
+  }
+  const accents = {};
+  for (const path of ['./work/', './experience/', './background/', './contact/']) {
+    await page.goto(path);
+    accents[path] = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--page-accent').trim());
+  }
+  expect(new Set(Object.values(accents))).toEqual(new Set(['#5eead4']));
   await page.goto('./experience/');
   const experience = page.locator('#experience');
-  const roles = experience.locator('.section-header__choice');
-  await roles.nth(1).focus();
-  await page.keyboard.press('Enter');
-  await expect(roles.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(experience.locator('.section-header__choice')).toHaveCount(0);
+  await experience.locator('.role-choice').nth(1).click();
   await expect(experience.locator('#role-detail h2')).toHaveText('Waiter');
   await expect(experience.locator('.role-choice').nth(1)).toHaveAttribute('aria-pressed', 'true');
-  await experience.locator('.role-choice').nth(2).click();
-  await expect(roles.nth(2)).toHaveAttribute('aria-pressed', 'true');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
   await page.goto('./background/');
@@ -232,7 +239,7 @@ test('editorial headers show all work and sync role and background focus', async
 test('scroll reveals, keyboard focus, live reduced motion, and theme contrast', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('./');
-  const lastCard = page.locator('.layout-preview');
+  const lastCard = page.locator('.home-next');
   await expect(lastCard).toHaveClass(/reveal-pending/);
   await lastCard.getByRole('link').first().focus();
   await expect(lastCard).not.toHaveClass(/reveal-pending/);
@@ -333,47 +340,6 @@ test('header transition stays stable around the scroll threshold', async ({ page
   await expect(page.getByRole('heading', { level: 1 })).toContainText('The person behind the projects.');
 });
 
-test('layout options reorder the same content and keep required links', async ({ page, request }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('./');
-  await expect(page.getByRole('link', { name: 'Projects first' })).toHaveAttribute('href', './layout-options/?view=cards');
-  await expect(page.getByRole('link', { name: 'Experience first' })).toHaveAttribute('href', './layout-options/?view=index');
-  await page.goto('./layout-options/?view=cards');
-  const headings = await page.locator('#projects h3').allTextContents();
-  expect(headings).toHaveLength(site.projectOrder.length);
-  await expect(page.locator('#layout-sections > :first-child')).toHaveAttribute('id', 'projects-section');
-  await expect(page.getByRole('link', { name: 'GitHub profile' })).toHaveAttribute('href', site.github);
-  await expect(page.getByRole('link', { name: 'LinkedIn profile' })).toHaveAttribute('href', site.linkedin);
-  await expect(page.getByRole('link', { name: 'Portfolio repository' })).toHaveAttribute('href', site.portfolioRepo);
-  const resume = page.getByRole('link', { name: 'Open résumé (PDF)' });
-  const response = await request.get(new URL(await resume.getAttribute('href'), page.url()).href);
-  expect(response.ok()).toBe(true);
-  const projectLinks = await page.locator('#projects .project-links a').evaluateAll(links => links.map(link => [link.textContent, link.href]));
-  const facts = await page.locator('#experience-list, #credentials-list, #skills-list').allTextContents();
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  await page.getByRole('button', { name: 'Experience first' }).focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('#projects')).toHaveClass(/index/);
-  await expect(page.getByRole('button', { name: 'Experience first' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#layout-sections > :first-child')).toHaveAttribute('id', 'experience-section');
-  await expect(page).toHaveURL(/view=index/);
-  await page.reload();
-  await expect(page.locator('#layout-sections > :first-child')).toHaveAttribute('id', 'experience-section');
-  expect(await page.locator('#projects h3').allTextContents()).toEqual(headings);
-  expect(await page.locator('#projects .project-links a').evaluateAll(links => links.map(link => [link.textContent, link.href]))).toEqual(projectLinks);
-  expect(await page.locator('#experience-list, #credentials-list, #skills-list').allTextContents()).toEqual(facts);
-  await expect(page.locator('#projects .project-links a').first()).toHaveAttribute('href', `../work/#${site.projectOrder[0]}`);
-  await expect(page.locator('#group-section')).toContainText('pending project evidence');
-  await page.getByRole('link', { name: 'Projects', exact: true }).click();
-  await expect(page).toHaveURL(/#projects-section$/);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-  if (page.viewportSize().width > 760) {
-    await page.setViewportSize({ width: 768, height: 900 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  }
-});
-
 test('experience timeline and background stay usable at mobile and desktop sizes', async ({ page }) => {
   for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
     await page.setViewportSize(viewport);
@@ -408,9 +374,6 @@ test('experience timeline and background stay usable at mobile and desktop sizes
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
-    await page.goto('./layout-options/');
-    await expect(page.locator('.masthead nav a')).toHaveText(['Home', 'Work', 'Experience', 'Background', 'Contact']);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
 
@@ -491,7 +454,7 @@ test('small links meet the 24px target size and role changes announce once', asy
   expect((await page.locator('.featured-all').boundingBox()).height).toBeGreaterThanOrEqual(44);
   for (const path of ['./experience/', './background/']) {
     await page.goto(path);
-    await expect(page.locator('main [aria-live]'), path).toHaveCount(1);
+    await expect(page.locator('main [aria-live]'), path).toHaveCount(path === './experience/' ? 0 : 1);
   }
 });
 

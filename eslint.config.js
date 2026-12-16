@@ -7,7 +7,7 @@ export default [
   { ignores: ['dist/', 'docs/', 'private/', 'playwright-report/', 'test-results/'] },
   js.configs.recommended,
   {
-    files: ['src/**/*.{js,jsx}', 'layout-options/*.js'],
+    files: ['src/**/*.{js,jsx}'],
     languageOptions: { globals: globals.browser, parserOptions: { ecmaFeatures: { jsx: true } } },
     plugins: { 'react-hooks': reactHooks, 'jsx-a11y': jsxA11y },
     rules: {

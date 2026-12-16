@@ -28,7 +28,7 @@
   { "slug": "echo-mountain", "projectId": "echo-mountain-v3", "label": "Echo Mountain V3" },
   { "slug": "tempo-ai", "projectId": "tempo", "label": "Tempo AI" },
   { "slug": "customer-studio", "projectId": "harbor-helpers", "label": "Group Customer Studio" },
-  { "slug": "alpfa-points", "projectId": "alpfa", "label": "ALPFA Points System" },
+  { "slug": "alpfa-points", "projectId": "alpfa", "label": "ALPFA NJIT Chapter App" },
   { "slug": "echo-mountain-v1", "projectId": "echo-mountain", "label": "Echo Mountain V1" },
   { "slug": "personal-portfolio", "projectId": "personal-portfolio", "label": "Personal Portfolio" },
   { "slug": "rps", "projectId": "rps", "label": "Rock, Paper, Scissors" }

@@ -153,11 +153,11 @@
     "architecture": [
       "Volunteer form → pending request → coordinator review",
       "Flask rules + SQLite transaction → status/history",
-      "Receipt → decision display; Pages demo → tab-local simulation"
+      "Receipt → decision display; Pages demo → browser-only simulation with demo accounts"
     ],
     "development": "The portfolio record describes Diego's Part B coordinator workflow and integration work, with coding-agent assistance. It attributes intake/validation to Anabhayan and receipts/history to Jasdeep; confirm those names against the team record before release.",
     "results": "The dated portfolio record reports 73 integrated local tests and four demo rule checks, not rerun here. TODO [VERIFY METRIC]: confirm the source run and current branch status before presenting these as current results. Human usability and access-control acceptance remain open.",
-    "measurement": "docs/PORTFOLIO_RECORD.md records the historical test account and portfolio checks; the public demo uses fictional, tab-local data.",
+    "measurement": "docs/PORTFOLIO_RECORD.md records the historical test account and portfolio checks; the public demo uses fictional data stored in the visitor's browser.",
     "attribution": {
       "diego": "Coordinator dashboard, capacity and decision rules, transaction/history integration, and checks with documented AI assistance.",
       "teammates": "Portfolio record attributes intake/validation to Anabhayan and receipts/history to Jasdeep. TODO [VERIFY]: obtain teammate confirmation for final wording.",

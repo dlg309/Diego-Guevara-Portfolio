@@ -2,7 +2,7 @@ import { siteHref } from './ProjectMedia';
 import pages from './content/project-pages.json';
 
 const landmarks = [
-  { id: 'alpfa', x: 155, y: 160, label: 'ALPFA NJIT App' },
+  { id: 'alpfa', x: 155, y: 160, label: 'ALPFA NJIT Chapter App' },
   { id: 'zipheatmap', x: 445, y: 165, label: 'ZipHeatMap' },
   { id: 'tempo', x: 125, y: 365, label: 'Tempo' },
   { id: 'echo-mountain-v3', x: 455, y: 365, label: 'Echo Mountain V3' },
