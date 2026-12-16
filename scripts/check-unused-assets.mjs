@@ -14,6 +14,9 @@ const content = (await Promise.all([...sources, 'index.html'].map(path => readFi
 const hostFiles = new Set(['_headers', 'robots.txt', 'sitemap.xml', '.nojekyll', 'CNAME']);
 const unused = (await files('public')).filter(path => {
   const asset = relative('public', path).replaceAll('\\', '/');
+  // Thumbnails are derived from their source screenshot's path at runtime.
+  const thumbnailOf = asset.match(/^visuals\/thumbs\/(.+)\.webp$/)?.[1];
+  if (thumbnailOf) return !['png', 'jpg', 'jpeg'].some(extension => content.includes(`visuals/${thumbnailOf}.${extension}`));
   return !hostFiles.has(asset) && !content.includes(asset);
 });
 if (unused.length) {

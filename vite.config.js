@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { publicContent } from './scripts/public-content.mjs';
+import { absolute404, sitemap, withShareTags } from './scripts/page-meta.mjs';
 
 const projectPages = JSON.parse(readFileSync(new URL('./src/content/project-pages.json', import.meta.url), 'utf8'));
 
@@ -52,6 +53,9 @@ export default defineConfig({
           next();
         });
       },
+      generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() });
+      },
       transformIndexHtml: {
         order: 'post',
         handler(html, context) {
@@ -60,6 +64,8 @@ export default defineConfig({
           if (context.server) return html;
           // Entry scripts block the first paint so visitors and view transitions
           // never see the empty shell before React renders the page.
+          html = withShareTags(html);
+          if (context.filename.endsWith('404.html')) html = absolute404(html);
           return html
             .replace('<head>', `<head>\n    <meta http-equiv="Content-Security-Policy" content="${productionPolicy}" />`)
             .replaceAll('<script type="module" crossorigin', '<script type="module" blocking="render" crossorigin');
@@ -76,6 +82,7 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       input: {
+        notfound: resolve(import.meta.dirname, '404.html'),
         ...Object.fromEntries(['', 'work', 'case-studies', 'background', 'experience', 'contact', 'layout-options'].map(page => [page || 'home', resolve(import.meta.dirname, page, 'index.html')])),
         ...Object.fromEntries(projectPages.map(page => [`project-${page.slug}`, resolve(import.meta.dirname, 'work', page.slug, 'index.html')])),
       },

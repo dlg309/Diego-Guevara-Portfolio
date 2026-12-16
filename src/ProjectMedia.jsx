@@ -11,8 +11,15 @@ export function TextLink({ href, children, className = 'text-link' }) {
   return <a className={className} href={assetHref(href)}>{children}<Arrow /></a>;
 }
 
-export function ProjectImage({ image, eager = false, className = '' }) {
-  return <img className={className} src={assetHref(image.src)} alt={image.alt} width={image.width} height={image.height} data-shape={image.height > image.width ? 'phone' : undefined} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />;
+// Screenshots wider than 700px have a 640px WebP copy in visuals/thumbs/ (npm run assets:thumbs).
+function imageSrcSet(image) {
+  if (!(image.width > 700) || !/\.(png|jpe?g)$/i.test(image.src)) return undefined;
+  const thumbnail = image.src.replace(/visuals\/([^/]+)\.(png|jpe?g)$/i, 'visuals/thumbs/$1.webp');
+  return `${assetHref(thumbnail)} 640w, ${assetHref(image.src)} ${image.width}w`;
+}
+
+export function ProjectImage({ image, eager = false, className = '', sizes = '(max-width: 760px) 100vw, 50vw' }) {
+  return <img className={className} src={assetHref(image.src)} srcSet={imageSrcSet(image)} sizes={imageSrcSet(image) ? sizes : undefined} alt={image.alt} width={image.width} height={image.height} data-shape={image.height > image.width ? 'phone' : undefined} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />;
 }
 
 export function ProjectVideo({ project, className = '' }) {

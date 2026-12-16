@@ -120,7 +120,7 @@ test('V3 gameplay plays inline in the card and case study, with image fallback e
   await expect(cardVideo).toHaveAttribute('controls', '');
   await expect(cardVideo).toHaveAttribute('playsinline', '');
   await expect(cardVideo).toHaveAttribute('aria-label', 'Echo Mountain V3 gameplay demo');
-  await expect(cardVideo).toHaveAttribute('src', /echo%20mt%20demo%20video\.mp4$|echo mt demo video\.mp4$/);
+  await expect(cardVideo).toHaveAttribute('src', /echo-v3-demo\.mp4$/);
   await expect(cardVideo).toHaveAttribute('poster', /echo-v3-high-traverse\.jpg$/);
   await expect(cardVideo.locator('track')).toHaveCount(0);
   expect((await request.get(new URL(await cardVideo.getAttribute('src'), page.url()).href)).ok()).toBe(true);
@@ -147,7 +147,7 @@ test('Work selector shows the V3 video beside its summary and an image fallback 
   await expect(preview.locator('video')).toHaveAttribute('controls', '');
   await expect(preview.locator('video')).toHaveAttribute('playsinline', '');
   await expect(preview.locator('video')).toHaveAttribute('poster', /echo-v3-high-traverse\.jpg$/);
-  await expect(preview.locator('video')).toHaveAttribute('src', /echo mt demo video\.mp4$/);
+  await expect(preview.locator('video')).toHaveAttribute('src', /echo-v3-demo\.mp4$/);
   await expect(preview.locator('video track')).toHaveCount(0);
   await expect(preview.locator('img')).toHaveCount(0);
   await page.locator('.workspace-tabs button').filter({ hasText: 'ZipHeatMap' }).click();
@@ -560,4 +560,12 @@ test('home leads with NJIT office work and keeps Echo Mountain as the visual sho
   await page.locator('.operations__card').first().getByRole('link').click();
   await expect(page).toHaveURL(/\/work\/registration-reconciliation\/$/);
   await expect(page.locator('.project-directory nav[aria-label="Core projects"] a').first()).toHaveText('Registration Reconciliation');
+});
+
+test('the branded 404 page links back into the portfolio', async ({ page }) => {
+  await page.goto('./404.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page isn’t here.');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await page.getByRole('link', { name: 'See all projects' }).click();
+  await expect(page).toHaveURL(/\/work\/$/);
 });
