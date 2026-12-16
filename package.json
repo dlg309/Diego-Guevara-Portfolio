@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "node scripts/check-content.mjs",
+    "lint": "eslint . && stylelint \"src/**/*.css\" \"layout-options/*.css\"",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "playwright test",
     "assets:generate": "node scripts/generate-public-assets.mjs",
@@ -25,10 +26,16 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.65.2",
     "@size-limit/file": "^14.3.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
     "knip": "^6.51.0",
     "size-limit": "^14.3.0",
+    "stylelint": "^18.2.0",
     "vite": "^8.4.1"
   },
   "engines": {

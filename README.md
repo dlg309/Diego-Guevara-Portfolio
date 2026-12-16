@@ -22,7 +22,7 @@ npm run preview
 
 For browser tests, install the project's Chromium runtime once with `npx playwright install chromium`, then run `npm run test:browser` after building. The browser configuration tests desktop and mobile Chromium against the preview server under `/Diego-Guevara-Portfolio/`. CI installs Chromium and its system dependencies.
 
-Other existing checks: `npm run deadcode`, `npm run assets:check`, `npm audit --audit-level=high`, and `npm run size` after building. `npm run metrics` reports emitted chunk sizes. There are no dedicated typecheck or lint scripts in `package.json`.
+Other existing checks: `npm run deadcode`, `npm run assets:check`, `npm audit --audit-level=high`, and `npm run size` after building. `npm run metrics` reports emitted chunk sizes. `npm run lint` runs ESLint (React hooks and accessibility rules) and Stylelint (correctness rules only). `npm run assets:thumbs` regenerates the 640px WebP thumbnails after you add or replace a screenshot in `public/visuals`. Lighthouse CI runs on pull requests and on `main` with the thresholds in `lighthouserc.json`.
 
 ## Structure and content
 

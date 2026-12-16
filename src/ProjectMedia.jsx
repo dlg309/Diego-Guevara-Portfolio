@@ -24,6 +24,8 @@ export function ProjectImage({ image, eager = false, className = '', sizes = '(m
 
 export function ProjectVideo({ project, className = '' }) {
   const { image, demoVideo } = project;
+  // A captions track renders when the project record provides one (demoVideo.captions).
+  // eslint-disable-next-line jsx-a11y/media-has-caption
   return <video className={className} controls playsInline preload="none" poster={assetHref(image.src)}
     src={assetHref(demoVideo.src)} aria-label={`${project.title} gameplay demo`}
     style={{ aspectRatio: `${image.width} / ${image.height}` }}>

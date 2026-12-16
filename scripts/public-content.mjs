@@ -6,7 +6,7 @@ const labels = [
   [/EVIDENCE/i, 'Evidence pending'],
   [/AI COLLABORATION/i, 'Details pending'],
 ];
-const labelFor = marker => (labels.find(([pattern]) => pattern.test(marker)) || [, 'Pending confirmation'])[1];
+const labelFor = marker => labels.find(([pattern]) => pattern.test(marker))?.[1] ?? 'Pending confirmation';
 
 export function publicText(text) {
   if (!text.includes('TODO [')) return text;

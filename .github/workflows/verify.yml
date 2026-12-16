@@ -22,6 +22,7 @@ jobs:
       - name: Ensure maintenance test tooling is present
         run: jq --version
       - run: npm run check
+      - run: npm run lint
       - run: npm test
       - run: npm run deadcode
       - run: npm run assets:check
