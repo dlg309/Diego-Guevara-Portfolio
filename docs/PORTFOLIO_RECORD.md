@@ -187,3 +187,9 @@ Follow-ups: the V3 demo has no captions track (the lint rule is disabled on that
 ## 2026-12-16: Graphite + Ice Blue palette (Diego's spec)
 
 Colour-only change; layout, content, typography and behaviour are unchanged. Tokens: `--bg` #17181B (page and header, both states, faint divider kept), `--surface` #222831, `--surface-raised` #2B323D, `--text` #F5F7FA, `--muted` #CBD5E1, `--accent` #93C5FD (links, active nav, focus outlines, labels, primary buttons), `--accent-strong` #BCDFFF (primary hover), `--ink` #061933 (primary button text), `--line-soft` rgba(255,255,255,.145) for decorative dividers and `--line`/`--silver-border` #767F8C for interactive boundaries (3.75:1 on the page, 3.13:1 on cards). The home hero and page headers use a localized #0C2649 glow from the upper right. Teal accents and the navy panel colours were replaced; the Contact availability greens, images, videos and the hero landscape artwork were kept. Theme-color meta is #17181B.
+
+## 2026-12-16 · Seven-island project map
+
+- Replaced the five-landmark hero landscape with Diego's approved seven-island map (ALPFA NJIT Chapter App, ZipHeatMap, Tempo AI, Echo Mountain V3, Registration Reconciliation, Group Customer Studio, Pledge Reminder Automation), ported from his standalone reference into `src/ProjectLandscape.jsx` with scoped CSS.
+- The map now renders at every width (it was hidden below 1200px). A same-size placeholder reserves its space while the lazy chunk loads. When the hero stacks (below 1200px) the map is centred and capped at 40rem.
+- Twelve connections with a 3.5s pulse; reduced motion hides the pulses and the hover lift.

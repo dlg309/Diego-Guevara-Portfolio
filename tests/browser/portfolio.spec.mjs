@@ -155,7 +155,7 @@ test('Work selector shows the V3 video beside its summary and an image fallback 
   await expect(preview.locator('img')).toBeVisible();
 });
 
-test('home, hub and case studies retain links, assets, headings and accessibility', async ({ page, request }, testInfo) => {
+test('home, hub and case studies retain links, assets, headings and accessibility', async ({ page, request }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
   await expect(page.locator('#hero-title .hero-tagline')).toHaveText(site.headline);
@@ -163,10 +163,14 @@ test('home, hub and case studies retain links, assets, headings and accessibilit
   await expect(page.locator('.capability h2')).toHaveText(site.capabilities.map(item => item.title));
   await expect(page.locator('#flagship-title')).toHaveText('Echo Mountain V3');
   await expect(page.locator('.featured-card')).toHaveCount(3);
-  if (testInfo.project.name === 'desktop') {
-    await page.locator('.landscape-project[href="./work/tempo-ai/"]').click();
-    await expect(page).toHaveURL(/\/work\/tempo-ai\/$/);
-  }
+  const islands = page.locator('.landscape-piece');
+  await expect(islands).toHaveCount(7);
+  await expect(page.locator('.landscape-wires path')).toHaveCount(2);
+  await expect(page.locator('.landscape-status')).toHaveText(['ACTIVE • FEATURED']);
+  expect(await islands.evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['echo-mountain', 'pledge-reminders', 'zipheatmap', 'registration-reconciliation', 'tempo-ai', 'customer-studio', 'alpfa-points'].map(slug => `./work/${slug}/`));
+  for (const island of await islands.all()) await expect(island).toBeVisible();
+  await page.locator('.landscape-piece[href="./work/tempo-ai/"]').click();
+  await expect(page).toHaveURL(/\/work\/tempo-ai\/$/);
   for (const route of ['', 'work/', 'work/echo-mountain/', 'work/customer-studio/', 'background/', 'experience/', 'contact/']) {
     await page.goto('./' + route);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);

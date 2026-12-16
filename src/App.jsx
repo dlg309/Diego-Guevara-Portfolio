@@ -13,6 +13,7 @@ import WorkHub from './WorkHub';
 import projectPages from './content/project-pages.json';
 
 const ProjectLandscape = lazy(() => import('./ProjectLandscape'));
+const LandscapeFrame = () => <div className="project-landscape" aria-hidden="true"><div className="landscape-map" /></div>;
 
 const navigationItems = [
   { label: 'Home', path: '', page: 'home' },
@@ -153,14 +154,6 @@ export default function App({ page = 'home', projectSlug }) {
   useEffect(() => setupScrollReveals(), [page]);
   useEffect(() => setupPageScroll(), []);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [showLandscape, setShowLandscape] = useState(() => page === 'home' && window.matchMedia('(min-width: 1200px)').matches);
-  useEffect(() => {
-    if (page !== 'home') return;
-    const viewport = window.matchMedia('(min-width: 1200px)');
-    const update = () => setShowLandscape(viewport.matches);
-    viewport.addEventListener('change', update);
-    return () => viewport.removeEventListener('change', update);
-  }, [page]);
   useEffect(() => {
     let scrollbarTimeout;
     const root = document.documentElement;
@@ -218,7 +211,7 @@ export default function App({ page = 'home', projectSlug }) {
             <p className="hero-availability"><span className="dot" aria-hidden="true" />{site.availability}</p>
             <div className="hero-links"><a className="button button--secondary" href={siteHref("contact/")}>Contact me</a><a className="button button--secondary" href={site.linkedin}>LinkedIn</a><a className="button button--secondary" href={site.github}>GitHub</a></div>
           </div>
-          {showLandscape && <Suspense fallback={null}><ProjectLandscape projects={orderedProjects} /></Suspense>}
+          <Suspense fallback={<LandscapeFrame />}><ProjectLandscape /></Suspense>
         </section>}
         {page === 'home' && <section className="capabilities wrap" aria-label="Professional capabilities">
           {site.capabilities.map(capability => <div className="capability" key={capability.title}>
