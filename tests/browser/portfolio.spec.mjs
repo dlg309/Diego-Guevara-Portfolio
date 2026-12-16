@@ -483,7 +483,7 @@ test('Back to top returns to the top and leaves no hash behind', async ({ page }
 
 test('small links meet the 24px target size and role changes announce once', async ({ page }) => {
   await page.goto('./work/');
-  for (const selector of ['.workspace-evidence a', '.workspace-project-heading > a', '.brand']) {
+  for (const selector of ['.workspace-evidence a', '.workspace-project-links a', '.brand']) {
     const box = await page.locator(selector).first().boundingBox();
     expect(box.height, selector).toBeGreaterThanOrEqual(24);
   }
@@ -503,4 +503,31 @@ test('the menu button stays fully on screen after scrolling', async ({ page }, t
   const box = await page.locator('.menu-toggle').boundingBox();
   expect(box.y).toBeGreaterThanOrEqual(0);
   expect(box.y + box.height).toBeLessThanOrEqual(await page.locator('.site-header').evaluate(header => header.getBoundingClientRect().bottom));
+});
+
+test('the documented flow card lives in the Architecture section for every project', async ({ page }) => {
+  const slugs = projectPages.map(entry => entry.slug);
+  for (const slug of slugs) {
+    await page.goto(`./work/?project=${slug}`);
+    await expect(page.locator('#architecture .workspace-diagram'), slug).toHaveCount(1);
+    await expect(page.locator('#glance .workspace-diagram'), slug).toHaveCount(0);
+    await expect(page.locator('.workspace-diagram'), slug).toHaveCount(1);
+  }
+  await page.goto('./work/?project=customer-studio');
+  const steps = page.locator('#architecture .workspace-diagram button');
+  await steps.nth(1).click();
+  await expect(steps.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#architecture .workspace-diagram p[aria-live]')).toHaveText(await steps.nth(1).innerText().then(text => text.replace(/^\d+\s*/, '')));
+});
+
+test('Group Customer Studio links its live demo from the project description', async ({ page }) => {
+  const demo = 'https://dlg309.github.io/Group-Customer-Studio/';
+  await page.goto('./work/?project=customer-studio');
+  await expect(page.locator('.workspace-project-heading').getByRole('link', { name: /Try the live demo/ })).toHaveAttribute('href', demo);
+  await page.goto('./work/customer-studio/');
+  await expect(page.locator('.project-page__heading').getByRole('link', { name: /Try the live demo/ })).toHaveAttribute('href', demo);
+  await page.locator('#evidence .case-media-grid img').last().scrollIntoViewIfNeeded();
+  const images = page.locator('#evidence .case-media-grid img');
+  await expect(images).toHaveCount(4);
+  for (const image of await images.all()) await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
 });

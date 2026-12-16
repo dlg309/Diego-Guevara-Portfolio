@@ -695,24 +695,41 @@
       "Live browser demo resets per tab; the local app has transaction and persistence tests."
     ],
     "image": {
-      "src": "./assets/visuals/harbor-helpers-coordinator.png",
-      "alt": "Harbor Helpers dashboard with shift capacities and confirmed, pending, and declined requests.",
-      "caption": "Coordinator dashboard: shift capacity and request decisions.",
+      "src": "./assets/visuals/harbor-helpers-demo-coordinator.png",
+      "alt": "Harbor Helpers coordinator dashboard with open spots, fill rate and a weekly schedule of confirmed and pending volunteer requests.",
+      "caption": "Browser demo, coordinator view: open spots, fill rate and the weekly schedule.",
       "fullSize": true,
-      "width": 771,
-      "height": 972
+      "width": 1400,
+      "height": 1031
     },
     "gallery": [
       {
-        "src": "./assets/visuals/harbor-helpers-volunteer.png",
-        "alt": "Harbor Helpers request form with Garden crew selected, a volunteer name, and shift availability.",
-        "caption": "Volunteer intake before submitting a Garden crew request.",
+        "src": "./assets/visuals/harbor-helpers-demo-capacity.png",
+        "alt": "Harbor Helpers request queue where full Pantry packing requests show Full, confirm unavailable, above a capacity report showing 0 of 2 places open.",
+        "caption": "Browser demo, coordinator view: a full shift blocks further confirmations.",
         "fullSize": true,
-        "width": 1083,
-        "height": 975
+        "width": 1100,
+        "height": 884
+      },
+      {
+        "src": "./assets/visuals/harbor-helpers-demo-planner.png",
+        "alt": "Harbor Helpers Find a shift page with Friday December 18 selected and Pantry packing marked as recommended.",
+        "caption": "Browser demo, volunteer view: choose available dates, then request recommended shifts.",
+        "fullSize": true,
+        "width": 1100,
+        "height": 944
+      },
+      {
+        "src": "./assets/visuals/harbor-helpers-demo-receipt.png",
+        "alt": "Harbor Helpers volunteer receipt for a confirmed Pantry packing request with its status progression and history.",
+        "caption": "Browser demo, volunteer view: the receipt after the coordinator confirms.",
+        "fullSize": true,
+        "width": 1100,
+        "height": 885
       }
     ],
-    "cardCaption": "Coordinator dashboard · local Flask app",
+    "demoUrl": "https://dlg309.github.io/Group-Customer-Studio/",
+    "cardCaption": "Coordinator dashboard · browser demo",
     "previewFit": "natural"
   },
   {
