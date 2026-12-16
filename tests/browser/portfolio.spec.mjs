@@ -193,13 +193,13 @@ test('silver controls and editorial contact stay consistent at mobile, tablet, a
         const css = getComputedStyle(document.documentElement);
         return ['--bg', '--surface', '--surface-raised', '--accent', '--pill-pad-inline'].map(name => css.getPropertyValue(name).trim());
       });
-      expect(tokens).toEqual(['#061933', '#0c2649', '#102f59', '#e2e8f0', '1.05rem']);
+      expect(tokens).toEqual(['#17181b', '#222831', '#2b323d', '#93c5fd', '1.05rem']);
       if (route === 'work/') {
         await expect(page.locator('#work .section-header__widget')).toHaveCount(0);
       }
       if (route === 'contact/') {
         await expect(page.locator('#contact .contact-hero h1')).toHaveText('Let’s make something useful.');
-        await expect(page.getByRole('link', { name: 'Email Diego' })).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+        await expect(page.getByRole('link', { name: 'Email Diego' })).toHaveCSS('background-color', 'rgb(147, 197, 253)');
       }
     }
   }
@@ -216,7 +216,7 @@ test('page headers share one style and the role rail and background focus work',
     await page.goto(path);
     accents[path] = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--page-accent').trim());
   }
-  expect(new Set(Object.values(accents))).toEqual(new Set(['#5eead4']));
+  expect(new Set(Object.values(accents))).toEqual(new Set(['#93c5fd']));
   await page.goto('./experience/');
   const experience = page.locator('#experience');
   await expect(experience.locator('.section-header__choice')).toHaveCount(0);
