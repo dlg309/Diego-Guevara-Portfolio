@@ -26,7 +26,7 @@ function ArchitectureDiagram({ steps }) {
 }
 
 function AtAGlanceHeader({ project, study }) {
-  return <section id="glance" className="workspace-glance"><div><h3>At a Glance Info</h3><dl>{[['My role',project.role],['Timeline',project.timeline || 'No separate timeline published'],['Scope',project.scope],['Primary capability',study.capability],['Tech Stack',(project.tags || []).join(' · ') || 'See documented approach below'],['Impact',study.results]].map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></div><ArchitectureDiagram key={project.id || project.label} steps={study.architecture} /></section>;
+  return <section id="glance" className="workspace-glance"><div><h3>At a Glance Info</h3><dl>{[['My role',project.role],['Timeline',project.timeline || 'No separate timeline published'],['Scope',project.scope],['Primary capability',study.capability],['Tech Stack',(project.tags || []).join(' · ') || 'See documented approach below'],['Impact',study.results]].map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></div></section>;
 }
 
 function MetricCardRow({ slug }) {
@@ -55,7 +55,7 @@ function CaseStudyBody({ slug, project, study }) {
   };
   return <div className="workspace-sections">{config.sections.slice(1).map((section,index) => <section id={section.id} key={section.id} className={'workspace-section workspace-section--' + section.id}><h3><span>{String(index + 1).padStart(2,'0')}.</span> {section.id === 'problem' ? 'The Problem' : section.id === 'solution' ? 'The Solution' : section.label}</h3>{values[section.id] && <p>{values[section.id]}</p>}
     {section.id === 'solution' && <ul className="workspace-bullets">{study.architecture.map(step => <li key={step}>{step}</li>)}</ul>}
-    {section.id === 'architecture' && <><p>{study.architecture.join(' · ')}</p>{details.architectureNote && <p>{details.architectureNote}</p>}</>}
+    {section.id === 'architecture' && <><ArchitectureDiagram key={slug} steps={study.architecture} />{details.architectureNote && <p>{details.architectureNote}</p>}</>}
     {section.id === 'development' && <details><summary>Technical decisions and attribution</summary><dl>{Object.entries(details.decision).map(([key,value]) => <div key={key}><dt>{({problem:'Problem encountered',investigation:'Investigation and research',alternatives:'Alternatives considered',implementation:'Implementation decision',verification:'Verification and results',lesson:'Lessons learned'})[key]}</dt><dd>{value}</dd></div>)}{Object.entries(study.attribution).map(([key,value]) => <div key={key}><dt>{({diego:'Diego',teammates:'Teammates',ai:'AI assistance',thirdParty:'Third-party components'})[key]}</dt><dd>{value}</dd></div>)}</dl></details>}
     {section.id === 'results' && <MetricCardRow slug={slug} />}
     {section.id === 'evidence' && <EvidenceLinks project={project} />}
