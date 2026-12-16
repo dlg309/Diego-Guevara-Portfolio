@@ -1,24 +1,72 @@
 import { siteHref } from './ProjectMedia';
-import pages from './content/project-pages.json';
 
-const landmarks = [
-  { id: 'alpfa', x: 155, y: 160, label: 'ALPFA NJIT Chapter App' },
-  { id: 'zipheatmap', x: 445, y: 165, label: 'ZipHeatMap' },
-  { id: 'tempo', x: 125, y: 365, label: 'Tempo' },
-  { id: 'echo-mountain-v3', x: 455, y: 365, label: 'Echo Mountain V3' },
-  { id: 'rps', x: 295, y: 490, label: 'Rock, Paper, Scissors' },
+const WIRES = 'M186 108H414L504 288 414 474H186L96 288Z M96 288H504 M186 108L300 288 414 108 M186 474L300 288 414 474';
+
+const islands = [
+  { slug: 'echo-mountain', label: 'Echo Mountain V3', description: 'Software engineering and iterative development', status: 'ACTIVE • FEATURED' },
+  { slug: 'pledge-reminders', label: 'Pledge Reminder Automation', description: 'Business process automation' },
+  { slug: 'zipheatmap', label: 'ZipHeatMap', description: 'Data validation and geographic analysis' },
+  { slug: 'registration-reconciliation', label: 'Registration Reconciliation', description: 'Data analysis and integrity' },
+  { slug: 'tempo-ai', label: 'Tempo AI', description: 'Applied AI and full-stack development' },
+  { slug: 'customer-studio', label: 'Group Customer Studio', description: 'Customer-driven engineering' },
+  { slug: 'alpfa-points', label: 'ALPFA NJIT Chapter App', description: 'Information systems and collaboration' },
 ];
 
-function DataColumn({ x, y, height }) {
+function Column({ x, y, height }) {
   return <g transform={`translate(${x} ${y})`}>
-    <path d={`M-10 0V${-height}L0 ${-height + 6}V6Z`} fill="#344f6e" />
-    <path d={`M0 6V${-height + 6}L10 ${-height}V0Z`} fill="#597ba2" />
-    <path d={`M-10 ${-height}L0 ${-height - 6}L10 ${-height}L0 ${-height + 6}Z`} fill="#a9caff" />
+    <path d={`M-10 0V${-height}l10 6V6Z`} fill="#45648a" />
+    <path d={`M0 6V${-height + 6}l10-6V0Z`} fill="#6895c9" />
+    <path d={`M-10 ${-height}l10-6 10 6-10 6Z`} fill="#badbff" />
   </g>;
 }
 
-function LandmarkArt({ id }) {
-  if (id === 'alpfa') return <g>
+const art = {
+  'echo-mountain': <g>
+    <path d="M-75 16L-20-87L45 16Z" fill="#405c7d" />
+    <path d="M-20-87L-8-14L45 16Z" fill="#263d58" />
+    <path d="M-20-87L-40-49L-25-54L-10-39L0-53Z" fill="#b8cce2" />
+    <path d="M-8 16L35-54L80 16Z" fill="#597ba2" />
+    <path d="M35-54L42-7L80 16Z" fill="#344f6e" />
+    <path d="M35-54L21-30L35-34L48-29Z" fill="#c7ddff" />
+    <path d="M-13-33L-28-11L-16 0L-27 16" fill="none" stroke="#a9caff" strokeWidth="2" strokeLinecap="round" />
+  </g>,
+  'pledge-reminders': <g>
+    <rect x="-24" y="-87" width="65" height="87" rx="5" fill="#365479" stroke="#9abdea" />
+    <path d="M-10-68H26M-10-54H15" stroke="#cee6ff" strokeWidth="5" />
+    <rect x="-51" y="-39" width="91" height="60" rx="6" fill="#1b3452" stroke="#92bffe" strokeWidth="2" />
+    <path d="M-50-36L-6-5 39-36" fill="#416995" stroke="#aed3ff" strokeWidth="3" />
+  </g>,
+  zipheatmap: <g>
+    <path d="M-70-14L-10-49L69-4L9 31Z" fill="#263e57" stroke="#59718f" />
+    <path d="M-50-13L-7-38L49-6L6 19Z" fill="none" stroke="#7894b5" strokeDasharray="3 4" />
+    <Column x={-32} y={-8} height={26} />
+    <Column x={-7} y={-21} height={54} />
+    <Column x={17} y={-7} height={38} />
+    <Column x={41} y={6} height={20} />
+    <path d="M-49 7L-20 24M35-27L58-14" stroke="#a9caff" strokeWidth="2" />
+  </g>,
+  'registration-reconciliation': <g>
+    <rect x="-58" y="-77" width="78" height="82" rx="7" fill="#203d60" stroke="#90b7e5" />
+    <rect x="-20" y="-58" width="78" height="82" rx="7" fill="#345377" stroke="#a9caff" />
+    <path d="M-37-35H33L20-48M37-10H-33L-20 3" stroke="#b9dcff" strokeWidth="7" strokeLinejoin="round" fill="none" />
+  </g>,
+  'tempo-ai': <g>
+    <path d="M-48-72L60-61V18L-48 7Z" fill="#263e5b" stroke="#597ba2" />
+    <rect x="-55" y="-80" width="108" height="86" rx="7" fill="#142238" stroke="#a9caff" />
+    <path d="M-55-55H53" stroke="#597ba2" />
+    <path d="M-31-87V-72M28-87V-72" stroke="#c7ddff" strokeWidth="4" strokeLinecap="round" />
+    <path d="M-35-39H-21M-5-39H9M25-39H38M-35-16H-21M-5-16H9M25-16H38" stroke="#597ba2" strokeWidth="7" strokeLinecap="round" />
+    <rect x="-14" y="-47" width="30" height="23" rx="4" fill="#a9caff" />
+    <path d="M-6-36L-1-31L7-40" fill="none" stroke="#142238" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+  </g>,
+  'customer-studio': <g>
+    <rect x="-58" y="-72" width="116" height="88" rx="8" fill="#213650" stroke="#a9caff" />
+    <path d="M-58-53H58M-21-53V16" stroke="#658ab4" strokeWidth="3" />
+    <circle cx="-40" cy="-62" r="4" fill="#93c5fd" />
+    <circle cx="18" cy="-33" r="12" fill="#b8dcff" />
+    <path d="M-6 2a24 20 0 0 1 48 0Z" fill="#7098c3" />
+  </g>,
+  'alpfa-points': <g>
     <path d="M-25-95L37-86V15L-25 6Z" fill="#263e5b" stroke="#597ba2" />
     <rect x="-33" y="-100" width="61" height="107" rx="9" fill="#142238" stroke="#a9caff" />
     <rect x="-27" y="-84" width="49" height="81" rx="3" fill="#213650" />
@@ -28,71 +76,28 @@ function LandmarkArt({ id }) {
     <rect x="-20" y="-53" width="35" height="18" rx="3" fill="#3c5b7e" />
     <rect x="-20" y="-28" width="35" height="18" rx="3" fill="#344e6c" />
     <path d="M-14-46H8M-14-21H8" stroke="#c7ddff" strokeWidth="2" />
-  </g>;
-  if (id === 'zipheatmap') return <g>
-    <path d="M-70-14L-10-49L69-4L9 31Z" fill="#263e57" stroke="#59718f" />
-    <path d="M-50-13L-7-38L49-6L6 19Z" fill="none" stroke="#7894b5" strokeDasharray="3 4" />
-    <DataColumn x={-32} y={-8} height={26} />
-    <DataColumn x={-7} y={-21} height={54} />
-    <DataColumn x={17} y={-7} height={38} />
-    <DataColumn x={41} y={6} height={20} />
-    <path d="M-49 7L-20 24M35-27L58-14" stroke="#a9caff" strokeWidth="2" />
-  </g>;
-  if (id === 'tempo') return <g>
-    <path d="M-48-72L60-61V18L-48 7Z" fill="#263e5b" stroke="#597ba2" />
-    <rect x="-55" y="-80" width="108" height="86" rx="7" fill="#142238" stroke="#a9caff" />
-    <path d="M-55-55H53" stroke="#597ba2" />
-    <path d="M-31-87V-72M28-87V-72" stroke="#c7ddff" strokeWidth="4" strokeLinecap="round" />
-    <path d="M-35-39H-21M-5-39H9M25-39H38M-35-16H-21M-5-16H9M25-16H38" stroke="#597ba2" strokeWidth="7" strokeLinecap="round" />
-    <rect x="-14" y="-47" width="30" height="23" rx="4" fill="#a9caff" />
-    <path d="M-6-36L-1-31L7-40" fill="none" stroke="#142238" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-  </g>;
-  if (id.startsWith('echo-mountain')) return <g>
-    <path d="M-75 16L-20-87L45 16Z" fill="#405c7d" />
-    <path d="M-20-87L-8-14L45 16Z" fill="#263d58" />
-    <path d="M-20-87L-40-49L-25-54L-10-39L0-53Z" fill="#b8cce2" />
-    <path d="M-8 16L35-54L80 16Z" fill="#597ba2" />
-    <path d="M35-54L42-7L80 16Z" fill="#344f6e" />
-    <path d="M35-54L21-30L35-34L48-29Z" fill="#c7ddff" />
-    <path d="M-13-33L-28-11L-16 0L-27 16" fill="none" stroke="#a9caff" strokeWidth="2" strokeLinecap="round" />
-  </g>;
-  return <g transform="translate(0 40) scale(.65)">
-    <path d="M-65-50L-26-57L-15-12L-54-4Z" fill="#344f6e" stroke="#7894b5" />
-    <path d="M-22-71H22V-18H-22Z" fill="#213650" stroke="#a9caff" />
-    <path d="M26-57L65-50L54-4L15-12Z" fill="#344f6e" stroke="#7894b5" />
-    <text x="-40" y="-25" transform="rotate(-10 -40 -25)" className="landscape-token">R</text>
-    <text x="0" y="-36" className="landscape-token">P</text>
-    <text x="40" y="-25" transform="rotate(10 40 -25)" className="landscape-token">S</text>
-  </g>;
+  </g>,
+};
+
+function LandscapeFrame({ children }) {
+  return <div className="project-landscape" role="group" aria-label="Selected projects"><div className="landscape-map">{children}</div></div>;
 }
 
-export default function ProjectLandscape({ projects }) {
-  return <div className="project-landscape">
-    <svg viewBox="0 0 600 610" role="group" aria-labelledby="landscape-title landscape-description">
-      <title id="landscape-title">A landscape of Diego’s projects</title>
-      <desc id="landscape-description">Select a project to open its case study. A phone, data columns, a calendar, mountains, and game cards represent the work. The scene is illustrative; the columns do not represent donor data or measured results.</desc>
-      <g className="landscape-connections" fill="none">
-        <path d="M155 180V250L295 320L445 250V185M295 320V390H125M295 390H455M295 390V515" />
-        <path className="landscape-signal" d="M155 180V250L295 320L445 250V185M295 320V390H125M295 390H455M295 390V515" />
-      </g>
-      <path d="M279 320L295 311L311 320L295 329Z" fill="#344f6e" stroke="#a9caff" />
-      {landmarks.map(landmark => {
-        const project = projects.find(item => item.id === landmark.id);
-        if (!project) return null;
-        return <a className="landscape-project" href={siteHref(`work/${pages.find(entry => entry.projectId === project.id).slug}/`)} key={project.id} aria-label={project.id === 'rps' ? undefined : `Read case study for ${project.title}`}>
-          <g transform={`translate(${landmark.x} ${landmark.y})`}>
-            <rect className="landscape-hit" x="-108" y={project.id === 'rps' ? -15 : -95} width="216" height={project.id === 'rps' ? 115 : 195} rx="10" />
-            <g className="landscape-landmark" aria-hidden="true">
-              <g transform="scale(.85)">
-              <path d="M-74 26L0-15L74 26V36L0 78L-74 36Z" fill="var(--surface)" stroke="var(--line)" />
-              <path className="landscape-platform" d="M-74 26L0-15L74 26L0 68Z" fill="var(--surface-raised)" stroke="var(--line)" />
-              <LandmarkArt id={project.id} />
-              </g>
-            </g>
-            <text x="0" y="80" className="landscape-label">{landmark.label}<tspan className="landscape-arrow"> ↗</tspan></text>
-          </g>
-        </a>;
-      })}
+export default function ProjectLandscape() {
+  return <LandscapeFrame>
+    <svg className="landscape-wires" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d={WIRES} />
+      <path className="landscape-pulse" d={WIRES} />
     </svg>
-  </div>;
+    {islands.map(island => <a key={island.slug} href={siteHref(`work/${island.slug}/`)} className={`landscape-piece landscape-piece--${island.slug}${island.status ? ' landscape-piece--center' : ''}`} aria-label={`${island.label}${island.status ? ', active, featured' : ''}. ${island.description}`}>
+      <svg viewBox="-92 -112 184 190" aria-hidden="true" focusable="false">
+        <path d="M-82 25L0-16 82 25V36L0 78-82 36Z" fill="#182437" stroke="#466487" />
+        <path className="landscape-base" d="M-82 25L0-16 82 25 0 66Z" fill="#253851" stroke="#6482a6" />
+        <path d="M-67 25L0-8 67 25 0 58Z" stroke="#93c5fd33" fill="none" />
+        {art[island.slug]}
+      </svg>
+      <b className="landscape-name">{island.label}</b>
+      {island.status && <> <span className="landscape-status">{island.status}</span></>}
+    </a>)}
+  </LandscapeFrame>;
 }
