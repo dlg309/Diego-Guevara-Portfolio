@@ -68,6 +68,9 @@ for (const [slug, details] of Object.entries(engineering)) {
   check(typeof details.evidenceNote === 'string' && details.evidenceNote.trim(), `${slug} needs an evidence note`);
 }
 for (const [slug, study] of Object.entries(caseStudies)) {
+  for (const field of ['did', 'result']) check(typeof study.quick?.[field] === 'string' && study.quick[field].trim(), `${slug} needs quick.${field}`);
+  check(Array.isArray(study.quick?.proof) && study.quick.proof.every(link => typeof link.label === 'string' && link.label.trim() && typeof link.url === 'string' && (link.url.startsWith('https://') || link.url === '#evidence')), `${slug} needs valid quick proof links`);
+  if (!study.quick?.proof?.length) check(typeof study.quick?.proofNote === 'string' && study.quick.proofNote.trim(), `${slug} needs a proof note`);
   check(projectPages.some(page => page.slug === slug), `${slug} needs a project page`);
   for (const field of ['capability', 'overview', 'problem', 'solution', 'development', 'results', 'measurement']) check(typeof study[field] === 'string' && study[field].trim(), `${slug} needs ${field}`);
   check(Array.isArray(study.architecture) && study.architecture.length > 0, `${slug} needs architecture steps`);
