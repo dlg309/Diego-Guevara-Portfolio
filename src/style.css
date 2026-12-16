@@ -150,7 +150,7 @@ body.navigation-open { overflow: hidden; }
 .landscape-piece--tempo-ai { --x: 16%; --y: 48%; }
 .landscape-piece--customer-studio { --x: 31%; --y: 79%; }
 .landscape-piece--alpfa-points { --x: 31%; --y: 18%; }
-.landscape-piece .landscape-name { max-width: 100%; border-radius: 5px; background: #151e2cf5; box-shadow: 0 0 7px 3px #151e2c; font-size: clamp(12px, 2.5cqw, 17px); line-height: 1.19; letter-spacing: -.025em; text-wrap: balance; text-shadow: 0 1px 3px #10151c, 0 0 6px #17181b; overflow-wrap: anywhere; }
+.landscape-piece .landscape-name { max-width: 100%; padding: .1em .2em; border-radius: 8px; background: rgba(21, 30, 44, .58); box-shadow: 0 0 16px 6px rgba(21, 30, 44, .5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); font-size: clamp(12px, 2.5cqw, 17px); line-height: 1.19; letter-spacing: -.025em; text-wrap: balance; text-shadow: 0 1px 3px #10151c, 0 0 6px #17181b; overflow-wrap: anywhere; }
 .landscape-piece .landscape-name::after { color: var(--accent); font-size: .83em; content: ' ↗'; }
 .landscape-piece:is(:hover, :focus-visible) svg { transform: translateY(-5px); }
 .landscape-piece:is(:hover, :focus-visible), .landscape-piece--center { color: var(--accent); }
