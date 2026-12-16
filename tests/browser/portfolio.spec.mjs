@@ -165,6 +165,7 @@ test('home, hub and case studies retain links, assets, headings and accessibilit
   await expect(page.locator('.featured-card')).toHaveCount(3);
   const islands = page.locator('.landscape-piece');
   await expect(islands).toHaveCount(7);
+  expect((await new AxeBuilder({ page }).include('.project-landscape').analyze()).violations).toEqual([]);
   await expect(page.locator('.landscape-wires path')).toHaveCount(2);
   await expect(page.locator('.landscape-status')).toHaveText(['ACTIVE • FEATURED']);
   expect(await islands.evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['echo-mountain', 'pledge-reminders', 'zipheatmap', 'registration-reconciliation', 'tempo-ai', 'customer-studio', 'alpfa-points'].map(slug => `./work/${slug}/`));
