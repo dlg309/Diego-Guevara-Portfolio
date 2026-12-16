@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { publicContent } from './scripts/public-content.mjs';
 
 const projectPages = JSON.parse(readFileSync(new URL('./src/content/project-pages.json', import.meta.url), 'utf8'));
 
@@ -10,6 +11,15 @@ export default defineConfig({
   // Keep built assets working when the site is hosted in a subdirectory.
   base: './',
   plugins: [
+    {
+      // Authoring notes stay in the JSON source. Published pages get plain wording.
+      name: 'public-content',
+      enforce: 'pre',
+      transform(code, id) {
+        if (!/\/src\/content\/[^/]+\.json$/.test(id.split('?')[0].replaceAll('\\', '/'))) return null;
+        return { code: JSON.stringify(publicContent(JSON.parse(code))), map: null };
+      },
+    },
     {
       name: 'portfolio-security',
       configureServer(server) {

@@ -151,3 +151,7 @@ Echo Mountain description audit: the research homepage supports the purpose, whi
 ## Echo Mountain V3 video deployment follow-up (December 9, 2026)
 
 The video source is `./assets/visuals/echo mt demo video.mp4`. The December 9 commit `38de7ba` passed browser checks but its Pages job stopped at `npm run deadcode` because `src/CaseDetails.jsx` was unused after the Work and case-study route refactor. The existing component was preserved in `docs/archive/CaseDetails.jsx` so the source gate can pass. The Work selector view now shows the playable video immediately after the selected project heading, with the existing screenshot as its poster. The dedicated case study and homepage feature also use the video. Verify the new GitHub Pages run and the live Work route after pushing this repair; local checks alone do not establish deployment.
+
+## 2026-12-16: public pages no longer show authoring TODO notes
+
+`TODO [...]` markers stay in `src/content/*.json` so the evidence workflow in `AGENTS.md` still works. The build (`scripts/public-content.mjs`, run by a Vite plugin) rewrites them to short public wording such as "Evidence pending" and "Metric pending verification", and drops the internal instruction sentence. No claim was strengthened or removed. `tests/public-content.test.mjs` and a browser test fail if any TODO text reaches a published page.

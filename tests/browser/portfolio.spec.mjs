@@ -107,7 +107,7 @@ test('case deep links and V1/V3 distinctions stay honest', async ({ page }) => {
   await page.goto('./work/echo-mountain-v1/');
   await expect(page.locator('#evidence a[href="https://dlg309.github.io/Echo-Mountain/"]')).toHaveCount(1);
   await expect(page.locator('#results')).toContainText('57 tests');
-  await expect(page.locator('#results')).toContainText('TODO [VERIFY METRIC]');
+  await expect(page.locator('#results')).toContainText('Metric pending verification');
   await page.goto('./work/zipheatmap/');
   await expect(page.locator('.case-media-grid img')).toHaveCount(8);
   await expect(page.locator('#results')).toContainText('no measured time-savings');
@@ -437,5 +437,13 @@ test('Work selector includes secondary projects and bottom scrollspy reaches fin
     await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight,behavior:'instant'}));
     await expect(page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Status & Limitations'})).toHaveAttribute('aria-current','location');
     expect(await noOverflow(page)).toBe(true);
+  }
+});
+
+test('public pages show no internal TODO notes', async ({ page }) => {
+  for (const path of ['./', './work/', './experience/', './background/', './contact/', ...projectPages.map(item => `./work/${item.slug}/`)]) {
+    await page.goto(path);
+    await expect(page.locator('main')).toBeVisible();
+    expect(await page.evaluate(() => document.body.textContent), path).not.toContain('TODO');
   }
 });
