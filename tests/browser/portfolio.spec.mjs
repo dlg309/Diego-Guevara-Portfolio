@@ -461,7 +461,8 @@ test('Back restores the scroll position of the page you left', async ({ page }) 
   await page.evaluate(() => window.scrollTo({ top: 1200, behavior: 'instant' }));
   await page.goto('./experience/');
   await page.goBack();
-  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(1150);
+  // The browser's own restore arrives late on this site, so check quickly.
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 1000 }).toBeGreaterThan(1150);
 });
 
 test('Back to top returns to the top and leaves no hash behind', async ({ page }) => {
