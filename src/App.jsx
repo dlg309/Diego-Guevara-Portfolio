@@ -99,7 +99,7 @@ function ExperienceTimeline({ items, selectedIndex, onSelect }) {
     </nav>
     <article className="role-detail" id="role-detail" aria-label="Selected role details">
       <p className="eyebrow">Selected role</p>
-      <h2 aria-live="polite">{selected.title}</h2>
+      <h2>{selected.title}</h2>
       <p className="role-detail__meta">{selected.organization} · {selected.dates}</p>
       <p>{selected.summary}</p>
       {selected.metrics?.length > 0 && <dl className="role-metrics">{selected.metrics.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd><strong>{metric.value}</strong><span>{metric.detail}</span></dd></div>)}</dl>}

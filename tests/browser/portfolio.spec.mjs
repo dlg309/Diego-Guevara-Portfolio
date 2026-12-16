@@ -480,3 +480,27 @@ test('Back to top returns to the top and leaves no hash behind', async ({ page }
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(0);
   expect(new URL(page.url()).hash).toBe('');
 });
+
+test('small links meet the 24px target size and role changes announce once', async ({ page }) => {
+  await page.goto('./work/');
+  for (const selector of ['.workspace-evidence a', '.workspace-project-heading > a', '.brand']) {
+    const box = await page.locator(selector).first().boundingBox();
+    expect(box.height, selector).toBeGreaterThanOrEqual(24);
+  }
+  await page.goto('./');
+  expect((await page.locator('.featured-all').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  for (const path of ['./experience/', './background/']) {
+    await page.goto(path);
+    await expect(page.locator('main [aria-live]'), path).toHaveCount(1);
+  }
+});
+
+test('the menu button stays fully on screen after scrolling', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'phone layout only');
+  await page.goto('./work/pledge-reminders/');
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+  await expect(page.locator('.site-header')).toHaveClass(/site-header--scrolled/);
+  const box = await page.locator('.menu-toggle').boundingBox();
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(await page.locator('.site-header').evaluate(header => header.getBoundingClientRect().bottom));
+});
