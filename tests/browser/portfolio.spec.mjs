@@ -290,14 +290,22 @@ test('keyboard navigation, compact header, and mobile focus return', async ({ pa
   await page.locator('.brand').focus();
   await page.evaluate(() => window.scrollTo({ top: 500, behavior: 'instant' }));
   await expect(page.locator('.site-header')).toHaveClass(/site-header--scrolled/);
+  if (testInfo.project.name === 'desktop') {
+    // Wide screens keep the main navigation after scrolling, without a menu button.
+    await expect(page.getByRole('link', { name: 'Experience', exact: true })).toBeVisible();
+    await expect(page.locator('.menu-toggle')).toBeHidden();
+    const nav = await page.locator('.nav').boundingBox();
+    const resume = await page.locator('.header-resume').boundingBox();
+    expect(nav.x + nav.width + 8).toBeLessThanOrEqual(resume.x);
+    // Mid widths still collapse into the menu button.
+    await page.setViewportSize({ width: 900, height: 900 });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.evaluate(() => window.scrollTo({ top: 500, behavior: 'instant' }));
+    await expect(page.locator('.site-header')).toHaveClass(/site-header--scrolled/);
+  }
   await page.locator('.menu-toggle').evaluate(async menu => {
     await Promise.all(menu.getAnimations().map(animation => animation.finished.catch(() => undefined)));
   });
-  if (testInfo.project.name === 'desktop') {
-    const resume = await page.locator('.header-resume').boundingBox();
-    const menu = await page.getByRole('button', { name: 'Open navigation menu' }).boundingBox();
-    expect(resume.x + resume.width + 8).toBeLessThanOrEqual(menu.x);
-  }
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
