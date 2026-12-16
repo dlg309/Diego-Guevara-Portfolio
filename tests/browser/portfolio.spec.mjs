@@ -447,3 +447,27 @@ test('public pages show no internal TODO notes', async ({ page }) => {
     expect(await page.evaluate(() => document.body.textContent), path).not.toContain('TODO');
   }
 });
+
+test('section deep links scroll to their section below the sticky header', async ({ page }) => {
+  await page.goto('./work/echo-mountain/#results');
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(500);
+  const { top, header } = await page.evaluate(() => ({ top: document.getElementById('results').getBoundingClientRect().top, header: document.querySelector('.site-header').getBoundingClientRect().bottom }));
+  expect(top).toBeGreaterThanOrEqual(header);
+  expect(top).toBeLessThan(220);
+});
+
+test('Back restores the scroll position of the page you left', async ({ page }) => {
+  await page.goto('./');
+  await page.evaluate(() => window.scrollTo({ top: 1200, behavior: 'instant' }));
+  await page.goto('./experience/');
+  await page.goBack();
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(1150);
+});
+
+test('Back to top returns to the top and leaves no hash behind', async ({ page }) => {
+  await page.goto('./contact/');
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
+  await page.locator('footer a', { hasText: 'Back to top' }).click();
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(0);
+  expect(new URL(page.url()).hash).toBe('');
+});

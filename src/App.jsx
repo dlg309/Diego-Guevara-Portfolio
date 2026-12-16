@@ -5,6 +5,7 @@ import ContactActions from './ContactActions';
 import site from './content/site.json';
 import projects from './content/projects.json';
 import { setupScrollReveals } from './scrollReveals';
+import { reducedMotion, setupPageScroll } from './pageScroll';
 import SectionHeader from './SectionHeader';
 import ProjectPage from './ProjectPage';
 import WorkHub from './WorkHub';
@@ -130,15 +131,22 @@ const focusOptions = [
   { value: 'hobbies', label: 'Curious Interests', meta: 'Outside work', controls: 'hobbies', description: 'The interests and hobbies that keep me curious.' },
 ];
 
+function backToTop(event) {
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  document.getElementById('main')?.focus({ preventScroll: true });
+}
+
 export default function App({ page = 'home', projectSlug }) {
   const [selectedRoleIndex, setSelectedRoleIndex] = useState(0);
   const [backgroundFocus, setBackgroundFocus] = useState('about-story');
   const roleOptions = site.experience.map((item, index) => ({ value: index, label: item.title, meta: item.dates, controls: 'role-detail', description: `${item.organization} · ${item.dates}` }));
   const selectFocus = value => {
     setBackgroundFocus(value);
-    document.getElementById(value)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    document.getElementById(value)?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
   };
   useEffect(() => setupScrollReveals(), [page]);
+  useEffect(() => setupPageScroll(), []);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showLandscape, setShowLandscape] = useState(() => page === 'home' && window.matchMedia('(min-width: 1200px)').matches);
   useEffect(() => {
@@ -249,7 +257,7 @@ export default function App({ page = 'home', projectSlug }) {
           <ContactActions email={site.email} resume={site.resume} resumeDetailed={site.resumeDetailed} linkedin={site.linkedin} github={site.github} />
         </section>}
       </main>
-      <footer className="wrap"><span>© {new Date().getFullYear()} {site.name}</span><a href="#main">Back to top ↑</a><TextLink href={site.portfolioRepo}>Portfolio source</TextLink></footer>
+      <footer className="wrap"><span>© {new Date().getFullYear()} {site.name}</span><a href="#main" onClick={backToTop}>Back to top ↑</a><TextLink href={site.portfolioRepo}>Portfolio source</TextLink></footer>
     </>
   );
 }
