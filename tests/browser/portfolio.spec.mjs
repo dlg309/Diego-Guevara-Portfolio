@@ -38,6 +38,9 @@ test('all project routes refresh into the same seven-part case study structure',
     expect(response.ok(), entry.slug).toBe(true);
     await page.reload();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(entry.label);
+    const quick = page.locator('.project-page__heading .project-proof');
+    await expect(quick.locator('dt')).toHaveText(['I did', 'Result', 'Proof']);
+    await expect(quick).not.toContainText('TODO [VERIFY');
     await expect(page.locator('.case-study-section > h2')).toHaveText(headings);
     await expect(page.locator('.case-section-nav a')).toHaveText(headings);
     await expect(page.locator('.case-decision dt')).toHaveText(['Problem encountered', 'Investigation and research', 'Alternatives considered', 'Implementation decision', 'Verification and results', 'Lessons learned']);
