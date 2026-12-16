@@ -58,7 +58,11 @@ export default defineConfig({
           // Vite injects development scripts and styles, so enforce this policy
           // on the production build rather than breaking hot reload.
           if (context.server) return html;
-          return html.replace('<head>', `<head>\n    <meta http-equiv="Content-Security-Policy" content="${productionPolicy}" />`);
+          // Entry scripts block the first paint so visitors and view transitions
+          // never see the empty shell before React renders the page.
+          return html
+            .replace('<head>', `<head>\n    <meta http-equiv="Content-Security-Policy" content="${productionPolicy}" />`)
+            .replaceAll('<script type="module" crossorigin', '<script type="module" blocking="render" crossorigin');
         },
       },
     },

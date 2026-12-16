@@ -1,5 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
 import App from './App.jsx';
 import { siteHref } from './ProjectMedia.jsx';
 import pages from './content/project-pages.json';
@@ -24,4 +25,9 @@ else if (page === 'home' && legacySections[id]) destination = legacySections[id]
 else if (page === 'case-studies') destination = 'work/';
 
 if (destination) window.location.replace(siteHref(destination));
-else createRoot(document.getElementById('root')).render(<App page={page} projectSlug={document.documentElement.dataset.project} />);
+else {
+  // Render synchronously while the render-blocking entry script runs, so the
+  // first painted frame and cross-page view transitions show the real page.
+  const root = createRoot(document.getElementById('root'));
+  flushSync(() => root.render(<App page={page} projectSlug={document.documentElement.dataset.project} />));
+}

@@ -531,3 +531,18 @@ test('Group Customer Studio links its live demo from the project description', a
   await expect(images).toHaveCount(4);
   for (const image of await images.all()) await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
 });
+
+test('the first painted frame already shows the page and motion respects reduced motion', async ({ page }) => {
+  await page.addInitScript(() => requestAnimationFrame(() => { window.firstFrameHasMain = !!document.getElementById('main'); }));
+  await page.goto('./work/');
+  expect(await page.evaluate(() => window.firstFrameHasMain)).toBe(true);
+  expect(await page.locator('script[type="module"]').evaluateAll(scripts => scripts.every(script => script.getAttribute('blocking') === 'render'))).toBe(true);
+  const motion = () => page.evaluate(() => ({
+    progress: getComputedStyle(document.querySelector('.site-header'), '::after').animationName,
+    transitionName: getComputedStyle(document.querySelector('.site-header')).viewTransitionName,
+  }));
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  expect(await motion()).toEqual({ progress: 'scroll-progress', transitionName: 'site-header' });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await motion()).toEqual({ progress: 'none', transitionName: 'none' });
+});

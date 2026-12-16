@@ -7,12 +7,22 @@ export function setupScrollReveals(root = document) {
     node.classList.remove('reveal-pending');
     observer?.unobserve(node);
   };
+  // Cards that enter together reveal in a short cascade; the delay is cleared
+  // afterwards so hover feedback is never delayed.
+  const clearDelay = event => { if (event.target === event.currentTarget) event.currentTarget.style.transitionDelay = ''; };
+  const reveal = nodes => nodes.forEach((node, index) => {
+    if (index) {
+      node.style.transitionDelay = `${Math.min(index, 4) * 70}ms`;
+      node.addEventListener('transitionend', clearDelay, { once: true });
+    }
+    show(node);
+  });
   const update = () => {
     observer?.disconnect();
     targets.forEach(show);
     if (motion.matches || !('IntersectionObserver' in window)) return;
     observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (entry.isIntersecting) show(entry.target); });
+      reveal(entries.filter(entry => entry.isIntersecting).map(entry => entry.target));
     }, { rootMargin: '0px 0px -24px 0px' });
     targets.forEach(node => {
       node.classList.add('scroll-reveal');
@@ -30,7 +40,7 @@ export function setupScrollReveals(root = document) {
   root.addEventListener('focusin', onFocus);
   return () => {
     observer?.disconnect();
-    targets.forEach(node => node.classList.remove('reveal-pending', 'scroll-reveal'));
+    targets.forEach(node => { node.classList.remove('reveal-pending', 'scroll-reveal'); node.style.transitionDelay = ''; });
     motion.removeEventListener('change', update);
     root.removeEventListener('focusin', onFocus);
   };

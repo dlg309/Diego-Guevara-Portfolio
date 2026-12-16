@@ -779,3 +779,27 @@ body:has(.contact){background:#051122}
 figure.workspace-project-preview:has(img[data-shape="phone"]) { width: fit-content; max-width: 100%; }
 figure.workspace-project-preview img[data-shape="phone"] { width: auto; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .capability { transition: none; } .capability:hover { transform: none; } }
+/* Motion: cross-page fades, hero entrance, scroll progress and hover feedback. All CSS, off for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: page-out 160ms ease-in both; }
+  ::view-transition-new(root) { animation: page-in 320ms var(--ease-out) both; }
+  .hero-copy > *, .hero .project-landscape { animation: rise-in 640ms var(--ease-out) both; }
+  .hero-copy > :nth-child(2) { animation-name: rise-in-solid; animation-delay: 60ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 140ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 200ms; }
+  .hero-copy > :nth-child(n+5) { animation-delay: 260ms; }
+  .hero .project-landscape { animation-delay: 200ms; animation-duration: 900ms; }
+  @supports (animation-timeline: scroll()) {
+    .site-header::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: linear-gradient(90deg, #7894b5, var(--accent-strong)); content: ''; transform: scaleX(0); transform-origin: left; animation: scroll-progress linear both; animation-timeline: scroll(root); }
+  }
+  .workspace-tabs button, .workspace-section, .credential, .skill-group { transition: transform var(--motion) var(--ease-out), border-color var(--motion) var(--ease-out), background-color var(--motion) var(--ease-out); }
+  .workspace-tabs button:hover, .credential:hover, .skill-group:hover { border-color: var(--line); transform: translateY(-2px); }
+  .workspace-section:hover { border-color: var(--line); }
+}
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes rise-in-solid { from { transform: translateY(14px); } }
+@keyframes scroll-progress { to { transform: scaleX(1); } }
