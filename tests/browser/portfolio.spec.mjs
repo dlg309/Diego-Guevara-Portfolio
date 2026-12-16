@@ -107,7 +107,7 @@ test('case deep links and V1/V3 distinctions stay honest', async ({ page }) => {
   await page.goto('./work/echo-mountain-v1/');
   await expect(page.locator('#evidence a[href="https://dlg309.github.io/Echo-Mountain/"]')).toHaveCount(1);
   await expect(page.locator('#results')).toContainText('57 tests');
-  await expect(page.locator('#results')).toContainText('TODO [VERIFY METRIC]');
+  await expect(page.locator('#results')).toContainText('Metric pending verification');
   await page.goto('./work/zipheatmap/');
   await expect(page.locator('.case-media-grid img')).toHaveCount(8);
   await expect(page.locator('#results')).toContainText('no measured time-savings');
@@ -290,14 +290,22 @@ test('keyboard navigation, compact header, and mobile focus return', async ({ pa
   await page.locator('.brand').focus();
   await page.evaluate(() => window.scrollTo({ top: 500, behavior: 'instant' }));
   await expect(page.locator('.site-header')).toHaveClass(/site-header--scrolled/);
+  if (testInfo.project.name === 'desktop') {
+    // Wide screens keep the main navigation after scrolling, without a menu button.
+    await expect(page.getByRole('link', { name: 'Experience', exact: true })).toBeVisible();
+    await expect(page.locator('.menu-toggle')).toBeHidden();
+    const nav = await page.locator('.nav').boundingBox();
+    const resume = await page.locator('.header-resume').boundingBox();
+    expect(nav.x + nav.width + 8).toBeLessThanOrEqual(resume.x);
+    // Mid widths still collapse into the menu button.
+    await page.setViewportSize({ width: 900, height: 900 });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.evaluate(() => window.scrollTo({ top: 500, behavior: 'instant' }));
+    await expect(page.locator('.site-header')).toHaveClass(/site-header--scrolled/);
+  }
   await page.locator('.menu-toggle').evaluate(async menu => {
     await Promise.all(menu.getAnimations().map(animation => animation.finished.catch(() => undefined)));
   });
-  if (testInfo.project.name === 'desktop') {
-    const resume = await page.locator('.header-resume').boundingBox();
-    const menu = await page.getByRole('button', { name: 'Open navigation menu' }).boundingBox();
-    expect(resume.x + resume.width + 8).toBeLessThanOrEqual(menu.x);
-  }
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
@@ -438,4 +446,61 @@ test('Work selector includes secondary projects and bottom scrollspy reaches fin
     await expect(page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Status & Limitations'})).toHaveAttribute('aria-current','location');
     expect(await noOverflow(page)).toBe(true);
   }
+});
+
+test('public pages show no internal TODO notes', async ({ page }) => {
+  for (const path of ['./', './work/', './experience/', './background/', './contact/', ...projectPages.map(item => `./work/${item.slug}/`)]) {
+    await page.goto(path);
+    await expect(page.locator('main')).toBeVisible();
+    expect(await page.evaluate(() => document.body.textContent), path).not.toContain('TODO');
+  }
+});
+
+test('section deep links scroll to their section below the sticky header', async ({ page }) => {
+  await page.goto('./work/echo-mountain/#results');
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(500);
+  const { top, header } = await page.evaluate(() => ({ top: document.getElementById('results').getBoundingClientRect().top, header: document.querySelector('.site-header').getBoundingClientRect().bottom }));
+  expect(top).toBeGreaterThanOrEqual(header);
+  expect(top).toBeLessThan(220);
+});
+
+test('Back restores the scroll position of the page you left', async ({ page }) => {
+  await page.goto('./');
+  await page.evaluate(() => window.scrollTo({ top: 1200, behavior: 'instant' }));
+  await page.goto('./experience/');
+  await page.goBack();
+  // The browser's own restore arrives late on this site, so check quickly.
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY)), { timeout: 1000 }).toBeGreaterThan(1150);
+});
+
+test('Back to top returns to the top and leaves no hash behind', async ({ page }) => {
+  await page.goto('./contact/');
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
+  await page.locator('footer a', { hasText: 'Back to top' }).click();
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(0);
+  expect(new URL(page.url()).hash).toBe('');
+});
+
+test('small links meet the 24px target size and role changes announce once', async ({ page }) => {
+  await page.goto('./work/');
+  for (const selector of ['.workspace-evidence a', '.workspace-project-heading > a', '.brand']) {
+    const box = await page.locator(selector).first().boundingBox();
+    expect(box.height, selector).toBeGreaterThanOrEqual(24);
+  }
+  await page.goto('./');
+  expect((await page.locator('.featured-all').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  for (const path of ['./experience/', './background/']) {
+    await page.goto(path);
+    await expect(page.locator('main [aria-live]'), path).toHaveCount(1);
+  }
+});
+
+test('the menu button stays fully on screen after scrolling', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'phone layout only');
+  await page.goto('./work/pledge-reminders/');
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }));
+  await expect(page.locator('.site-header')).toHaveClass(/site-header--scrolled/);
+  const box = await page.locator('.menu-toggle').boundingBox();
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(await page.locator('.site-header').evaluate(header => header.getBoundingClientRect().bottom));
 });

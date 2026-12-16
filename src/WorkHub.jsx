@@ -36,7 +36,7 @@ function MetricCardRow({ slug }) {
 
 function EvidenceLinks({ project }) {
   const links = [...new Map([...(project.links || []),...(project.sections || []).flatMap(section => section.links || [])].map(link => [link.url,link])).values()];
-  return links.length ? <ul className="workspace-evidence">{links.map(link => <li key={link.url}><a href={link.url}>{link.label} ↗</a></li>)}</ul> : <p>TODO [VERIFY EVIDENCE]: add an approved public or redacted source.</p>;
+  return links.length ? <ul className="workspace-evidence">{links.map(link => <li key={link.url}><a href={link.url}>{link.label} ↗</a></li>)}</ul> : <p>Evidence pending.</p>;
 }
 
 function CaseStudyBody({ slug, project, study }) {
