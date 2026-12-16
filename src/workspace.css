@@ -26,7 +26,8 @@
 .workspace-toc a[aria-current]>span{background:var(--accent)}
 .workspace-card{scroll-margin-top: calc(var(--anchor-shift) + var(--header-height) + var(--space-4));min-width:0;padding:var(--space-8);border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
 .workspace-project-heading h2{margin-block:var(--space-2);font-size:var(--section-size)}
-.workspace-project-heading>a{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--space-3);color:var(--accent);font-size:.875rem}
+.workspace-project-links{display:flex;flex-wrap:wrap;gap:0 var(--space-6);margin-top:var(--space-3)}
+.workspace-project-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:.875rem}
 .workspace-project-preview{max-width:52rem;margin-top:var(--space-5)}
 .workspace-project-preview video,.workspace-project-preview img{display:block;width:100%;height:auto;max-height:28rem;object-fit:contain;border:1px solid var(--line-soft);border-radius:var(--radius-small);background:var(--bg)}
 .workspace-project-preview figcaption{margin-top:var(--space-2);color:var(--meta);font-size:.75rem}

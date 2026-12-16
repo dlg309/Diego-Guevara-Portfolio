@@ -40,7 +40,7 @@ export default function ProjectPage({ slug }) {
   const study = caseStudies[slug];
   if (!entry || !project || !study) return <section className="section wrap"><h1>Project unavailable</h1><a href={siteHref('work/')}>View all work</a></section>;
   return <section className="section wrap project-page" aria-labelledby="project-page-title">
-    <div className="project-page__heading"><p className="eyebrow">Selected work / {entry.label}</p><h1 id="project-page-title">{entry.label}</h1><p>{project.summary}</p></div>
+    <div className="project-page__heading"><p className="eyebrow">Selected work / {entry.label}</p><h1 id="project-page-title">{entry.label}</h1><p>{project.summary}</p>{project.demoUrl && <div className="project-page__demo"><TextLink href={project.demoUrl}>Try the live demo</TextLink></div>}</div>
     <div className="project-page__layout">
       <aside className="project-page__rail" aria-label="Project and section navigation">
         <ProjectNavigation slug={slug} />
