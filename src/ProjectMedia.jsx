@@ -12,7 +12,7 @@ export function TextLink({ href, children, className = 'text-link' }) {
 }
 
 export function ProjectImage({ image, eager = false, className = '' }) {
-  return <img className={className} src={assetHref(image.src)} alt={image.alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />;
+  return <img className={className} src={assetHref(image.src)} alt={image.alt} width={image.width} height={image.height} data-shape={image.height > image.width ? 'phone' : undefined} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />;
 }
 
 export function ProjectVideo({ project, className = '' }) {
