@@ -8,13 +8,18 @@ import engineering from './content/engineering.json';
 import { ProjectImage, ProjectVideo, siteHref } from './ProjectMedia';
 import PageHero from './PageHero';
 
+// Work page reading order. Other pages keep the shared project-pages.json order.
+const workOrder = ['echo-mountain', 'zipheatmap', 'registration-reconciliation', 'pledge-reminders', 'customer-studio', 'echo-mountain-v1', 'alpfa-points', 'tempo-ai', 'rps', 'personal-portfolio'];
+const FEATURED_SLUG = 'echo-mountain';
+const workPages = workOrder.map(slug => pages.find(item => item.slug === slug)).filter(Boolean);
+
 function initialProject() {
   const requested = new URLSearchParams(window.location.search).get('project');
-  return pages.some(item => item.slug === requested) ? requested : pages[0].slug;
+  return pages.some(item => item.slug === requested) ? requested : FEATURED_SLUG;
 }
 
 function ProjectSwitcher({ selected, onSelect }) {
-  return <section className="workspace-switcher" aria-label="Explore projects"><p className="workspace-label">Explore Projects</p><div className="workspace-tabs">{pages.map((entry, index) => <button key={entry.slug} type="button" aria-pressed={selected === entry.slug} onClick={() => onSelect(entry.slug)}><span className="workspace-tab-icon" aria-hidden="true">{config.projects.find(item => item.slug === entry.slug)?.icon || '◇'}</span><span><strong>{entry.label}</strong><small>{studies[entry.slug].capability}</small></span>{selected === entry.slug && <span className="workspace-active">{index === 0 ? 'ACTIVE • FEATURED' : 'ACTIVE'}</span>}</button>)}</div></section>;
+  return <section className="workspace-switcher" aria-label="Explore projects"><p className="workspace-label">Explore Projects</p><div className="workspace-tabs">{workPages.map(entry => <button key={entry.slug} type="button" aria-pressed={selected === entry.slug} onClick={() => onSelect(entry.slug)}><span className="workspace-tab-icon" aria-hidden="true">{config.projects.find(item => item.slug === entry.slug)?.icon || '◇'}</span><span><strong>{entry.label}</strong><small>{studies[entry.slug].capability}</small></span>{selected === entry.slug && <span className="workspace-active">{entry.slug === FEATURED_SLUG ? 'ACTIVE • FEATURED' : 'ACTIVE'}</span>}</button>)}</div></section>;
 }
 
 function TableOfContentsSidebar({ active }) {

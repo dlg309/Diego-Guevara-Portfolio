@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" rx="10" fill="#173b65" stroke="#9bb8d8" stroke-width="2" />
-  <text x="32" y="41" fill="#c8e1ff" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">DG</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="14" fill="#232831" stroke="#93C5FD" stroke-width="4"/><path fill="#E2E8F0" fill-rule="evenodd" d="M9 16h10q12 0 12 16T19 48H9zm7 7v18h3q5 0 5-9t-5-9z"/><path fill="#E2E8F0" d="M55 20l-4 5q-3-3-6-2-5 1-5 9t6 9h3v-6h-5v-6h12v16q-4 4-11 3-12-1-12-16t12-16q6-1 10 4"/></svg>
