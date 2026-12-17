@@ -5,17 +5,20 @@ import { readFileSync } from 'node:fs';
 const site = JSON.parse(readFileSync('src/content/site.json', 'utf8'));
 const projectPages = JSON.parse(readFileSync('src/content/project-pages.json', 'utf8'));
 const headings = ['Overview', 'Problem', 'Solution', 'Architecture', 'Development', 'Results', 'Evidence'];
+const workOrder = ['echo-mountain', 'zipheatmap', 'registration-reconciliation', 'pledge-reminders', 'customer-studio', 'echo-mountain-v1', 'alpfa-points', 'tempo-ai', 'rps', 'personal-portfolio'];
+const workLabels = ['Echo Mountain V3', 'ZipHeatMap', 'Registration Reconciliation', 'Pledge Reminder Automation', 'Group Customer Studio', 'Echo Mountain V1', 'ALPFA NJIT Chapter App', 'Tempo AI', 'Rock, Paper, Scissors', 'Personal Portfolio'];
 const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 test('Work reference workspace switches project data and keeps direct routes', async ({ page }) => {
   await page.goto('./work/');
   await expect(page.getByRole('heading',{level:1})).toHaveText('Projects with Purpose');
   await expect(page.locator('.workspace-tabs button')).toHaveCount(projectPages.length);
-  await expect(page.locator('.workspace-tabs button strong')).toHaveText(projectPages.map(item => item.label));
-  await expect(page.locator('.workspace-tab-icon')).toHaveText(['⇄', '⌘', '◎', '◇', '≋', '▦', '☆', '◇', '❖', '✂︎']);
+  expect(new Set(workOrder)).toEqual(new Set(projectPages.map(item => item.slug)));
+  await expect(page.locator('.workspace-tabs button strong')).toHaveText(workLabels);
+  await expect(page.locator('.workspace-tab-icon')).toHaveText(['◇', '◎', '⇄', '⌘', '▦', '◇', '☆', '≋', '✂︎', '❖']);
   await expect(page.locator('.nav-link')).toHaveText(['Home','Work','Experience','Background','Contact']);
   await expect(page.locator('.brand small')).toHaveText('BUSINESS + TECHNOLOGY');
-  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Registration Reconciliation');
+  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Echo Mountain V3');
   await page.locator('.workspace-tabs button').filter({hasText:'Tempo AI'}).click();
   await expect(page.locator('.workspace-project-heading h2')).toHaveText('Tempo AI');
   await expect(page).toHaveURL(/project=tempo-ai/);
@@ -28,6 +31,67 @@ test('Work reference workspace switches project data and keeps direct routes', a
   await expect(page).toHaveURL(/\/work\/tempo-ai\/$/);
   await page.goto('./work/#alpfa');
   await expect(page).toHaveURL(/\/work\/alpfa-points\/$/);
+});
+
+test('Work switcher features Echo Mountain V3, honours deep links and keeps history working', async ({ page }) => {
+  const tabs = page.locator('.workspace-tabs button');
+  const badges = page.locator('.workspace-active');
+  await page.goto('./work/');
+  await expect(tabs.nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.workspace-tabs button[aria-pressed="true"]')).toHaveCount(1);
+  await expect(badges).toHaveText(['ACTIVE • FEATURED']);
+  await expect(tabs.nth(0).locator('.workspace-active')).toHaveCount(1);
+  for (const [query, title] of [['zipheatmap', 'ZipHeatMap'], ['echo-mountain-v1', 'Echo Mountain V1']]) {
+    await page.goto(`./work/?project=${query}`);
+    await expect(page.locator('.workspace-project-heading h2')).toHaveText(title);
+    await expect(tabs.nth(workOrder.indexOf(query))).toHaveAttribute('aria-pressed', 'true');
+    await expect(badges).toHaveText(['ACTIVE']);
+  }
+  await page.goto('./work/?project=not-a-project');
+  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Echo Mountain V3');
+  await expect(badges).toHaveText(['ACTIVE • FEATURED']);
+  await tabs.filter({ hasText: 'Echo Mountain V1' }).click();
+  await expect(page).toHaveURL(/project=echo-mountain-v1/);
+  await expect(badges).toHaveText(['ACTIVE']);
+  await tabs.filter({ hasText: 'ZipHeatMap' }).click();
+  await page.goBack();
+  await expect(page.locator('.workspace-project-heading h2')).toHaveText('Echo Mountain V1');
+  await expect(badges).toHaveText(['ACTIVE']);
+  await page.goForward();
+  await expect(page.locator('.workspace-project-heading h2')).toHaveText('ZipHeatMap');
+  await tabs.nth(0).click();
+  await expect(badges).toHaveText(['ACTIVE • FEATURED']);
+});
+
+test('page headers render one hologram per page and respond to pointer and keyboard', async ({ page }) => {
+  for (const [path, variant, title] of [['./work/', 'crystal', 'Crystal Core'], ['./experience/', 'signal', 'Signal Sphere'], ['./background/', 'orbital', 'Orbital Clock']]) {
+    await page.goto(path);
+    const holo = page.locator('.page-hero canvas');
+    await expect(holo).toHaveCount(1);
+    await expect(holo).toHaveAttribute('data-holo', variant);
+    await expect(holo).toHaveAttribute('aria-label', `Pause ${title}. Drag or use arrow keys to rotate.`);
+    await holo.focus();
+    await page.keyboard.press('Enter');
+    await expect(holo).toHaveAttribute('aria-pressed', 'true');
+    await expect(holo).toHaveAttribute('aria-label', `Resume ${title}. Drag or use arrow keys to rotate.`);
+    await page.keyboard.press(' ');
+    await expect(holo).toHaveAttribute('aria-pressed', 'false');
+    expect(await noOverflow(page)).toBe(true);
+  }
+});
+
+test('page headers start still under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./experience/');
+  await expect(page.locator('.page-hero canvas')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('contact hero stacks the supporting sentence under a full-width heading', async ({ page }) => {
+  await page.goto('./contact/');
+  const heading = await page.locator('.contact-hero h1').boundingBox();
+  const copy = await page.locator('.contact-hero__body p').boundingBox();
+  expect(copy.y).toBeGreaterThan(heading.y + heading.height - 1);
+  expect(Math.abs(copy.x - heading.x)).toBeLessThan(1);
 });
 
 test('all project routes refresh into the same seven-part case study structure', async ({ page, request }) => {

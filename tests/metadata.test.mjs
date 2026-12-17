@@ -31,6 +31,10 @@ test('homepage metadata uses the verified Pages URL and existing preview assets'
   assert.ok(existsSync('public/visuals/portfolio-social.png'));
   assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\.\/visuals\/favicon\.svg\?v=blue"\s*\/>/);
   assert.ok(existsSync('public/visuals/favicon.svg'));
+  const favicon = readFileSync('public/visuals/favicon.svg', 'utf8');
+  assert.match(favicon, /fill="#232831" stroke="#93C5FD"/);
+  assert.equal(favicon.match(/fill="#E2E8F0"/g)?.length, 2);
+  assert.doesNotMatch(favicon, /<text/);
 });
 
 test('each portfolio page has its own metadata and a build entry', () => {

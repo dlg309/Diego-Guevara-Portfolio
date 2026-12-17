@@ -264,7 +264,7 @@ export default function App({ page = 'home', projectSlug }) {
         {page === 'contact' && <section className="section contact wrap" id="contact" aria-labelledby="contact-title">
           <header className="contact-hero">
             <div className="contact-hero__meta"><span className="contact-hero__label"><span aria-hidden="true">●</span> CONTACT</span><span className="contact-hero__availability"><span aria-hidden="true">●</span> Available for opportunities · EST</span></div>
-            <div className="contact-hero__grid"><h1 id="contact-title">Let’s make something useful.</h1><p>Have an opportunity or a project in mind? I’d welcome a conversation.</p></div>
+            <div className="contact-hero__body"><h1 id="contact-title">Let’s make something useful.</h1><p>Have an opportunity or a project in mind? I’d welcome a conversation.</p></div>
           </header>
           <ContactActions email={site.email} resume={site.resume} resumeDetailed={site.resumeDetailed} linkedin={site.linkedin} github={site.github} />
         </section>}
