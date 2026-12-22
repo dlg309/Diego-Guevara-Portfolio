@@ -193,3 +193,9 @@ Colour-only change; layout, content, typography and behaviour are unchanged. Tok
 - Replaced the five-landmark hero landscape with Diego's approved seven-island map (ALPFA NJIT Chapter App, ZipHeatMap, Tempo AI, Echo Mountain V3, Registration Reconciliation, Group Customer Studio, Pledge Reminder Automation), ported from his standalone reference into `src/ProjectLandscape.jsx` with scoped CSS.
 - The map now renders at every width (it was hidden below 1200px). A same-size placeholder reserves its space while the lazy chunk loads. When the hero stacks (below 1200px) the map is centred and capped at 40rem.
 - Twelve connections with a 3.5s pulse; reduced motion hides the pulses and the hover lift.
+
+## 2026-12-22 · Lighthouse review and screenshot sizes
+
+- Lighthouse 13.9.1, one local run per page on seven pages of the production build: performance 98 to 99 on mobile and 100 on desktop; accessibility, best practices and SEO 100 on both.
+- Image `sizes` now match how screenshots are displayed, so standard-density desktop screens load the 640px WebP copies in galleries. Image transfer at 1440x900 after scrolling each page: Work 1033 to 300 kB, ALPFA 688 to 144 kB, Echo Mountain V3 1667 to 401 kB, ZipHeatMap 821 to 422 kB. High-density screens still load full-size landscape screenshots so interface text stays sharp.
+- Left alone on purpose: the render-blocking entry script (prevents an empty first frame) and unused JavaScript (React and shared page code; scores are already at the target).
