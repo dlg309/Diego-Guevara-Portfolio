@@ -18,8 +18,16 @@ function imageSrcSet(image) {
   return `${assetHref(thumbnail)} 640w, ${assetHref(image.src)} ${image.width}w`;
 }
 
-export function ProjectImage({ image, eager = false, className = '', sizes = '(max-width: 760px) 100vw, 50vw' }) {
-  return <img className={className} src={assetHref(image.src)} srcSet={imageSrcSet(image)} sizes={imageSrcSet(image) ? sizes : undefined} alt={image.alt} width={image.width} height={image.height} data-shape={image.height > image.width ? 'phone' : undefined} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />;
+// Portrait shots are capped by height (28rem at most), so their width follows from their shape.
+const portraitSize = image => image.height > image.width && `${Math.ceil(448 * image.width / image.height)}px`;
+
+// The default suits the case-study and Work galleries, which never show an image wider than 460px on desktop.
+// High-density screens keep the full-size file so interface text stays sharp.
+const gallerySizes = '(max-width: 760px) 100vw, (min-resolution: 1.5dppx) 50vw, 460px';
+
+export function ProjectImage({ image, eager = false, className = '', sizes = gallerySizes }) {
+  const srcSet = imageSrcSet(image);
+  return <img className={className} src={assetHref(image.src)} srcSet={srcSet} sizes={srcSet ? portraitSize(image) || sizes : undefined} alt={image.alt} width={image.width} height={image.height} data-shape={image.height > image.width ? 'phone' : undefined} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" />;
 }
 
 export function ProjectVideo({ project, className = '' }) {
