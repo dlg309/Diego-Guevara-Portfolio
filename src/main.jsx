@@ -21,7 +21,7 @@ try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { /* Ignor
 const legacyProject = pages.find(entry => entry.projectId === id) || pages.find(entry => entry.slug === id);
 let destination;
 if (['home', 'work', 'case-studies'].includes(page) && legacyProject) destination = `work/${legacyProject.slug}/`;
-else if (page === 'home' && legacySections[id]) destination = legacySections[id];
+else if (page === 'home' && Object.hasOwn(legacySections, id)) destination = legacySections[id];
 else if (page === 'case-studies') destination = 'work/';
 
 if (destination) window.location.replace(siteHref(destination));

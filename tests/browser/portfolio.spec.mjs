@@ -555,6 +555,16 @@ test('the documented flow card lives in the Architecture section for every proje
   await expect(page.locator('#architecture .workspace-diagram p[aria-live]')).toHaveText(await steps.nth(1).innerText().then(text => text.replace(/^\d+\s*/, '')));
 });
 
+test('gallery screenshots load the small copy on standard screens', async ({ page }) => {
+  await page.goto('./work/alpfa-points/');
+  const shots = page.locator('.case-media-grid img[srcset][data-shape="phone"]');
+  expect(await shots.count()).toBeGreaterThan(0);
+  for (const shot of await shots.all()) {
+    await shot.scrollIntoViewIfNeeded();
+    await expect.poll(() => shot.evaluate(img => img.currentSrc)).toContain('/thumbs/');
+  }
+});
+
 test('Group Customer Studio links its live demo from the project description', async ({ page }) => {
   const demo = 'https://dlg309.github.io/Group-Customer-Studio/';
   await page.goto('./work/?project=customer-studio');
@@ -603,4 +613,11 @@ test('the branded 404 page links back into the portfolio', async ({ page }) => {
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await page.getByRole('link', { name: 'See all projects' }).click();
   await expect(page).toHaveURL(/\/work\/$/);
+});
+
+test('Built-in property names in the hash do not break the home page', async ({ page }) => {
+  for (const hash of ['constructor', '__proto__', 'toString']) {
+    await page.goto(`./?case=${hash}#${hash}`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  }
 });

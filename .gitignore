@@ -4,6 +4,8 @@ dist/
 private/*
 !private/README.md
 .DS_Store
+# Windows download markers, including the renamed form WSL and Git create.
+*Zone.Identifier
 
 # Environment files may contain credentials; keep the sample shareable.
 .env
