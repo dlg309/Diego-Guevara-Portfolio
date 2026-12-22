@@ -604,3 +604,10 @@ test('the branded 404 page links back into the portfolio', async ({ page }) => {
   await page.getByRole('link', { name: 'See all projects' }).click();
   await expect(page).toHaveURL(/\/work\/$/);
 });
+
+test('Built-in property names in the hash do not break the home page', async ({ page }) => {
+  for (const hash of ['constructor', '__proto__', 'toString']) {
+    await page.goto(`./?case=${hash}#${hash}`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  }
+});
