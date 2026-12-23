@@ -4,6 +4,13 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # eslint-plugin-jsx-a11y supports ESLint 9 at most, so a major bump breaks npm ci.
+    # Remove these once the plugin supports ESLint 10.
+    ignore:
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

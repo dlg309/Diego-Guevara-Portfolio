@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
+import { internalNotes } from '../internal-notes.mjs';
 
 const site = JSON.parse(readFileSync('src/content/site.json', 'utf8'));
 const projectPages = JSON.parse(readFileSync('src/content/project-pages.json', 'utf8'));
@@ -104,10 +105,13 @@ test('all project routes refresh into the same seven-part case study structure',
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(entry.label);
     const quick = page.locator('.project-page__heading .project-proof');
     await expect(quick.locator('dt')).toHaveText(['I did', 'Result', 'Proof']);
-    await expect(quick).not.toContainText('TODO [VERIFY');
     await expect(page.locator('.case-study-section > h2')).toHaveText(headings);
     await expect(page.locator('.case-section-nav a')).toHaveText(headings);
-    await expect(page.locator('.case-decision dt')).toHaveText(['Problem encountered', 'Investigation and research', 'Alternatives considered', 'Implementation decision', 'Verification and results', 'Lessons learned']);
+    // Fields without a public answer are left out; the rest keep their order.
+    const decisions = await page.locator('.case-decision dt').allTextContents();
+    expect(decisions, entry.slug).toEqual(['Problem encountered', 'Investigation and research', 'Alternatives considered', 'Implementation decision', 'Verification and results', 'Lessons learned'].filter(label => decisions.includes(label)));
+    expect(decisions, entry.slug).toEqual(expect.arrayContaining(['Problem encountered', 'Implementation decision']));
+    for (const detail of await page.locator('.case-study-section dd, .case-study-section p').allTextContents()) expect(detail.trim(), entry.slug).not.toBe('');
     await expect(page.locator('.nav-link[aria-current="page"]')).toHaveText('Work');
     await expect(page.getByRole('heading', { name: 'AI collaboration', exact: true })).toHaveCount(0);
     expect(await noOverflow(page), entry.slug).toBe(true);
@@ -174,7 +178,7 @@ test('case deep links and V1/V3 distinctions stay honest', async ({ page }) => {
   await page.goto('./work/echo-mountain-v1/');
   await expect(page.locator('#evidence a[href="https://dlg309.github.io/Echo-Mountain/"]')).toHaveCount(1);
   await expect(page.locator('#results')).toContainText('57 tests');
-  await expect(page.locator('#results')).toContainText('Metric pending verification');
+  await expect(page.locator('#results')).toContainText('November 12, 2026');
   await page.goto('./work/zipheatmap/');
   await expect(page.locator('.case-media-grid img')).toHaveCount(8);
   await expect(page.locator('#results')).toContainText('no measured time-savings');
@@ -483,11 +487,11 @@ test('Work selector includes secondary projects and bottom scrollspy reaches fin
   }
 });
 
-test('public pages show no internal TODO notes', async ({ page }) => {
-  for (const path of ['./', './work/', './experience/', './background/', './contact/', ...projectPages.map(item => `./work/${item.slug}/`)]) {
+test('public pages show no internal notes', async ({ page }) => {
+  for (const path of ['./', './work/', './experience/', './background/', './contact/', ...projectPages.flatMap(item => [`./work/${item.slug}/`, `./work/?project=${item.slug}`])]) {
     await page.goto(path);
     await expect(page.locator('main')).toBeVisible();
-    expect(await page.evaluate(() => document.body.textContent), path).not.toContain('TODO');
+    expect(await page.evaluate(() => document.body.textContent), path).not.toMatch(internalNotes);
   }
 });
 

@@ -199,3 +199,12 @@ Colour-only change; layout, content, typography and behaviour are unchanged. Tok
 - Lighthouse 13.9.1, one local run per page on seven pages of the production build: performance 98 to 99 on mobile and 100 on desktop; accessibility, best practices and SEO 100 on both.
 - Image `sizes` now match how screenshots are displayed, so standard-density desktop screens load the 640px WebP copies in galleries. Image transfer at 1440x900 after scrolling each page: Work 1033 to 300 kB, ALPFA 688 to 144 kB, Echo Mountain V3 1667 to 401 kB, ZipHeatMap 821 to 422 kB. High-density screens still load full-size landscape screenshots so interface text stays sharp.
 - Left alone on purpose: the render-blocking entry script (prevents an empty first frame) and unused JavaScript (React and shared page code; scores are already at the target).
+
+## 2026-12-23 · Internal notes removed from public pages
+
+- The build used to turn `TODO [...]` notes into public labels such as "Pending confirmation" on all ten project pages. It now removes them, and pages leave out fields with no other text. The notes stay in the source JSON.
+- Sentences written as audit notes ("this checkout", "not rerun here") were reworded in plain language. Real limits stay, such as prototype status and unverified live services.
+- Filler "Recorded / Pending / Open" cards were removed from Work. Pledge Reminder Automation shows its test-batch counts instead.
+- Diego confirmed he can support the Experience numbers (30% to 90%; 330 reviewed, 259 matched, 71 missing; 30-donor test), so the Registration and Pledge pages now state their counts. No redacted report is stored here yet.
+- AI assistance on Pledge Reminder Automation, Registration Reconciliation, ZipHeatMap, ALPFA and Echo Mountain V1 now follows Diego's own account (2026-12-23): about 50/50, used to plan, research and build the frameworks.
+- Dependencies: ESLint stays on 9 until `eslint-plugin-jsx-a11y` supports 10; Dependabot skips the major bump.

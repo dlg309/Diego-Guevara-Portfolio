@@ -33,11 +33,11 @@
       },
       {
         "title": "Evidence and checks",
-        "text": "The maps made the geographic pattern easier to see and present to department leadership. The screenshots below show the MATLAB app using sample or public data, as confirmed by Diego; they do not verify the packaged Windows app, which was unavailable to rerun during this review."
+        "text": "The maps made the geographic pattern easier to see and present to department leadership. The screenshots below show the MATLAB app using sample or public data, not the packaged Windows version."
       },
       {
         "title": "Status, limitations, and privacy",
-        "text": "The app was packaged for Windows, but it was not available to rerun during this review. I have no measured time-savings figure or documented leadership decision to report. The published screenshots use sample or public data; real donor records, input spreadsheets, and maps based on private donor data remain unpublished."
+        "text": "The app was packaged for Windows. I have no measured time-savings figure to report. The published screenshots use sample or public data; real donor records, input spreadsheets, and maps based on private donor data remain unpublished."
       }
     ],
     "links": [],
@@ -168,7 +168,7 @@
       },
       {
         "title": "Status & limitations",
-        "text": "The project documentation says core features are implemented, with final visual polish, cross-device QA, and production builds still ahead. The repository includes a legacy upload backend, but not the source for the production Cloudflare Worker. I did not retest the production integration for this portfolio. Expo Go cannot run its custom Swift modules."
+        "text": "The project documentation says core features are implemented, with final visual polish, cross-device QA, and production builds still ahead. The repository includes a legacy upload backend, but not the source for the production Cloudflare Worker. Expo Go cannot run its custom Swift modules."
       }
     ],
     "links": [
@@ -272,7 +272,7 @@
       },
       {
         "title": "What was checked",
-        "text": "The published rebuild branch’s progress record reports 43 unit, 22 embedded-database, and 10 desktop/mobile browser tests. The browser tests use mocked external services; the project record says live Supabase, Gemini, calendar-feed, and hosted-cron integrations remain unverified. For this portfolio, a mocked manual-planning flow was run locally to capture the interface with fictional data.",
+        "text": "The published rebuild branch’s progress record reports 43 unit, 22 embedded-database, and 10 desktop/mobile browser tests. The browser tests use mocked external services; the project record says live Supabase, Gemini, calendar-feed, and hosted-cron integrations remain unverified. The screenshots show a local run with fictional data.",
         "links": [
           {
             "label": "Read rebuild verification and open limits",
@@ -282,7 +282,7 @@
       },
       {
         "title": "Version & limitations",
-        "text": "The Next.js rebuild is published on the revamp/tempo-next branch (reviewed November 12, 2026, at commit 44377e9). The project README says it has no production deployment. The repository’s default main branch remains the earlier React/Vite and FastAPI version; the screenshot’s exact commit is not recorded.",
+        "text": "The Next.js rebuild is published on the revamp/tempo-next branch (reviewed November 12, 2026, at commit 44377e9). The project README says it has no production deployment. The repository’s default main branch remains the earlier React/Vite and FastAPI version.",
         "links": [
           {
             "label": "View published rebuild branch",
@@ -370,7 +370,7 @@
       },
       {
         "title": "My contribution and project context",
-        "text": "I added the initial prototype and iterated on game modes, controls, and tests. The public repository lists my account as its sole contributor. Its history includes the initial prototype and later feature and test commits. The records do not state whether I used development assistance, so I am not making a claim about that."
+        "text": "I added the initial prototype and iterated on game modes, controls, and tests. The public repository lists my account as its sole contributor. Its history includes the initial prototype and later feature and test commits."
       },
       {
         "title": "What was built",
@@ -402,7 +402,7 @@
       },
       {
         "title": "Limitations & next steps",
-        "text": "The game remains a prototype. Automated checks and a short live demo run do not establish performance across all devices or a complete manual gameplay review. This is V1 browser evidence; it does not verify the separate Echo Mountain V3 Unity source or Windows builds."
+        "text": "The game remains a prototype. Automated checks and a short live demo run do not establish performance across all devices or a complete manual gameplay review."
       }
     ],
     "links": [
@@ -464,7 +464,7 @@
       "Software"
     ],
     "kind": "Individual project · Unity / Windows",
-    "status": "V3 Windows prototype · Physical feel review pending",
+    "status": "V3 Windows prototype · Riding feel still under review",
     "title": "Echo Mountain V3",
     "summary": "A Unity snowboarding sandbox with connected Sunset Basin drop-ins, trick and rail riding, and rider/board customization.",
     "role": "Project direction (coding-agent-assisted development)",
@@ -499,7 +499,7 @@
       },
       {
         "title": "Version history",
-        "text": "V1 is the separate browser prototype. Diego clarified that V2 was an earlier stage of V3 with fewer features and the pre-revamp map, rather than a separate final project. The main Unity branch describes the older Glacier Pass/Pine/Summit course; the V3 asset-and-riding-refresh branch documents Sunset Basin Free Roam."
+        "text": "V1 is the separate browser prototype. V2 was an earlier stage of V3 with fewer features and the pre-revamp map, rather than a separate final project. The main Unity branch describes the older Glacier Pass/Pine/Summit course; the V3 asset-and-riding-refresh branch documents Sunset Basin Free Roam."
       },
       {
         "title": "The documented V3 loop",
@@ -541,7 +541,7 @@
       },
       {
         "title": "Recorded results and limits",
-        "text": "The December 5 V3 QA/STATUS entries report 124/124 graphical Unity PlayMode tests, a successful Windows build, and menu/Ride/Pause/HUD inspection. These are source-reported results, not a new portfolio rerun. Physical feel and manual jump review remain pending. The supplied screenshots and gameplay recording show interface and riding states; broader performance/device acceptance still needs evidence.",
+        "text": "The December 5 V3 QA/STATUS entries report 124/124 graphical Unity PlayMode tests, a successful Windows build, and menu/Ride/Pause/HUD inspection. Riding feel and manual jump review are still open. The supplied screenshots and gameplay recording show interface and riding states; performance on other devices has not been tested.",
         "links": [
           {
             "label": "Read the V3 status and open checks",
@@ -676,7 +676,7 @@
       },
       {
         "title": "Status and limitations",
-        "text": "The public GitHub Pages demo is a browser-only simulation with fictional data and simulated authentication. Visitors sign in with a public demo account or register a fictional volunteer account. Volunteers plan shifts and follow decisions in My Requests; coordinators work from a weekly calendar and request queue. Demo data stays in that browser until Reset demo or the browser data is cleared. The original Flask/SQLite app runs locally and retains its transaction and persistence checks. Human usability review and simulated acceptance remain pending."
+        "text": "The public GitHub Pages demo is a browser-only simulation with fictional data and simulated authentication. Visitors sign in with a public demo account or register a fictional volunteer account. Volunteers plan shifts and follow decisions in My Requests; coordinators work from a weekly calendar and request queue. Demo data stays in that browser until Reset demo or the browser data is cleared. The original Flask/SQLite app runs locally and retains its transaction and persistence checks. Usability testing with real users has not been done yet."
       }
     ],
     "links": [
@@ -782,7 +782,7 @@
       },
       {
         "title": "Evidence and checks",
-        "text": "Verification includes content and asset checks, Node tests, Knip for unused code, Size Limit for bundle budgets, Playwright browser and responsive tests, and Axe accessibility scans. The historical optimization audit records a 25.5% reduction in compressed JavaScript during that pass, following dependency removal and code cleanup. This is a recorded bundle-size result, not a current bundle measurement or a measured loading-time improvement.",
+        "text": "Verification includes content and asset checks, Node tests, Knip for unused code, Size Limit for bundle budgets, Playwright browser and responsive tests, and Axe accessibility scans. The historical optimization audit records a 25.5% reduction in compressed JavaScript during that pass, following dependency removal and code cleanup. That figure describes file size at the time, not loading speed.",
         "links": [
           {
             "label": "Read the measured optimization audit",
@@ -847,7 +847,7 @@
       },
       {
         "title": "My contribution & process",
-        "text": "I agreed on the rules and checks, requested the recent-history and streak extensions, and reviewed a round and keyboard replay. A coding agent implemented changes from the provided starter and ran checks; the project record separates that assistance from my own observations."
+        "text": "I agreed on the rules and checks, requested the recent-history and streak extensions, and reviewed a round and keyboard replay. A coding agent implemented changes from the provided starter and ran checks."
       },
       {
         "title": "Decisions",
@@ -865,7 +865,7 @@
       },
       {
         "title": "Limitation & next step",
-        "text": "Refreshing a completed submission can replay the last move. A redirect after submission is a documented follow-up. The record distinguishes automated checks from the round I personally reviewed."
+        "text": "Refreshing a completed submission can replay the last move. A redirect after submission is a documented follow-up. I also played and reviewed a round myself."
       }
     ],
     "links": [

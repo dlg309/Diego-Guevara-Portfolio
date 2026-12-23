@@ -1,0 +1,2 @@
+// Wording that belongs in maintenance notes, never on a published page.
+export const internalNotes = /TODO|pending (?:verification|confirmation)|(?:evidence|media|details) pending|(?:local|this) checkout|not rerun|site\.json|projects\.json|PORTFOLIO_RECORD|existing (?:portfolio|project|experience) (?:content|entry)|source-reported|portfolio (?:edit|update)|confirmed by Diego|verification notes/i;
