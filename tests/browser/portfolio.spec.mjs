@@ -239,7 +239,7 @@ test('home, hub and case studies retain links, assets, headings and accessibilit
   await expect(islands).toHaveCount(7);
   expect((await new AxeBuilder({ page }).include('.project-landscape').analyze()).violations).toEqual([]);
   await expect(page.locator('.landscape-wires path')).toHaveCount(2);
-  await expect(page.locator('.landscape-status')).toHaveText(['ACTIVE • FEATURED']);
+  await expect(page.locator('.landscape-status')).toHaveText(['Featured']);
   expect(await islands.evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['echo-mountain', 'pledge-reminders', 'zipheatmap', 'registration-reconciliation', 'tempo-ai', 'customer-studio', 'alpfa-points'].map(slug => `./work/${slug}/`));
   for (const island of await islands.all()) await expect(island).toBeVisible();
   await page.locator('.landscape-piece[href="./work/tempo-ai/"]').click();
@@ -614,6 +614,27 @@ test('home leads with NJIT office work and keeps Echo Mountain as the visual sho
   await page.locator('.operations__card').first().getByRole('link').click();
   await expect(page).toHaveURL(/\/work\/registration-reconciliation\/$/);
   await expect(page.locator('.project-directory nav[aria-label="Core projects"] a').first()).toHaveText('Registration Reconciliation');
+});
+
+test('visible text is never smaller than 12px', async ({ page }) => {
+  for (const width of [320, 375, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['./', './work/', './experience/', './background/', './contact/', './work/zipheatmap/']) {
+      await page.goto(path);
+      await expect(page.locator('main')).toBeVisible();
+      const small = await page.evaluate(() => {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const found = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode.parentElement;
+          if (walker.currentNode.data.trim() && node.checkVisibility() && parseFloat(getComputedStyle(node).fontSize) < 12) found.push(walker.currentNode.data);
+        }
+        return found;
+      });
+      expect(small, `${path} at ${width}`).toEqual([]);
+      expect(await noOverflow(page), `${path} at ${width}`).toBe(true);
+    }
+  }
 });
 
 test('the branded 404 page links back into the portfolio', async ({ page }) => {

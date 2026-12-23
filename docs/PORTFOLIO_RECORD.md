@@ -216,3 +216,7 @@ Shorter introduction and four capability cards that name specific kinds of work,
 ## 2026-12-23 · Work page merged into seven sections
 
 At a Glance, Problem & Context, My Contribution, Solution & Architecture, Development, Results & Evidence, Limitations & Lessons. Evidence links, the architecture steps and the lead screenshot now appear once, and fields with no value are left out. Dedicated case study pages keep their own seven sections.
+
+## 2026-12-23 · Visual polish
+
+Smallest text is now 12px on every page (a browser test checks it). Work sections, contributions and summaries use dividers instead of boxes inside boxes; nested corners follow outer radius minus padding; monospace is kept for the email address only; headings balance their lines. The map badge reads "Featured". Palette, layout, island map and holograms are unchanged.
