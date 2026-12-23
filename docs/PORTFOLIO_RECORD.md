@@ -206,5 +206,5 @@ Colour-only change; layout, content, typography and behaviour are unchanged. Tok
 - Sentences written as audit notes ("this checkout", "not rerun here") were reworded in plain language. Real limits stay, such as prototype status and unverified live services.
 - Filler "Recorded / Pending / Open" cards were removed from Work. Pledge Reminder Automation shows its test-batch counts instead.
 - Diego confirmed he can support the Experience numbers (30% to 90%; 330 reviewed, 259 matched, 71 missing; 30-donor test), so the Registration and Pledge pages now state their counts. No redacted report is stored here yet.
-- Open: AI assistance is not stated for Pledge Reminder Automation, Registration Reconciliation, ZipHeatMap, ALPFA or Echo Mountain V1. Diego needs to supply it.
+- AI assistance on Pledge Reminder Automation, Registration Reconciliation, ZipHeatMap, ALPFA and Echo Mountain V1 now follows Diego's own account (2026-12-23): about 50/50, used to plan, research and build the frameworks.
 - Dependencies: ESLint stays on 9 until `eslint-plugin-jsx-a11y` supports 10; Dependabot skips the major bump.

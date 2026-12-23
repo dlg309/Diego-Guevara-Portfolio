@@ -26,7 +26,7 @@
       "lesson": "Generated documents need input validation and review before printing."
     },
     "ai": {
-      "delegated": "TODO [AI COLLABORATION]: confirm any delegated task.",
+      "delegated": "I used AI for about half of the work, mainly to help plan, research, and build the underlying framework.",
       "failure": "TODO [AI COLLABORATION]: supply a concrete output issue.",
       "correction": "TODO [AI COLLABORATION]: document the correction.",
       "validation": "TODO [AI COLLABORATION]: link the validation result."
@@ -43,7 +43,7 @@
       "lesson": "A match rule needs an exception path and a clear denominator for any completion metric."
     },
     "ai": {
-      "delegated": "TODO [AI COLLABORATION]: confirm whether AI was used.",
+      "delegated": "I used AI for about half of the work, mainly to help plan, research, and build the underlying framework.",
       "failure": "TODO [AI COLLABORATION]: supply a concrete issue if used.",
       "correction": "TODO [AI COLLABORATION]: document any correction.",
       "validation": "TODO [AI COLLABORATION]: link an approved review record if available."
@@ -96,7 +96,7 @@
       "lesson": "TODO [VERIFY]: record the lesson Diego took from this work."
     },
     "ai": {
-      "delegated": "TODO [AI COLLABORATION]: confirm any delegated work on Diego's commits.",
+      "delegated": "I used AI for about half of the work, mainly to help plan, research, and build the underlying framework.",
       "failure": "TODO [AI COLLABORATION]: supply a concrete issue if applicable.",
       "correction": "TODO [AI COLLABORATION]: document a correction if applicable.",
       "validation": "TODO [AI COLLABORATION]: link a review or test result if applicable."
@@ -114,7 +114,7 @@
       "lesson": "Show unmatched records so staff can see what the map leaves out."
     },
     "ai": {
-      "delegated": "TODO [VERIFY]: confirm whether AI assisted this implementation.",
+      "delegated": "I used AI for about half of the work, mainly to help plan, research, and build the underlying framework.",
       "failure": "TODO [AI COLLABORATION]: confirm a specific incorrect or incomplete output if AI was used.",
       "correction": "TODO [AI COLLABORATION]: document the correction if applicable.",
       "validation": "TODO [AI COLLABORATION]: link the corresponding review or check."
@@ -131,7 +131,7 @@
       "lesson": "A short demo check does not establish broad gameplay or device readiness."
     },
     "ai": {
-      "delegated": "TODO [VERIFY]: the source record does not establish whether development assistance was used.",
+      "delegated": "I used AI for about half of the work, mainly to help plan, research, and build the underlying framework.",
       "failure": "TODO [AI COLLABORATION]: confirm a specific incorrect or incomplete output if AI was used.",
       "correction": "TODO [AI COLLABORATION]: document the correction if applicable.",
       "validation": "TODO [AI COLLABORATION]: link the corresponding review or check."

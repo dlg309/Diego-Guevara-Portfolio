@@ -73,7 +73,7 @@
     "attribution": {
       "diego": "Workflow direction and application development.",
       "teammates": "No teammate implementation is documented.",
-      "ai": "TODO [VERIFY]: document whether AI assisted code, debugging, or review.",
+      "ai": "I used AI for about half of the work, mainly to help plan, research, and build the underlying framework.",
       "thirdParty": "Python and PDF tooling; TODO [VERIFY]: name the actual libraries and any template or signature assets used."
     },
     "media": [
@@ -100,7 +100,7 @@
     "attribution": {
       "diego": "Registration matching, cross-checks, and exception reporting.",
       "teammates": "TODO [VERIFY]: confirm whether other staff cleaned records or reviewed exceptions.",
-      "ai": "TODO [VERIFY]: document whether AI assisted analysis, scripts, or report drafting.",
+      "ai": "I used AI for about half of the work, mainly to help plan, research, and build the underlying framework.",
       "thirdParty": "GiveCampus and Raiser's Edge are external systems; no claim is made that Diego built either platform."
     },
     "media": [
@@ -205,7 +205,7 @@
     "attribution": {
       "diego": "E-Board content, member/headshot updates, loading-screen layout, and dependency fixes.",
       "teammates": "AnabhayanA owns the repository and reorganized the frontend and backend. TODO [VERIFY]: confirm broader team and points-system roles.",
-      "ai": "TODO [VERIFY]: identify any AI assistance on the linked contributions.",
+      "ai": "I used AI for about half of the work, mainly to help plan, research, and build the underlying framework.",
       "thirdParty": "React Native/Expo and a backend integration; the production Cloudflare Worker source is not in the cited repository."
     },
     "media": [
@@ -245,7 +245,7 @@
     "attribution": {
       "diego": "MATLAB validation, filtering, mapping, and export workflow for department presentations.",
       "teammates": "Individual project.",
-      "ai": "TODO [VERIFY]: confirm whether AI assisted this implementation.",
+      "ai": "I used AI for about half of the work, mainly to help plan, research, and build the underlying framework.",
       "thirdParty": "MATLAB and a reference coordinate spreadsheet. TODO [VERIFY]: confirm reference-data source and redistribution permissions."
     },
     "media": [
@@ -272,7 +272,7 @@
     "attribution": {
       "diego": "Initial prototype, game modes, controls, and tests in the public commit history.",
       "teammates": "Individual project; mine is the only contributor account on the repository.",
-      "ai": "TODO [VERIFY]: the source record does not establish whether development assistance was used.",
+      "ai": "I used AI for about half of the work, mainly to help plan, research, and build the underlying framework.",
       "thirdParty": "React and Vite. TODO [VERIFY]: confirm external assets and their licenses before redistribution."
     },
     "media": [
