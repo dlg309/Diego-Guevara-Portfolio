@@ -768,6 +768,6 @@ figure.workspace-project-preview img[data-shape="phone"] { width: auto; max-widt
 }
 @media (prefers-reduced-motion: no-preference) { .page-hero__icon, .page-hero h1, .page-hero p { animation: rise-in 600ms var(--ease-out) both; } .page-hero h1 { animation-name: rise-in-solid; animation-delay: 60ms; } .page-hero p { animation-delay: 140ms; } }
 /* Lighter slate panels alternate with the navy sections. */
-.operations, .skills-area, .hobbies-block, .workspace-glance { border: 1px solid var(--panel-light-line); border-radius: var(--radius); background: linear-gradient(160deg, var(--panel-light), var(--surface)); }
-.operations, .skills-area, .work-reference .workspace-glance { padding: clamp(1.25rem, 3vw, 2.5rem); }
+.operations, .skills-area, .hobbies-block { border: 1px solid var(--panel-light-line); border-radius: var(--radius); background: linear-gradient(160deg, var(--panel-light), var(--surface)); }
+.operations, .skills-area { padding: clamp(1.25rem, 3vw, 2.5rem); }
 .operations__card, .skills-area .skill-group { background: var(--bg); }

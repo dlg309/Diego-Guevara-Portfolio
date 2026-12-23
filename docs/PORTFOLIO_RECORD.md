@@ -212,3 +212,7 @@ Colour-only change; layout, content, typography and behaviour are unchanged. Tok
 ## 2026-12-23 · Home page simplified
 
 Shorter introduction and four capability cards that name specific kinds of work, at Diego's request. The headline, buttons and island map are unchanged.
+
+## 2026-12-23 · Work page merged into seven sections
+
+At a Glance, Problem & Context, My Contribution, Solution & Architecture, Development, Results & Evidence, Limitations & Lessons. Evidence links, the architecture steps and the lead screenshot now appear once, and fields with no value are left out. Dedicated case study pages keep their own seven sections.
