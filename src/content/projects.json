@@ -567,7 +567,7 @@
     "image": {
       "src": "./assets/visuals/echo-v3-high-traverse.jpg",
       "alt": "Echo Mountain V3 rider airborne above a snowy mountain run, with High Traverse label, trick score, ride controls, and speed display.",
-      "caption": "High Traverse riding view in the user-supplied Unity V3 capture.",
+      "caption": "High Traverse riding view.",
       "fullSize": true,
       "width": 1917,
       "height": 1020

@@ -91,7 +91,11 @@ export default function WorkHub() {
         const rowTop = Math.max(...visible.map(item => item.top));
         const row = visible.filter(item => Math.abs(item.top - rowTop) < 2);
         const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-        const current = atBottom ? config.sections.at(-1) : (row.find(item => item.id === window.location.hash.slice(1)) || row[0]);
+        // Near the page end a chosen section cannot reach the top, so trust the link while its section is on screen.
+        const linked = config.sections.find(item => item.id === window.location.hash.slice(1));
+        const linkedTop = linked && document.getElementById(linked.id)?.getBoundingClientRect().top;
+        const linkedVisible = linkedTop >= 0 && linkedTop < window.innerHeight;
+        const current = atBottom ? (linkedVisible ? linked : config.sections.at(-1)) : (row.find(item => item.id === linked?.id) || row[0]);
         setActive(current?.id || 'glance');
       });
     };
