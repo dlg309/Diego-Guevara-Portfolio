@@ -2,12 +2,12 @@
   "name": "Diego Guevara",
   "eyebrow": "NJIT · BUSINESS & INFORMATION SYSTEMS",
   "headline": "I build practical software for real business workflows.",
-  "intro": "I'm a Business & Information Systems student at NJIT focused on software engineering, business process automation, and applied AI, connecting organizational needs with reliable systems and measurable results.",
+  "intro": "I'm a Business & Information Systems student at NJIT building software that automates office workflows and makes data easier to check and use.",
   "capabilities": [
-    { "title": "Business Understanding", "description": "Identify operational problems." },
-    { "title": "Software Engineering", "description": "Develop reliable solutions." },
-    { "title": "Applied AI", "description": "Research, implement and validate." },
-    { "title": "Measurable Impact", "description": "Demonstrate meaningful results." }
+    { "title": "Office Automation", "description": "Python tools that turn spreadsheets into finished documents." },
+    { "title": "Data Reconciliation", "description": "Cross-checking records between systems and reporting the gaps." },
+    { "title": "Data Visualization", "description": "MATLAB maps and summaries that staff can present." },
+    { "title": "Web & Mobile Apps", "description": "React, Flask, and Expo projects, solo and with teams." }
   ],
   "availability": "Exploring internships as a Business Systems Analyst, Operations Analyst, or Solutions Engineer.",
   "about": "I study Business and Information Systems at NJIT and work in University Advancement. Handling donor records and department workflows showed me how much a useful tool depends on understanding the people and process behind the data.",

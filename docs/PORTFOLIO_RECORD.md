@@ -208,3 +208,7 @@ Colour-only change; layout, content, typography and behaviour are unchanged. Tok
 - Diego confirmed he can support the Experience numbers (30% to 90%; 330 reviewed, 259 matched, 71 missing; 30-donor test), so the Registration and Pledge pages now state their counts. No redacted report is stored here yet.
 - AI assistance on Pledge Reminder Automation, Registration Reconciliation, ZipHeatMap, ALPFA and Echo Mountain V1 now follows Diego's own account (2026-12-23): about 50/50, used to plan, research and build the frameworks.
 - Dependencies: ESLint stays on 9 until `eslint-plugin-jsx-a11y` supports 10; Dependabot skips the major bump.
+
+## 2026-12-23 · Home page simplified
+
+Shorter introduction and four capability cards that name specific kinds of work, at Diego's request. The headline, buttons and island map are unchanged.
