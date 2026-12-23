@@ -665,6 +665,13 @@ body:has(.contact){background:var(--bg)}
 .project-directory__secondary { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--line-soft); }
 .project-directory__secondary h2 { font-size: .875rem; letter-spacing: 0; }
 .project-directory__secondary button { width: 100%; min-height: 44px; padding: var(--space-2); border: 0; border-radius: var(--radius-small); background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.project-directory__content { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-directory__content[data-state="open"] { animation: accordion-open 250ms var(--ease-out); }
+  .project-directory__content[data-state="closed"] { animation: accordion-close 200ms ease-in; }
+}
+@keyframes accordion-open { from { height: 0; opacity: 0; } to { height: var(--radix-accordion-content-height); opacity: 1; } }
+@keyframes accordion-close { from { height: var(--radix-accordion-content-height); opacity: 1; } to { height: 0; opacity: 0; } }
 .project-directory__secondary button:hover { background: var(--surface-raised); }
 .project-page__rail .project-page__nav { position: static; flex: 0 0 auto; max-height: none; overflow: visible; }
 .project-page__rail .case-section-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -703,13 +710,13 @@ figure.workspace-project-preview img[data-shape="phone"] { width: auto; max-widt
   @view-transition { navigation: auto; }
   .site-header { view-transition-name: site-header; }
   ::view-transition-old(root) { animation: page-out 160ms ease-in both; }
-  ::view-transition-new(root) { animation: page-in 320ms var(--ease-out) both; }
-  .hero-copy > *, .hero .project-landscape { animation: rise-in 640ms var(--ease-out) both; }
-  .hero-copy > :nth-child(2) { animation-name: rise-in-solid; animation-delay: 60ms; }
-  .hero-copy > :nth-child(3) { animation-delay: 140ms; }
-  .hero-copy > :nth-child(4) { animation-delay: 200ms; }
-  .hero-copy > :nth-child(n+5) { animation-delay: 260ms; }
-  .hero .project-landscape { animation-delay: 200ms; animation-duration: 900ms; }
+  ::view-transition-new(root) { animation: page-in 280ms var(--ease-out) both; }
+  /* The whole entrance, delays included, ends within 300ms. */
+  .hero-copy > *, .hero .project-landscape { animation: rise-in 240ms var(--ease-out) both; }
+  .hero-copy > :nth-child(2) { animation-name: rise-in-solid; animation-delay: 15ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 30ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 45ms; }
+  .hero-copy > :nth-child(n+5), .hero .project-landscape { animation-delay: 60ms; }
   @supports (animation-timeline: scroll()) {
     .site-header::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--page-accent) 40%, transparent), var(--page-accent)); content: ''; transform: scaleX(0); transform-origin: left; animation: scroll-progress linear both; animation-timeline: scroll(root); }
   }
@@ -763,7 +770,7 @@ figure.workspace-project-preview img[data-shape="phone"] { width: auto; max-widt
   .page-hero p { margin-top: 12px; text-wrap: pretty; }
   .page-hero__holo { grid-column: 1 / -1; justify-self: center; width: min(65vw, 260px); }
 }
-@media (prefers-reduced-motion: no-preference) { .page-hero__icon, .page-hero h1, .page-hero p { animation: rise-in 600ms var(--ease-out) both; } .page-hero h1 { animation-name: rise-in-solid; animation-delay: 60ms; } .page-hero p { animation-delay: 140ms; } }
+@media (prefers-reduced-motion: no-preference) { .page-hero__icon, .page-hero h1, .page-hero p { animation: rise-in 240ms var(--ease-out) both; } .page-hero h1 { animation-name: rise-in-solid; animation-delay: 30ms; } .page-hero p { animation-delay: 60ms; } }
 /* Lighter slate panels alternate with the navy sections. */
 .operations, .skills-area, .hobbies-block { border: 1px solid var(--panel-light-line); border-radius: var(--radius); background: linear-gradient(160deg, var(--panel-light), var(--surface)); }
 .operations, .skills-area { padding: clamp(1.25rem, 3vw, 2.5rem); }

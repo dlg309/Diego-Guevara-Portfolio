@@ -220,3 +220,7 @@ At a Glance, Problem & Context, My Contribution, Solution & Architecture, Develo
 ## 2026-12-23 · Visual polish
 
 Smallest text is now 12px on every page (a browser test checks it). Work sections, contributions and summaries use dividers instead of boxes inside boxes; nested corners follow outer radius minus padding; monospace is kept for the email address only; headings balance their lines. The map badge reads "Featured". Palette, layout, island map and holograms are unchanged.
+
+## 2026-12-23 · Shorter motion and a smooth accordion
+
+The home hero and shared page header entrances end within 300ms (were 640 to 1,100ms). Technical decisions on Work and "Earlier work & coursework" on case studies open and close smoothly, in CSS only. Reduced motion turns all of it off.

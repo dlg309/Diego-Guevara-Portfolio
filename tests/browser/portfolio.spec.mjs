@@ -637,6 +637,32 @@ test('visible text is never smaller than 12px', async ({ page }) => {
   }
 });
 
+test('entrances finish within 300ms and the accordion opens smoothly', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const [path, selector] of [['./', '.hero-copy > *, .hero .project-landscape'], ['./work/', '.page-hero__icon, .page-hero h1, .page-hero p']]) {
+    await page.goto(path);
+    const ends = await page.locator(selector).evaluateAll(nodes => nodes.map(node => { const s = getComputedStyle(node); return Math.round((parseFloat(s.animationDuration) + parseFloat(s.animationDelay)) * 1000); }));
+    expect(ends.length).toBeGreaterThan(2);
+    expect(Math.min(...ends)).toBeGreaterThan(0);
+    expect(Math.max(...ends)).toBeLessThanOrEqual(300);
+  }
+  const details = page.locator('#development details');
+  const heights = async () => details.evaluate(node => new Promise(resolve => {
+    const seen = [];
+    const start = performance.now();
+    node.querySelector('summary').click();
+    const step = () => { seen.push(Math.round(node.getBoundingClientRect().height)); if (performance.now() - start < 500) requestAnimationFrame(step); else resolve(seen); };
+    requestAnimationFrame(step);
+  }));
+  const opening = await heights();
+  expect(new Set(opening).size).toBeGreaterThan(3);
+  await expect(details.locator('dd').first()).toBeVisible();
+  const closing = await heights();
+  expect(closing.at(-1)).toBeLessThan(opening.at(-1));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(new Set(await heights()).size).toBeLessThanOrEqual(2);
+});
+
 test('the branded 404 page links back into the portfolio', async ({ page }) => {
   await page.goto('./404.html');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page isn’t here.');
