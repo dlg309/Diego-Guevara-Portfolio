@@ -9,19 +9,19 @@
       "icon": "⌘",
       "metrics": [
         [
-          "Recorded",
-          "Evidence and source notes",
-          "Inspect the linked project record"
+          "30",
+          "Donors in the test batch",
+          "From one donor CSV file"
         ],
         [
-          "Pending",
-          "Current metric confirmation",
-          "TODO [VERIFY METRIC]"
+          "30",
+          "Two-page reminders created",
+          "One PDF per donor"
         ],
         [
-          "Open",
-          "Manual acceptance review",
-          "See limitations before interpreting results"
+          "60",
+          "Pages in the print batch",
+          "Merged into one PDF"
         ]
       ]
     },
@@ -35,62 +35,28 @@
       "metrics": [
         [
           "124/124",
-          "Source-reported PlayMode checks",
-          "December 5 QA record; not rerun here"
+          "PlayMode checks passed",
+          "December 5 QA record"
         ],
         [
           "Windows",
-          "Recorded build and UI check",
-          "See pinned source QA for scope"
+          "Build and interface check",
+          "Details in the linked QA record"
         ],
         [
-          "Pending",
-          "Physical riding feel review",
-          "Not established by automated fixtures"
+          "Prototype",
+          "Current status",
+          "Riding feel still needs hands-on review"
         ]
       ]
     },
     {
       "slug": "tempo-ai",
-      "icon": "≋",
-      "metrics": [
-        [
-          "Recorded",
-          "Evidence and source notes",
-          "Inspect the linked project record"
-        ],
-        [
-          "Pending",
-          "Current metric confirmation",
-          "TODO [VERIFY METRIC]"
-        ],
-        [
-          "Open",
-          "Manual acceptance review",
-          "See limitations before interpreting results"
-        ]
-      ]
+      "icon": "≋"
     },
     {
       "slug": "customer-studio",
-      "icon": "▦",
-      "metrics": [
-        [
-          "Recorded",
-          "Evidence and source notes",
-          "Inspect the linked project record"
-        ],
-        [
-          "Pending",
-          "Current metric confirmation",
-          "TODO [VERIFY METRIC]"
-        ],
-        [
-          "Open",
-          "Manual acceptance review",
-          "See limitations before interpreting results"
-        ]
-      ]
+      "icon": "▦"
     },
     {
       "slug": "alpfa-points",

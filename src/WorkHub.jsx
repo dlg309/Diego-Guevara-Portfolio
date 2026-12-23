@@ -37,12 +37,13 @@ function AtAGlanceHeader({ project, study }) {
 
 function MetricCardRow({ slug }) {
   const metrics = config.projects.find(project => project.slug === slug)?.metrics || [];
+  if (!metrics.length) return null;
   return <div className="workspace-metrics">{metrics.map(([value,label,note]) => <article key={label}><strong>{value}</strong><span>{label}</span><small>{note}</small></article>)}</div>;
 }
 
-function EvidenceLinks({ project }) {
+function EvidenceLinks({ project, note }) {
   const links = [...new Map([...(project.links || []),...(project.sections || []).flatMap(section => section.links || [])].map(link => [link.url,link])).values()];
-  return links.length ? <ul className="workspace-evidence">{links.map(link => <li key={link.url}><a href={link.url}>{link.label} ↗</a></li>)}</ul> : <p>Evidence pending.</p>;
+  return links.length ? <ul className="workspace-evidence">{links.map(link => <li key={link.url}><a href={link.url}>{link.label} ↗</a></li>)}</ul> : note ? <p>{note}</p> : null;
 }
 
 function CaseStudyBody({ slug, project, study }) {
@@ -62,9 +63,9 @@ function CaseStudyBody({ slug, project, study }) {
   return <div className="workspace-sections">{config.sections.slice(1).map((section,index) => <section id={section.id} key={section.id} className={'workspace-section workspace-section--' + section.id}><h3><span>{String(index + 1).padStart(2,'0')}.</span> {section.id === 'problem' ? 'The Problem' : section.id === 'solution' ? 'The Solution' : section.label}</h3>{values[section.id] && <p>{values[section.id]}</p>}
     {section.id === 'solution' && <ul className="workspace-bullets">{study.architecture.map(step => <li key={step}>{step}</li>)}</ul>}
     {section.id === 'architecture' && <><ArchitectureDiagram key={slug} steps={study.architecture} />{details.architectureNote && <p>{details.architectureNote}</p>}</>}
-    {section.id === 'development' && <details><summary>Technical decisions and attribution</summary><dl>{Object.entries(details.decision).map(([key,value]) => <div key={key}><dt>{({problem:'Problem encountered',investigation:'Investigation and research',alternatives:'Alternatives considered',implementation:'Implementation decision',verification:'Verification and results',lesson:'Lessons learned'})[key]}</dt><dd>{value}</dd></div>)}{Object.entries(study.attribution).map(([key,value]) => <div key={key}><dt>{({diego:'Diego',teammates:'Teammates',ai:'AI assistance',thirdParty:'Third-party components'})[key]}</dt><dd>{value}</dd></div>)}</dl></details>}
+    {section.id === 'development' && <details><summary>Technical decisions and attribution</summary><dl>{Object.entries(details.decision).filter(([,value]) => value).map(([key,value]) => <div key={key}><dt>{({problem:'Problem encountered',investigation:'Investigation and research',alternatives:'Alternatives considered',implementation:'Implementation decision',verification:'Verification and results',lesson:'Lessons learned'})[key]}</dt><dd>{value}</dd></div>)}{Object.entries(study.attribution).filter(([,value]) => value).map(([key,value]) => <div key={key}><dt>{({diego:'Diego',teammates:'Teammates',ai:'AI assistance',thirdParty:'Third-party components'})[key]}</dt><dd>{value}</dd></div>)}</dl></details>}
     {section.id === 'results' && <MetricCardRow slug={slug} />}
-    {section.id === 'evidence' && <EvidenceLinks project={project} />}
+    {section.id === 'evidence' && <EvidenceLinks project={project} note={study.quick.proofNote} />}
     {section.id === 'built' && project.image && <div className="workspace-media">{project.demoVideo?.src && <figure><ProjectVideo project={project} /><figcaption>{project.demoVideo.caption}</figcaption></figure>}{[project.image,...(project.gallery || [])].map(image => <figure key={image.src}><ProjectImage image={image} /><figcaption>{image.caption}</figcaption></figure>)}</div>}
     {section.id === 'checks' && <EvidenceLinks project={project} />}
   </section>)}</div>;
