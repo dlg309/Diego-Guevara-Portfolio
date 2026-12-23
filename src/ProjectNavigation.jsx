@@ -18,7 +18,7 @@ export default function ProjectNavigation({ slug = '' }) {
     <Accordion.Root type="single" collapsible className="project-directory__secondary" defaultValue={pages.slice(coreCount).some(entry => entry.slug === slug) ? 'secondary' : undefined}>
       <Accordion.Item value="secondary">
         <Accordion.Header asChild><h2><Accordion.Trigger>Earlier work & coursework<span aria-hidden="true"> +</span></Accordion.Trigger></h2></Accordion.Header>
-        <Accordion.Content><nav aria-label="Earlier work and coursework"><ul>{pages.slice(coreCount).map(entry => <li key={entry.slug}>{link(entry)}</li>)}</ul></nav></Accordion.Content>
+        <Accordion.Content className="project-directory__content"><nav aria-label="Earlier work and coursework"><ul>{pages.slice(coreCount).map(entry => <li key={entry.slug}>{link(entry)}</li>)}</ul></nav></Accordion.Content>
       </Accordion.Item>
     </Accordion.Root>
     <a className="back-link" href={siteHref('work/')}>All projects</a>
