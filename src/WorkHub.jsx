@@ -31,10 +31,6 @@ function ArchitectureDiagram({ steps }) {
   return <figure className="workspace-diagram"><figcaption>SYSTEM ARCHITECTURE / DOCUMENTED FLOW</figcaption><ol>{steps.map((step, index) => <li key={step}><button type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}><span>{String(index + 1).padStart(2, '0')}</span>{step}</button>{index < steps.length - 1 && <span className="workspace-connector" aria-hidden="true">↓</span>}</li>)}</ol><p aria-live="polite">{steps[selected]}</p></figure>;
 }
 
-function AtAGlanceHeader({ project, study }) {
-  return <section id="glance" className="workspace-glance"><div><h3>At a Glance Info</h3><dl>{[['My role',project.role],['Timeline',project.timeline || 'No separate timeline published'],['Scope',project.scope],['Primary capability',study.capability],['Tech Stack',(project.tags || []).join(' · ') || 'See documented approach below'],['Impact',study.results]].map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></div></section>;
-}
-
 function MetricCardRow({ slug }) {
   const metrics = config.projects.find(project => project.slug === slug)?.metrics || [];
   if (!metrics.length) return null;
@@ -46,29 +42,31 @@ function EvidenceLinks({ project, note }) {
   return links.length ? <ul className="workspace-evidence">{links.map(link => <li key={link.url}><a href={link.url}>{link.label} ↗</a></li>)}</ul> : note ? <p>{note}</p> : null;
 }
 
+// Rows without a value are left out.
+function DetailList({ rows }) {
+  return <dl className="workspace-details">{rows.filter(([,value]) => value).map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
+}
+
+// The preview above the sections already shows the video or the lead screenshot.
+function ProjectGallery({ project }) {
+  const images = [...(project.demoVideo?.src ? [project.image] : []), ...(project.gallery || [])].filter(Boolean);
+  if (!images.length) return null;
+  return <div className="workspace-media">{images.map(image => <figure key={image.src}><ProjectImage image={image} /><figcaption>{image.caption}</figcaption></figure>)}</div>;
+}
+
 function CaseStudyBody({ slug, project, study }) {
   const details = engineering[slug];
-  const values = {
-    role: project.role,
-    problem: study.problem,
-    solution: study.solution,
-    development: study.development,
-    results: study.results,
-    context: project.scope,
-    contribution: study.attribution.diego,
-    built: study.overview,
-    checks: study.measurement,
-    limitations: details.evidenceNote
+  const { decision } = details;
+  const content = {
+    glance: <DetailList rows={[['My role',project.role],['Result',study.quick.result],['Scope',project.scope],['Timeline',project.timeline],['Capability',study.capability],['Tech stack',(project.tags || []).join(' · ')]]} />,
+    problem: <><p>{study.problem}</p><p>{study.overview}</p></>,
+    contribution: <><p>{study.attribution.diego}</p><DetailList rows={[['Teammates',study.attribution.teammates],['AI assistance',study.attribution.ai],['Third-party components',study.attribution.thirdParty]]} /></>,
+    solution: <><p>{study.solution}</p><ArchitectureDiagram key={slug} steps={study.architecture} />{details.architectureNote && <p>{details.architectureNote}</p>}<ProjectGallery project={project} /></>,
+    development: <><p>{study.development}</p><details><summary>Technical decisions</summary><DetailList rows={[['Problem encountered',decision.problem],['Investigation and research',decision.investigation],['Alternatives considered',decision.alternatives],['Implementation decision',decision.implementation],['Verification and results',decision.verification]]} /></details></>,
+    results: <><p>{study.results}</p><MetricCardRow slug={slug} /><p>{study.measurement}</p><EvidenceLinks project={project} note={study.quick.proofNote} /></>,
+    limitations: <><p>{details.evidenceNote}</p><DetailList rows={[['Lesson learned',decision.lesson]]} /></>,
   };
-  return <div className="workspace-sections">{config.sections.slice(1).map((section,index) => <section id={section.id} key={section.id} className={'workspace-section workspace-section--' + section.id}><h3><span>{String(index + 1).padStart(2,'0')}.</span> {section.id === 'problem' ? 'The Problem' : section.id === 'solution' ? 'The Solution' : section.label}</h3>{values[section.id] && <p>{values[section.id]}</p>}
-    {section.id === 'solution' && <ul className="workspace-bullets">{study.architecture.map(step => <li key={step}>{step}</li>)}</ul>}
-    {section.id === 'architecture' && <><ArchitectureDiagram key={slug} steps={study.architecture} />{details.architectureNote && <p>{details.architectureNote}</p>}</>}
-    {section.id === 'development' && <details><summary>Technical decisions and attribution</summary><dl>{Object.entries(details.decision).filter(([,value]) => value).map(([key,value]) => <div key={key}><dt>{({problem:'Problem encountered',investigation:'Investigation and research',alternatives:'Alternatives considered',implementation:'Implementation decision',verification:'Verification and results',lesson:'Lessons learned'})[key]}</dt><dd>{value}</dd></div>)}{Object.entries(study.attribution).filter(([,value]) => value).map(([key,value]) => <div key={key}><dt>{({diego:'Diego',teammates:'Teammates',ai:'AI assistance',thirdParty:'Third-party components'})[key]}</dt><dd>{value}</dd></div>)}</dl></details>}
-    {section.id === 'results' && <MetricCardRow slug={slug} />}
-    {section.id === 'evidence' && <EvidenceLinks project={project} note={study.quick.proofNote} />}
-    {section.id === 'built' && project.image && <div className="workspace-media">{project.demoVideo?.src && <figure><ProjectVideo project={project} /><figcaption>{project.demoVideo.caption}</figcaption></figure>}{[project.image,...(project.gallery || [])].map(image => <figure key={image.src}><ProjectImage image={image} /><figcaption>{image.caption}</figcaption></figure>)}</div>}
-    {section.id === 'checks' && <EvidenceLinks project={project} />}
-  </section>)}</div>;
+  return <div className="workspace-sections">{config.sections.map((section,index) => <section id={section.id} key={section.id} className={'workspace-section workspace-section--' + section.id}><h3><span>{index + 1}.</span> {section.label}</h3>{content[section.id]}</section>)}</div>;
 }
 
 export default function WorkHub() {
@@ -93,7 +91,11 @@ export default function WorkHub() {
         const rowTop = Math.max(...visible.map(item => item.top));
         const row = visible.filter(item => Math.abs(item.top - rowTop) < 2);
         const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-        const current = atBottom ? config.sections.at(-1) : (row.find(item => item.id === window.location.hash.slice(1)) || row[0]);
+        // Near the page end a chosen section cannot reach the top, so trust the link while its section is on screen.
+        const linked = config.sections.find(item => item.id === window.location.hash.slice(1));
+        const linkedTop = linked && document.getElementById(linked.id)?.getBoundingClientRect().top;
+        const linkedVisible = linkedTop >= 0 && linkedTop < window.innerHeight;
+        const current = atBottom ? (linkedVisible ? linked : config.sections.at(-1)) : (row.find(item => item.id === linked?.id) || row[0]);
         setActive(current?.id || 'glance');
       });
     };
@@ -109,5 +111,5 @@ export default function WorkHub() {
     window.history.pushState({},'',url);
     requestAnimationFrame(() => { content.current?.scrollIntoView({block:'start'}); content.current?.querySelector('h2')?.focus({preventScroll:true}); });
   };
-  return <div className="work-reference"><PageHero icon="work" title="Projects with Purpose" description="Engineering practical solutions through research, implementation, and verified evidence." /><div className="workspace-width"><ProjectSwitcher selected={selected} onSelect={select} /><div className="workspace-layout"><TableOfContentsSidebar active={active} /><article className="workspace-card" ref={content}><header className="workspace-project-heading"><p className="workspace-label">{study.capability}</p><h2 tabIndex={-1}>{entry.label}</h2><p>{project.summary}</p><p className="workspace-project-links"><a href={siteHref('work/' + selected + '/')}>Open dedicated case study ↗</a>{project.demoUrl && <a href={project.demoUrl}>Try the live demo ↗</a>}</p></header>{project.image && <figure className="workspace-project-preview">{project.demoVideo?.src ? <ProjectVideo project={project} /> : <ProjectImage image={project.image} sizes="(max-width: 1000px) 100vw, 840px" />}<figcaption>{project.demoVideo?.src ? project.demoVideo.caption : project.image.caption}</figcaption></figure>}<AtAGlanceHeader project={project} study={study} /><CaseStudyBody slug={selected} project={project} study={study} /></article></div></div></div>;
+  return <div className="work-reference"><PageHero icon="work" title="Projects with Purpose" description="Engineering practical solutions through research, implementation, and verified evidence." /><div className="workspace-width"><ProjectSwitcher selected={selected} onSelect={select} /><div className="workspace-layout"><TableOfContentsSidebar active={active} /><article className="workspace-card" ref={content}><header className="workspace-project-heading"><p className="workspace-label">{study.capability}</p><h2 tabIndex={-1}>{entry.label}</h2><p>{project.summary}</p><p className="workspace-project-links"><a href={siteHref('work/' + selected + '/')}>Open dedicated case study ↗</a>{project.demoUrl && <a href={project.demoUrl}>Try the live demo ↗</a>}</p></header>{project.image && <figure className="workspace-project-preview">{project.demoVideo?.src ? <ProjectVideo project={project} /> : <ProjectImage image={project.image} sizes="(max-width: 1000px) 100vw, 840px" />}<figcaption>{project.demoVideo?.src ? project.demoVideo.caption : project.image.caption}</figcaption></figure>}<CaseStudyBody slug={selected} project={project} study={study} /></article></div></div></div>;
 }

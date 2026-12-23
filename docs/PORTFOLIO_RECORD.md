@@ -208,3 +208,19 @@ Colour-only change; layout, content, typography and behaviour are unchanged. Tok
 - Diego confirmed he can support the Experience numbers (30% to 90%; 330 reviewed, 259 matched, 71 missing; 30-donor test), so the Registration and Pledge pages now state their counts. No redacted report is stored here yet.
 - AI assistance on Pledge Reminder Automation, Registration Reconciliation, ZipHeatMap, ALPFA and Echo Mountain V1 now follows Diego's own account (2026-12-23): about 50/50, used to plan, research and build the frameworks.
 - Dependencies: ESLint stays on 9 until `eslint-plugin-jsx-a11y` supports 10; Dependabot skips the major bump.
+
+## 2026-12-23 · Home page simplified
+
+Shorter introduction and four capability cards that name specific kinds of work, at Diego's request. The headline, buttons and island map are unchanged.
+
+## 2026-12-23 · Work page merged into seven sections
+
+At a Glance, Problem & Context, My Contribution, Solution & Architecture, Development, Results & Evidence, Limitations & Lessons. Evidence links, the architecture steps and the lead screenshot now appear once, and fields with no value are left out. Dedicated case study pages keep their own seven sections.
+
+## 2026-12-23 · Visual polish
+
+Smallest text is now 12px on every page (a browser test checks it). Work sections, contributions and summaries use dividers instead of boxes inside boxes; nested corners follow outer radius minus padding; monospace is kept for the email address only; headings balance their lines. The map badge reads "Featured". Palette, layout, island map and holograms are unchanged.
+
+## 2026-12-23 · Shorter motion and a smooth accordion
+
+The home hero and shared page header entrances end within 300ms (were 640 to 1,100ms). Technical decisions on Work and "Earlier work & coursework" on case studies open and close smoothly, in CSS only. Reduced motion turns all of it off.

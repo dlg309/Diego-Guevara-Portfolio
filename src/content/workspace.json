@@ -78,23 +78,19 @@
   "sections": [
     {
       "id": "glance",
-      "label": "At a Glance Info"
-    },
-    {
-      "id": "role",
-      "label": "Role"
+      "label": "At a Glance"
     },
     {
       "id": "problem",
-      "label": "Problem"
+      "label": "Problem & Context"
+    },
+    {
+      "id": "contribution",
+      "label": "My Contribution"
     },
     {
       "id": "solution",
-      "label": "Solution"
-    },
-    {
-      "id": "architecture",
-      "label": "Architecture"
+      "label": "Solution & Architecture"
     },
     {
       "id": "development",
@@ -102,31 +98,11 @@
     },
     {
       "id": "results",
-      "label": "Results"
-    },
-    {
-      "id": "evidence",
-      "label": "Evidence"
-    },
-    {
-      "id": "context",
-      "label": "Context"
-    },
-    {
-      "id": "contribution",
-      "label": "My Contribution"
-    },
-    {
-      "id": "built",
-      "label": "What Was Built"
-    },
-    {
-      "id": "checks",
-      "label": "Evidence & Checks"
+      "label": "Results & Evidence"
     },
     {
       "id": "limitations",
-      "label": "Status & Limitations"
+      "label": "Limitations & Lessons"
     }
   ]
 }

@@ -8,6 +8,7 @@ const projectPages = JSON.parse(readFileSync('src/content/project-pages.json', '
 const headings = ['Overview', 'Problem', 'Solution', 'Architecture', 'Development', 'Results', 'Evidence'];
 const workOrder = ['echo-mountain', 'zipheatmap', 'registration-reconciliation', 'pledge-reminders', 'customer-studio', 'echo-mountain-v1', 'alpfa-points', 'tempo-ai', 'rps', 'personal-portfolio'];
 const workLabels = ['Echo Mountain V3', 'ZipHeatMap', 'Registration Reconciliation', 'Pledge Reminder Automation', 'Group Customer Studio', 'Echo Mountain V1', 'ALPFA NJIT Chapter App', 'Tempo AI', 'Rock, Paper, Scissors', 'Personal Portfolio'];
+const workSections = ['At a Glance', 'Problem & Context', 'My Contribution', 'Solution & Architecture', 'Development', 'Results & Evidence', 'Limitations & Lessons'];
 const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 test('Work reference workspace switches project data and keeps direct routes', async ({ page }) => {
@@ -25,9 +26,9 @@ test('Work reference workspace switches project data and keeps direct routes', a
   await expect(page).toHaveURL(/project=tempo-ai/);
   await page.reload();
   await expect(page.locator('.workspace-project-heading h2')).toHaveText('Tempo AI');
-  await page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Results',exact:true}).click();
+  await page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Results & Evidence',exact:true}).click();
   await expect(page).toHaveURL(/#results$/);
-  await expect.poll(() => page.getByRole('navigation',{name:'On this page'}).locator('a[aria-current="location"]').textContent()).toContain('Results');
+  await expect.poll(() => page.getByRole('navigation',{name:'On this page'}).locator('a[aria-current="location"]').textContent()).toContain('Results & Evidence');
   await page.locator('.workspace-project-heading').getByRole('link').click();
   await expect(page).toHaveURL(/\/work\/tempo-ai\/$/);
   await page.goto('./work/#alpfa');
@@ -238,7 +239,7 @@ test('home, hub and case studies retain links, assets, headings and accessibilit
   await expect(islands).toHaveCount(7);
   expect((await new AxeBuilder({ page }).include('.project-landscape').analyze()).violations).toEqual([]);
   await expect(page.locator('.landscape-wires path')).toHaveCount(2);
-  await expect(page.locator('.landscape-status')).toHaveText(['ACTIVE • FEATURED']);
+  await expect(page.locator('.landscape-status')).toHaveText(['Featured']);
   expect(await islands.evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['echo-mountain', 'pledge-reminders', 'zipheatmap', 'registration-reconciliation', 'tempo-ai', 'customer-studio', 'alpfa-points'].map(slug => `./work/${slug}/`));
   for (const island of await islands.all()) await expect(island).toBeVisible();
   await page.locator('.landscape-piece[href="./work/tempo-ai/"]').click();
@@ -458,7 +459,7 @@ test('Work jump links keep headings below the sticky index across breakpoints', 
   for (const width of [1440,768,390]) {
     await page.setViewportSize({width,height:900});
     await page.goto('./work/?project=tempo-ai');
-    const link = page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Results',exact:true});
+    const link = page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Results & Evidence',exact:true});
     await link.click();
     await expect(link).toHaveAttribute('aria-current','location');
     const clearance = await page.evaluate(() => {
@@ -482,7 +483,7 @@ test('Work selector includes secondary projects and bottom scrollspy reaches fin
   for (const width of [1440,768,390]) {
     await page.setViewportSize({width,height:900});
     await page.evaluate(() => window.scrollTo({top: document.documentElement.scrollHeight,behavior:'instant'}));
-    await expect(page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Status & Limitations'})).toHaveAttribute('aria-current','location');
+    await expect(page.getByRole('navigation',{name:'On this page'}).getByRole('link',{name:'Limitations & Lessons'})).toHaveAttribute('aria-current','location');
     expect(await noOverflow(page)).toBe(true);
   }
 });
@@ -544,19 +545,23 @@ test('the menu button stays fully on screen after scrolling', async ({ page }, t
   expect(box.y + box.height).toBeLessThanOrEqual(await page.locator('.site-header').evaluate(header => header.getBoundingClientRect().bottom));
 });
 
-test('the documented flow card lives in the Architecture section for every project', async ({ page }) => {
+test('every project shows the same seven sections with one documented flow card', async ({ page }) => {
   const slugs = projectPages.map(entry => entry.slug);
   for (const slug of slugs) {
     await page.goto(`./work/?project=${slug}`);
-    await expect(page.locator('#architecture .workspace-diagram'), slug).toHaveCount(1);
-    await expect(page.locator('#glance .workspace-diagram'), slug).toHaveCount(0);
+    await expect(page.locator('.workspace-section > h3'), slug).toHaveText(workSections.map((label, index) => `${index + 1}. ${label}`));
+    await expect(page.locator('.workspace-toc a'), slug).toHaveText(workSections);
+    await expect(page.locator('#solution .workspace-diagram'), slug).toHaveCount(1);
+    const evidence = await page.locator('.workspace-evidence a').evaluateAll(links => links.map(link => link.href));
+    expect(new Set(evidence).size, slug).toBe(evidence.length);
+    for (const detail of await page.locator('.workspace-section dd, .workspace-section > p').allTextContents()) expect(detail.trim(), slug).not.toBe('');
     await expect(page.locator('.workspace-diagram'), slug).toHaveCount(1);
   }
   await page.goto('./work/?project=customer-studio');
-  const steps = page.locator('#architecture .workspace-diagram button');
+  const steps = page.locator('#solution .workspace-diagram button');
   await steps.nth(1).click();
   await expect(steps.nth(1)).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#architecture .workspace-diagram p[aria-live]')).toHaveText(await steps.nth(1).innerText().then(text => text.replace(/^\d+\s*/, '')));
+  await expect(page.locator('#solution .workspace-diagram p[aria-live]')).toHaveText(await steps.nth(1).innerText().then(text => text.replace(/^\d+\s*/, '')));
 });
 
 test('gallery screenshots load the small copy on standard screens', async ({ page }) => {
@@ -609,6 +614,53 @@ test('home leads with NJIT office work and keeps Echo Mountain as the visual sho
   await page.locator('.operations__card').first().getByRole('link').click();
   await expect(page).toHaveURL(/\/work\/registration-reconciliation\/$/);
   await expect(page.locator('.project-directory nav[aria-label="Core projects"] a').first()).toHaveText('Registration Reconciliation');
+});
+
+test('visible text is never smaller than 12px', async ({ page }) => {
+  for (const width of [320, 375, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['./', './work/', './experience/', './background/', './contact/', './work/zipheatmap/']) {
+      await page.goto(path);
+      await expect(page.locator('main')).toBeVisible();
+      const small = await page.evaluate(() => {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const found = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode.parentElement;
+          if (walker.currentNode.data.trim() && node.checkVisibility() && parseFloat(getComputedStyle(node).fontSize) < 12) found.push(walker.currentNode.data);
+        }
+        return found;
+      });
+      expect(small, `${path} at ${width}`).toEqual([]);
+      expect(await noOverflow(page), `${path} at ${width}`).toBe(true);
+    }
+  }
+});
+
+test('entrances finish within 300ms and the accordion opens smoothly', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const [path, selector] of [['./', '.hero-copy > *, .hero .project-landscape'], ['./work/', '.page-hero__icon, .page-hero h1, .page-hero p']]) {
+    await page.goto(path);
+    const ends = await page.locator(selector).evaluateAll(nodes => nodes.map(node => { const s = getComputedStyle(node); return Math.round((parseFloat(s.animationDuration) + parseFloat(s.animationDelay)) * 1000); }));
+    expect(ends.length).toBeGreaterThan(2);
+    expect(Math.min(...ends)).toBeGreaterThan(0);
+    expect(Math.max(...ends)).toBeLessThanOrEqual(300);
+  }
+  const details = page.locator('#development details');
+  const heights = async () => details.evaluate(node => new Promise(resolve => {
+    const seen = [];
+    const start = performance.now();
+    node.querySelector('summary').click();
+    const step = () => { seen.push(Math.round(node.getBoundingClientRect().height)); if (performance.now() - start < 500) requestAnimationFrame(step); else resolve(seen); };
+    requestAnimationFrame(step);
+  }));
+  const opening = await heights();
+  expect(new Set(opening).size).toBeGreaterThan(3);
+  await expect(details.locator('dd').first()).toBeVisible();
+  const closing = await heights();
+  expect(closing.at(-1)).toBeLessThan(opening.at(-1));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(new Set(await heights()).size).toBeLessThanOrEqual(2);
 });
 
 test('the branded 404 page links back into the portfolio', async ({ page }) => {

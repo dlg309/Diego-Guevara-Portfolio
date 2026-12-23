@@ -3,7 +3,7 @@ import { siteHref } from './ProjectMedia';
 const WIRES = 'M186 108H414L504 288 414 474H186L96 288Z M96 288H504 M186 108L300 288 414 108 M186 474L300 288 414 474';
 
 const islands = [
-  { slug: 'echo-mountain', label: 'Echo Mountain V3', description: 'Software engineering and iterative development', status: 'ACTIVE • FEATURED' },
+  { slug: 'echo-mountain', label: 'Echo Mountain V3', description: 'Software engineering and iterative development', status: 'Featured' },
   { slug: 'pledge-reminders', label: 'Pledge Reminder Automation', description: 'Business process automation' },
   { slug: 'zipheatmap', label: 'ZipHeatMap', description: 'Data validation and geographic analysis' },
   { slug: 'registration-reconciliation', label: 'Registration Reconciliation', description: 'Data analysis and integrity' },
@@ -89,7 +89,7 @@ export default function ProjectLandscape() {
       <path d={WIRES} />
       <path className="landscape-pulse" d={WIRES} />
     </svg>
-    {islands.map(island => <a key={island.slug} href={siteHref(`work/${island.slug}/`)} className={`landscape-piece landscape-piece--${island.slug}${island.status ? ' landscape-piece--center' : ''}`} aria-label={`${island.label}${island.status ? ', active, featured' : ''}. ${island.description}`}>
+    {islands.map(island => <a key={island.slug} href={siteHref(`work/${island.slug}/`)} className={`landscape-piece landscape-piece--${island.slug}${island.status ? ' landscape-piece--center' : ''}`} aria-label={`${island.label}${island.status ? ', featured' : ''}. ${island.description}`}>
       <svg viewBox="-92 -112 184 190" aria-hidden="true" focusable="false">
         <path d="M-82 25L0-16 82 25V36L0 78-82 36Z" fill="#182437" stroke="#466487" />
         <path className="landscape-base" d="M-82 25L0-16 82 25 0 66Z" fill="#253851" stroke="#6482a6" />
